@@ -46,13 +46,13 @@
     {{#hastabs}}<nav class="hkp-tabs" aria-label="{{#str}}tabs_label, local_oksigeniahechauka{{/str}}">{{#tabs}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{{icon}}}{{label}}</a>{{/tabs}}</nav>{{/hastabs}}
     <div class="hkp-centre">
         <div class="hkp-centre-form">
-            <section class="hkp-fs" aria-labelledby="hkp-loc-h">
+            <section class="hkp-fs" aria-labelledby="hkp-loc-h" data-oks-anchor="centre.where">
                 <h2 id="hkp-loc-h" class="hkp-label hkp-section-label">{{#str}}centre_where, local_oksigeniahechauka{{/str}}</h2>
                 <p class="hkp-hint hkp-section-hint">{{#str}}centre_where_help, local_oksigeniahechauka{{/str}}</p>
                 {{> local_oksigeniahechauka/place_finder }}
             </section>
             {{#networks}}
-            <section class="hkp-fs hkp-redes" id="hkp-redes" aria-labelledby="hkp-redes-h" data-save="{{save}}" data-words="{{words}}">
+            <section class="hkp-fs hkp-redes" id="hkp-redes" data-oks-anchor="centre.networks" aria-labelledby="hkp-redes-h" data-save="{{save}}" data-words="{{words}}">
                 <h2 id="hkp-redes-h" class="hkp-label hkp-section-label">{{#str}}centre_networks, local_oksigeniahechauka{{/str}}</h2>
                 <p class="hkp-hint hkp-section-hint">{{#str}}centre_networks_help, local_oksigeniahechauka{{/str}}</p>
                 <ul class="hkp-redes-lista">
@@ -74,12 +74,12 @@
             {{> local_oksigeniahechauka/centre_reception }}
             <form method="post" action="{{action}}" enctype="multipart/form-data" id="hkp-centre-form" class="hkp-centre-form">
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
-                <section class="hkp-fs" aria-labelledby="hkp-logo-h">
+                <section class="hkp-fs" aria-labelledby="hkp-logo-h" data-oks-anchor="centre.logo">
                     <h2 id="hkp-logo-h" class="hkp-label hkp-section-label">{{#str}}centre_logo, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#str}}centre_logo_help, local_oksigeniahechauka{{/str}}{{#sitelogo}} <b>{{#str}}centre_logo_site, local_oksigeniahechauka{{/str}}</b>{{/sitelogo}}</p>
                     <div class="hkp-logos">{{#logos}}<div class="hkp-logo"><span class="hkp-logo-art{{#dark}} is-dark{{/dark}}">{{#url}}<img src="{{url}}" alt="{{alt}}">{{/url}}</span><b>{{label}}</b><label class="btn btn-sm btn-outline-secondary">{{#str}}compose_change, local_oksigeniahechauka{{/str}}<input class="visually-hidden sr-only" type="file" name="{{area}}" accept=".svg,.png,.jpg,.jpeg,.webp" data-logo="{{area}}"></label></div>{{/logos}}</div>
                 </section>
-                <section class="hkp-fs" aria-labelledby="hkp-skin-h">
+                <section class="hkp-fs" aria-labelledby="hkp-skin-h" data-oks-anchor="centre.skin">
                     <h2 id="hkp-skin-h" class="hkp-label hkp-section-label">{{#str}}centre_skin, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#str}}centre_skin_help, local_oksigeniahechauka{{/str}}</p>
                     <div class="hkp-skins" role="radiogroup" aria-labelledby="hkp-skin-h" data-letters="{{skinletters}}">{{#skins}}<label class="hkp-skin"><input class="visually-hidden sr-only" type="radio" name="skin" value="{{id}}" data-skin="{{skin}}" data-primary="{{primary}}" data-accent="{{accent}}" data-skin-primary="{{skinprimary}}" data-skin-accent="{{skinaccent}}" data-tones="{{tones}}" data-stack="{{stack}}" data-letter-name="{{lettername}}"{{#checked}} checked{{/checked}}><span class="hkp-skin-art" style="background:{{fondo}};color:{{texto}};font-family:'{{family}}',sans-serif" aria-hidden="true"><b>Aa</b><i style="background:{{primary}}"><u style="background:{{accent}}"></u></i></span><span class="hkp-skin-name">{{name}}</span></label>{{/skins}}</div>
@@ -104,7 +104,7 @@
                         <div><button type="button" class="btn btn-outline-secondary btn-sm" id="hkp-custom-reset">{{#str}}centre_custom_reset, local_oksigeniahechauka{{/str}}</button></div>
                     </div>
                 </section>
-                <section class="hkp-fs" aria-labelledby="hkp-cat-h">
+                <section class="hkp-fs" aria-labelledby="hkp-cat-h" data-oks-anchor="centre.categories">
                     <h2 id="hkp-cat-h" class="hkp-label hkp-section-label">{{#str}}centre_categories, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#str}}centre_categories_help, local_oksigeniahechauka{{/str}}</p>
                     <ol class="hkp-cats" id="hkp-cats" data-palette="{{palette}}" data-max="{{max}}">
@@ -124,12 +124,12 @@
                     <div class="hkp-chips">{{#canadd}}<button type="button" class="btn btn-outline-secondary" id="hkp-cat-add">+ {{#str}}centre_category_add, local_oksigeniahechauka{{/str}}</button>{{/canadd}}{{#canimport}}<button type="submit" class="btn btn-outline-secondary" name="import" value="1">{{#str}}centre_category_import, local_oksigeniahechauka{{/str}}</button>{{/canimport}}</div>
                     <p class="hkp-hint">{{#str}}centre_category_words_help, local_oksigeniahechauka{{/str}}</p>
                 </section>
-                <section class="hkp-fs" aria-labelledby="hkp-bd-h">
+                <section class="hkp-fs" aria-labelledby="hkp-bd-h" data-oks-anchor="centre.birthdays">
                     <h2 id="hkp-bd-h" class="hkp-label hkp-section-label">{{#str}}birthdays_title, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#birthdays.on}}{{#str}}centre_birthdays_on, local_oksigeniahechauka{{/str}}{{/birthdays.on}}{{^birthdays.on}}{{#str}}centre_birthdays_off, local_oksigeniahechauka{{/str}}{{/birthdays.on}}</p>
                     <a class="btn btn-outline-secondary" href="{{birthdays.url}}">{{#str}}centre_birthdays_open, local_oksigeniahechauka{{/str}}</a>
                 </section>
-                <section class="hkp-fs" aria-labelledby="hkp-day-h">
+                <section class="hkp-fs" aria-labelledby="hkp-day-h" data-oks-anchor="centre.day">
                     <h2 id="hkp-day-h" class="hkp-label hkp-section-label">{{#str}}centre_day, local_oksigeniahechauka{{/str}}</h2>
                     <div class="hkp-day"><label class="form-label" for="hkp-dayend">{{#str}}centre_dayend, local_oksigeniahechauka{{/str}}</label><input type="time" class="form-control" id="hkp-dayend" name="dayend" value="{{dayend}}" required></div>
                     <p class="hkp-hint">{{#str}}centre_dayend_help, local_oksigeniahechauka{{/str}}</p>
@@ -141,21 +141,21 @@
                     <p class="hkp-hint">{{#str}}centre_videos_help, local_oksigeniahechauka{{/str}}</p>
                 </section>
                 {{#photoday}}
-                <section class="hkp-fs" aria-labelledby="hkp-pd-h">
+                <section class="hkp-fs" aria-labelledby="hkp-pd-h" data-oks-anchor="centre.photoday">
                     <h2 id="hkp-pd-h" class="hkp-label hkp-section-label">{{#str}}centre_photoday, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#str}}centre_photoday_help, local_oksigeniahechauka{{/str}}</p>
                     <input type="hidden" name="photodaysent" value="1">
                     <ul class="hkp-start-sources">{{#themes}}<li><div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-pd-{{value}}" name="photodaythemes[]" value="{{value}}"{{#checked}} checked{{/checked}}><label class="form-check-label" for="hkp-pd-{{value}}">{{label}}</label></div></li>{{/themes}}</ul>
                 </section>
                 {{/photoday}}
-                <section class="hkp-fs" aria-labelledby="hkp-phrase-h">
+                <section class="hkp-fs" aria-labelledby="hkp-phrase-h" data-oks-anchor="centre.phrase">
                     <h2 id="hkp-phrase-h" class="hkp-label hkp-section-label">{{#str}}centre_phrase, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#str}}centre_phrase_help, local_oksigeniahechauka{{/str}}</p>
                     <textarea class="form-control hkp-phrase hkp-phrase-cinta" id="hkp-phrase" name="centrephrase" rows="2" maxlength="{{phrase.max}}" data-upright="{{phrase.upright}}" aria-labelledby="hkp-phrase-h" aria-describedby="hkp-phrase-count" placeholder="{{#str}}centre_phrase_placeholder, local_oksigeniahechauka{{/str}}">{{phrase.value}}</textarea>
                     <p class="hkp-hint" id="hkp-phrase-count" data-left="{{phrase.left}}" data-left-one="{{phrase.leftone}}" aria-live="polite"></p>
                     {{#phrase.uprightscreens}}<p class="hkp-hint" id="hkp-phrase-upright" hidden>{{#str}}centre_phrase_upright, local_oksigeniahechauka, {{phrase.upright}}{{/str}}</p>{{/phrase.uprightscreens}}
                 </section>
-                <section class="hkp-fs" aria-labelledby="hkp-sur-h">
+                <section class="hkp-fs" aria-labelledby="hkp-sur-h" data-oks-anchor="centre.surprises">
                     <h2 id="hkp-sur-h" class="hkp-label hkp-section-label">{{#str}}centre_surprises, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint hkp-section-hint">{{#str}}centre_surprises_help, local_oksigeniahechauka{{/str}}</p>
                     <div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-surprises" name="surprises" form="hkp-centre-form" value="1"{{#surprises.on}} checked{{/surprises.on}}><div><label class="form-check-label" for="hkp-surprises"><b>{{#str}}centre_surprises_on, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}centre_surprises_on_help, local_oksigeniahechauka{{/str}}</p></div></div>

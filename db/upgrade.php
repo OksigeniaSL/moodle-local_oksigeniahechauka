@@ -419,5 +419,15 @@ function xmldb_local_oksigeniahechauka_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112200, 'local', 'oksigeniahechauka');
     }
 
+    if ($oldversion < 2026112800) {
+        // «Sugerencias» and «No entiendo algo», the piece of the common kit: the proposals, the notes and the helps.
+        foreach (['proposal', 'note', 'help'] as $name) {
+            if (!$dbman->table_exists('local_oksigeniahechauka_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_oksigeniahechauka_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026112800, 'local', 'oksigeniahechauka');
+    }
+
     return true;
 }

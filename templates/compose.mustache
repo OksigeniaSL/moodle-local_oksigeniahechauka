@@ -58,7 +58,7 @@
         </div>
         {{/hastypes}}
 
-        <fieldset class="hkp-fs hkp-what">
+        <fieldset class="hkp-fs hkp-what" data-oks-anchor="compose.what">
             {{#isnotice}}
             <legend>{{#str}}compose_notice, local_oksigeniahechauka{{/str}}</legend>
             <div class="hkp-field"><label class="form-label" for="hkp-title">{{#str}}compose_says, local_oksigeniahechauka{{/str}}</label><input class="form-control is-big{{#errors.title}} is-invalid{{/errors.title}}" id="hkp-title" name="title" value="{{values.title}}" maxlength="120" autocomplete="off" required><p class="hkp-hint" id="hkp-len">{{#errors.title}}{{errors.title}}{{/errors.title}}</p></div>
@@ -130,7 +130,7 @@
             {{/istable}}
         </fieldset>
 
-        <aside class="hkp-preview" aria-labelledby="hkp-pv-h">
+        <aside class="hkp-preview" aria-labelledby="hkp-pv-h" data-oks-anchor="compose.preview">
             <div class="hkp-preview-head"><h2 id="hkp-pv-h">{{#str}}compose_preview, local_oksigeniahechauka{{/str}}</h2><span class="hkp-clock">{{{icons.clock}}}{{moment}}</span></div>
             <div class="hkp-chips" id="hkp-pv-screens" role="group" aria-label="{{#str}}compose_whichscreen, local_oksigeniahechauka{{/str}}"></div>
             <div class="hkp-stage" id="hkp-compose-stage"><span class="hkp-bezel{{#vertical}} is-v{{/vertical}}" data-state="on"><iframe name="hkp-pv" id="hkp-pv" src="{{frame}}" title="{{#str}}compose_preview_title, local_oksigeniahechauka{{/str}}"></iframe><span class="hkp-led" aria-hidden="true"></span></span></div>
@@ -139,10 +139,10 @@
         </aside>
 
         {{#isfeed}}
-        <section class="hkp-fs hkp-when"><h2 class="hkp-label">{{#str}}when, local_oksigeniahechauka{{/str}}</h2><p class="hkp-hint">{{#isagenda}}{{#str}}compose_agenda_when, local_oksigeniahechauka{{/str}}{{/isagenda}}{{#istable}}{{#str}}compose_table_when, local_oksigeniahechauka{{/str}}{{/istable}}</p></section>
+        <section class="hkp-fs hkp-when" data-oks-anchor="compose.when"><h2 class="hkp-label">{{#str}}when, local_oksigeniahechauka{{/str}}</h2><p class="hkp-hint">{{#isagenda}}{{#str}}compose_agenda_when, local_oksigeniahechauka{{/str}}{{/isagenda}}{{#istable}}{{#str}}compose_table_when, local_oksigeniahechauka{{/str}}{{/istable}}</p></section>
         {{/isfeed}}
         {{^isfeed}}
-        <fieldset class="hkp-fs hkp-when">
+        <fieldset class="hkp-fs hkp-when" data-oks-anchor="compose.when">
             <legend>{{#isevent}}{{#str}}compose_when_event, local_oksigeniahechauka{{/str}}{{/isevent}}{{^isevent}}{{#str}}when, local_oksigeniahechauka{{/str}}{{/isevent}}</legend>
             <div class="hkp-chips" role="radiogroup" aria-label="{{#str}}compose_when_label, local_oksigeniahechauka{{/str}}">
                 {{#shortcuts}}<label class="hkp-chip"><input type="radio" name="when" value="{{value}}"{{#checked}} checked{{/checked}}>{{label}}</label>{{/shortcuts}}
@@ -152,7 +152,7 @@
                 <div class="hkp-field"><label class="form-label" for="hkp-to">{{#str}}compose_to, local_oksigeniahechauka{{/str}}</label><input class="form-control{{#errors.to}} is-invalid{{/errors.to}}" type="date" id="hkp-to" name="to" value="{{to}}"><p class="hkp-hint">{{#errors.to}}{{errors.to}} {{/errors.to}}{{#str}}compose_noend, local_oksigeniahechauka{{/str}}</p></div>
             </div>
             <div class="hkp-sentence">{{{icons.event}}}<p id="hkp-sentence-text" aria-live="polite"></p><div class="hkp-strip" id="hkp-strip" aria-hidden="true"></div></div>
-            <details class="hkp-fine"{{#fineopen}} open{{/fineopen}}><summary>{{{icons.chev}}}{{#str}}compose_fine, local_oksigeniahechauka{{/str}}</summary>
+            <details class="hkp-fine" data-oks-anchor="compose.fine"{{#fineopen}} open{{/fineopen}}><summary>{{{icons.chev}}}{{#str}}compose_fine, local_oksigeniahechauka{{/str}}</summary>
                 <div class="hkp-fine-body">
                     <div><span class="hkp-label" id="hkp-days-l">{{#str}}compose_days, local_oksigeniahechauka{{/str}}</span>
                         <div class="hkp-days" role="group" aria-labelledby="hkp-days-l">{{#days}}<button type="button" aria-pressed="{{#on}}true{{/on}}{{^on}}false{{/on}}" data-day="{{n}}" aria-label="{{name}}">{{letter}}</button>{{/days}}</div>
@@ -171,7 +171,7 @@
         </fieldset>
         {{/isfeed}}
 
-        <fieldset class="hkp-fs hkp-where">
+        <fieldset class="hkp-fs hkp-where" data-oks-anchor="compose.where">
             <legend>{{#str}}where, local_oksigeniahechauka{{/str}}</legend>
             <div class="hkp-chips" role="group" aria-label="{{#str}}compose_where_label, local_oksigeniahechauka{{/str}}">
                 {{#whereall}}<label class="hkp-chip"><input type="checkbox" name="whereall" value="1" data-where="all"{{#allchecked}} checked{{/allchecked}}>{{{icons.screens}}}{{#str}}where_all, local_oksigeniahechauka{{/str}} <small>{{allcount}}</small></label>{{/whereall}}

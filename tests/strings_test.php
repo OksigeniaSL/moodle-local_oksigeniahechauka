@@ -68,13 +68,13 @@ final class strings_test extends \advanced_testcase {
                 PREG_SET_ORDER
             );
             foreach ($calls as $call) {
-                if (substr($call[1], -1) === '_') {
+                if (in_array(substr($call[1], -1), ['_', ':'], true)) {
                     // Built from a type or a state: those are checked by the pages and tests that use them.
                     continue;
                 }
                 $component = !empty($call[2]) ? $call[2] : (!empty($call[3]) ? 'local_oksigeniahechauka' : 'moodle');
                 if ($component !== 'moodle' && \core_component::get_component_directory($component) === null) {
-                    // A string of another plugin, asked only where that plugin is (Marandu's «Propose an improvement»).
+                    // A string of another plugin, asked only where that plugin is.
                     continue;
                 }
                 $checked++;

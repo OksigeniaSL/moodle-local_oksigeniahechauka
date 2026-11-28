@@ -38,7 +38,20 @@ function local_oksigeniahechauka_pluginfile($course, $cm, $context, $filearea, $
     if ($context->contextlevel != CONTEXT_SYSTEM) {
         return false;
     }
-    global $DB;
+    global $DB, $USER;
+    // The picture of a suggestion, only for whoever reads them.
+    if ($filearea === \local_oksigeniahechauka\local\proposals::AREA) {
+        require_login();
+        if (!\local_oksigeniahechauka\local\proposals::can_read((int) $USER->id)) {
+            return false;
+        }
+        $itemid = (int) array_shift($args);
+        $file = get_file_storage()->get_file($context->id, 'local_oksigeniahechauka', $filearea, $itemid, '/', array_pop($args));
+        if (!$file || $file->is_directory()) {
+            return false;
+        }
+        send_stored_file($file, 0, 0, $forcedownload, ['cacheability' => 'private'] + $options);
+    }
     $areas = ['media', 'video', 'poster', 'backdrop', 'logo', 'logodark', 'shot', 'birthday', 'contactmap', 'day', 'photoday',
         'instagram', 'guide', 'visit', 'qr'];
     if (!in_array($filearea, $areas)) {
@@ -93,4 +106,14 @@ function local_oksigeniahechauka_pluginfile($course, $cm, $context, $filearea, $
 function local_oksigeniahechauka_oksigenia_work(int $userid): array {
     // A problem is let out: the block catches it and says that the screens do not answer, which [] would hide.
     return \local_oksigeniahechauka\local\work::cards($userid, time());
+}
+
+/**
+ * The help of each piece of the panel with a common name (data-oks-anchor), for «No entiendo algo» of the common kit:
+ * what it is for, the page of the guide that tells it and the «How it works» walk, where there is one.
+ *
+ * @return array name of the piece => titulo, cadena, enlace and pasos
+ */
+function local_oksigeniahechauka_oks_ayudas(): array {
+    return \local_oksigeniahechauka\local\pagehelp::map();
 }

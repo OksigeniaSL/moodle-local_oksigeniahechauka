@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.42.0
+
+- «Sugerencias» beside the title of each page of the panel, now with its own copy of the common piece: an idea or something
+  that does not work, marked on a picture of the page, goes to whoever gathers them on the site, with the answer back to who
+  proposed it and, for what belongs to the tool, «Pasar a Oksigenia». It no longer needs Oksigenia Marandu on the site; with
+  it, the mails keep the common look.
+- «No entiendo algo»: whoever does not understand a part of the panel rounds it and gets first what it is for, the page of
+  the guide that tells it and, where there is one, the «How it works» walk, opened on the same page. If that is not enough,
+  they ask whoever runs the screens, whose answer can stay pinned there for everyone and become its help. 46 parts of «What is
+  on», «Add», «Screens and groups», the sheet of a screen, «Your centre», «Birthdays» and the report carry their name.
+- Privacy: the suggestions, notes and doubts of a person are exported and forgotten.
+
 ## 0.41.0
 
 - The mails of the notices in the common look of the organisation, by the way of Oksigenia Marandu (0.70 and later, on

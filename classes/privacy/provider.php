@@ -34,7 +34,8 @@ use local_oksigeniahechauka\local\birthdays;
 use local_oksigeniahechauka\local\greeting;
 
 /**
- * The only things about a person: who created each piece of content of the screens and who changed it last. Screens and
+ * The only things about a person: who created each piece of content of the screens and who changed it last, their
+ * birthday when it is linked to their account, and the suggestions they made, pinned or asked (suggestions). Screens and
  * their heartbeats are about devices, not people; the logos are the centre's, and keep nobody's name.
  */
 class provider implements
@@ -71,6 +72,8 @@ class provider implements
         $collection->add_user_preference(greeting::CLOSED, 'privacy:metadata:preference:greetclosed');
         $collection->add_user_preference(greeting::SENT, 'privacy:metadata:preference:greetsent');
         $collection->add_user_preference(greeting::SEEN, 'privacy:metadata:preference:greetseen');
+        // The suggestions: what someone proposed, pinned or asked, with the picture of the screen.
+        suggestions::metadata($collection);
         return $collection;
     }
 
@@ -107,6 +110,7 @@ class provider implements
         if (
             $DB->record_exists_select(self::TABLE, 'usermodified = :a OR createdby = :b', ['a' => $userid, 'b' => $userid])
                 || $DB->record_exists(self::BIRTHDAYS, ['userid' => $userid])
+                || suggestions::has_data($userid)
         ) {
             $list->add_system_context();
         }
@@ -134,6 +138,7 @@ class provider implements
             []
         );
         $userlist->add_from_sql('userid', 'SELECT userid FROM {' . self::BIRTHDAYS . '} WHERE userid > 0', []);
+        suggestions::add_users($userlist);
     }
 
     /**
@@ -175,6 +180,7 @@ class provider implements
                     (object) ['items' => $out, 'birthdays' => $birthdays]
                 );
             }
+            suggestions::export((int) $id);
         }
     }
 
@@ -192,6 +198,7 @@ class provider implements
             foreach ($DB->get_fieldset_select(self::BIRTHDAYS, 'id', 'userid > 0') as $rowid) {
                 birthdays::delete((int) $rowid);
             }
+            suggestions::delete_all();
         }
     }
 
@@ -211,6 +218,7 @@ class provider implements
                 foreach ($DB->get_fieldset_select(self::BIRTHDAYS, 'id', 'userid = ?', [$contextlist->get_user()->id]) as $rowid) {
                     birthdays::delete((int) $rowid);
                 }
+                suggestions::delete_users([(int) $contextlist->get_user()->id]);
             }
         }
     }
@@ -232,5 +240,6 @@ class provider implements
         foreach ($DB->get_fieldset_select(self::BIRTHDAYS, 'id', 'userid ' . $in, $params) as $rowid) {
             birthdays::delete((int) $rowid);
         }
+        suggestions::delete_users(array_map('intval', $userlist->get_userids()));
     }
 }

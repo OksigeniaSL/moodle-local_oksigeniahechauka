@@ -37,7 +37,7 @@
     <header class="hkp-head"><div class="hkp-head-title"><h1>{{#str}}birthdays_title, local_oksigeniahechauka{{/str}}</h1>{{#howto}}{{> local_oksigeniahechauka/howto_button }}{{/howto}}{{#proposal}}{{> local_oksigeniahechauka/proposal_button }}{{/proposal}}</div></header>
     {{#hastabs}}<nav class="hkp-tabs" aria-label="{{#str}}tabs_label, local_oksigeniahechauka{{/str}}">{{#tabs}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{{icon}}}{{label}}</a>{{/tabs}}</nav>{{/hastabs}}
     <div class="hkp-birthdays">
-        <section class="hkp-fs" aria-labelledby="hkp-bd-on">
+        <section class="hkp-fs" aria-labelledby="hkp-bd-on" data-oks-anchor="birthdays.screens">
             <h2 id="hkp-bd-on" class="hkp-label hkp-section-label">{{#str}}birthdays_screens, local_oksigeniahechauka{{/str}}</h2>
             <p class="hkp-hint hkp-section-hint">{{#str}}birthdays_help, local_oksigeniahechauka{{/str}}</p>
             <form method="post" action="{{action}}" data-saves>
@@ -52,7 +52,7 @@
             </form>
             <p class="hkp-hint hkp-bd-today">{{#hastoday}}{{#str}}birthdays_today, local_oksigeniahechauka, {{today}}{{/str}}{{/hastoday}}{{^hastoday}}{{#str}}birthdays_today_none, local_oksigeniahechauka{{/str}}{{/hastoday}}</p>
         </section>
-        <section class="hkp-fs" aria-labelledby="hkp-bd-moodle">
+        <section class="hkp-fs" aria-labelledby="hkp-bd-moodle" data-oks-anchor="birthdays.moodle">
             <h2 id="hkp-bd-moodle" class="hkp-label hkp-section-label">{{#str}}birthdays_moodle, local_oksigeniahechauka{{/str}}</h2>
             <p class="hkp-hint hkp-section-hint">{{#str}}birthdays_moodle_help, local_oksigeniahechauka{{/str}}</p>
             <form method="post" action="{{action}}" data-saves>
@@ -63,7 +63,7 @@
                 <p class="hkp-saved-note" role="status" hidden>{{#str}}birthdays_saved, local_oksigeniahechauka{{/str}}</p>
             </form>
         </section>
-        <section class="hkp-fs" aria-labelledby="hkp-bd-add">
+        <section class="hkp-fs" aria-labelledby="hkp-bd-add" data-oks-anchor="birthdays.add">
             <h2 id="hkp-bd-add" class="hkp-label hkp-section-label">{{#str}}birthdays_add, local_oksigeniahechauka{{/str}}</h2>
             <p class="hkp-hint hkp-section-hint">{{#str}}birthdays_add_help, local_oksigeniahechauka{{/str}}</p>
             <form method="post" action="{{action}}" enctype="multipart/form-data" class="hkp-bd-new">
@@ -114,7 +114,7 @@
                 </form>
             </div>
         </section>
-        <section class="hkp-fs" aria-labelledby="hkp-bd-people">
+        <section class="hkp-fs" aria-labelledby="hkp-bd-people" data-oks-anchor="birthdays.list">
             <h2 id="hkp-bd-people" class="hkp-label hkp-section-label">{{#str}}birthdays_list, local_oksigeniahechauka, {{count}}{{/str}}</h2>
             {{^haspeople}}<p class="hkp-hint">{{#str}}birthdays_list_empty, local_oksigeniahechauka{{/str}}</p>{{/haspeople}}
             {{#haspeople}}{{#hasunlinked}}<div class="hkp-bd-tools"><p class="hkp-hint">{{#str}}birthdays_unlinked_count, local_oksigeniahechauka, {{unlinked}}{{/str}}</p><div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-bd-onlyunlinked"><label class="form-check-label" for="hkp-bd-onlyunlinked">{{#str}}birthdays_only_unlinked, local_oksigeniahechauka{{/str}}</label></div><form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="relink"><button type="submit" class="btn btn-sm btn-outline-secondary">{{#str}}birthdays_relink, local_oksigeniahechauka{{/str}}</button></form></div>{{/hasunlinked}}<ul class="hkp-bd-list">{{#people}}<li class="hkp-bd-row"{{#linked}} data-linked="1"{{/linked}}><span class="hkp-bd-face" aria-hidden="true">{{#photo}}<img src="{{photo}}" alt="" loading="lazy">{{/photo}}{{^photo}}{{initial}}{{/photo}}</span><span class="hkp-bd-who"><b>{{name}}</b>{{#group}} <small>{{group}}</small>{{/group}}{{#idnumber}} <small>· {{#str}}birthdays_row_idnumber, local_oksigeniahechauka, {{idnumber}}{{/str}}</small>{{/idnumber}}{{#linked}} <small class="hkp-bd-account">· {{#str}}birthdays_account, local_oksigeniahechauka, {{account}}{{/str}}</small>{{/linked}}</span><span class="hkp-bd-date">{{date}}</span><div class="hkp-bd-acts"><button type="button" class="btn btn-sm btn-outline-secondary hkp-bd-link" data-hkp-link="{{id}}" data-name="{{name}}" data-user="{{userid}}" data-account="{{account}}" aria-label="{{#cleanstr}}birthdays_link_label, local_oksigeniahechauka, {{name}}{{/cleanstr}}">{{#linked}}{{#str}}birthdays_link_change, local_oksigeniahechauka{{/str}}{{/linked}}{{^linked}}{{#str}}birthdays_link, local_oksigeniahechauka{{/str}}{{/linked}}</button><form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{id}}"><button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="{{#str}}birthdays_delete, local_oksigeniahechauka, {{name}}{{/str}}">×</button></form></div></li>{{/people}}</ul>{{/haspeople}}

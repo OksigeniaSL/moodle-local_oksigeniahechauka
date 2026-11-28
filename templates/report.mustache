@@ -99,7 +99,7 @@
         </li>
         {{/screens}}
     </ul>
-    <section class="hkp-fs hkp-rep-cuts">
+    <section class="hkp-fs hkp-rep-cuts" data-oks-anchor="report.cuts">
         <h2 class="hkp-label">{{cutstitle}}</h2>
         <p class="hkp-hint">{{#str}}report_cuts_help, local_oksigeniahechauka{{/str}}</p>
         {{^hascuts}}<p>{{#str}}report_cuts_empty, local_oksigeniahechauka{{/str}}</p>{{/hascuts}}
@@ -123,7 +123,7 @@
     </div>
     {{/hasplayed}}
     {{#touch}}
-    <section class="hkp-fs hkp-rep-touch">
+    <section class="hkp-fs hkp-rep-touch" data-oks-anchor="report.touch">
         <h2 class="hkp-label">{{#str}}report_touch, local_oksigeniahechauka{{/str}}</h2>
         <p class="hkp-hint">{{#str}}report_touch_help, local_oksigeniahechauka{{/str}}</p>
         {{#visits}}<p class="hkp-rep-touch-visits"><b>{{count}}</b><span>{{#str}}report_touch_visits, local_oksigeniahechauka{{/str}}<small>{{#str}}report_touch_length, local_oksigeniahechauka, {{length}}{{/str}}</small></span></p>{{/visits}}

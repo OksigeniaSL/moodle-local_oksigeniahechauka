@@ -48,7 +48,7 @@
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         {{#downhelp}}<div class="alert alert-warning" role="status"><b>{{#str}}sheet_down_title, local_oksigeniahechauka{{/str}}</b> {{#str}}sheet_down_help, local_oksigeniahechauka{{/str}}</div>{{/downhelp}}
         <div class="hkp-sheet">
-            <section class="hkp-sheet-screen hkp-card" aria-label="{{#str}}sheet_screen, local_oksigeniahechauka{{/str}}">
+            <section class="hkp-sheet-screen hkp-card" data-oks-anchor="sheet.screen" aria-label="{{#str}}sheet_screen, local_oksigeniahechauka{{/str}}">
                 <div class="hkp-preview-tools"><div class="hkp-seg" role="group" aria-label="{{#str}}sheet_see, local_oksigeniahechauka{{/str}}"><button type="button" aria-pressed="true" data-see="pv">{{#str}}preview, local_oksigeniahechauka{{/str}}</button><button type="button" aria-pressed="false" data-see="real">{{#str}}sheet_real, local_oksigeniahechauka{{/str}}</button></div><span class="hkp-clock">{{{clockicon}}}{{moment}}</span></div>
                 <div id="hkp-see-pv"><div class="hkp-stage"><span class="hkp-bezel{{#vertical}} is-v{{/vertical}}" data-state="on"><iframe id="hkp-spv" src="{{frame}}" title="{{#str}}preview_of, local_oksigeniahechauka, {{name}}{{/str}}"></iframe><span class="hkp-led" aria-hidden="true"></span></span></div></div>
                 <div id="hkp-see-real" hidden>
@@ -58,11 +58,11 @@
                 <dl class="hkp-facts">{{#facts}}<div><dt>{{term}}</dt><dd>{{value}}</dd></div>{{/facts}}{{#device}}<div><dt>{{term}}</dt><dd>{{value}}</dd></div>{{/device}}</dl>
             </section>
             <div class="hkp-sheet-settings">
-                <section class="hkp-card"><h2>{{#str}}sheet_namegroups, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.name"><h2>{{#str}}sheet_namegroups, local_oksigeniahechauka{{/str}}</h2>
                     <div class="hkp-field"><label class="form-label" for="hkp-sn">{{#str}}name, local_oksigeniahechauka{{/str}}</label><input class="form-control{{#errors.name}} is-invalid{{/errors.name}}" id="hkp-sn" name="name" value="{{rawname}}" maxlength="100" autocomplete="off" required>{{#errors.name}}<p class="hkp-hint"><b class="text-danger">{{errors.name}}</b></p>{{/errors.name}}</div>
                     {{#hasgroups}}<div class="hkp-field"><span class="hkp-label">{{#str}}groups, local_oksigeniahechauka{{/str}}</span><div class="hkp-chips">{{#groups}}<label class="hkp-chip is-small"><input type="checkbox" name="groups[]" value="{{id}}"{{#checked}} checked{{/checked}}>{{name}}</label>{{/groups}}</div><p class="hkp-hint">{{#str}}sheet_groups_help, local_oksigeniahechauka{{/str}}</p></div>{{/hasgroups}}
                 </section>
-                <section class="hkp-card"><h2>{{#str}}sheet_use, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.use"><h2>{{#str}}sheet_use, local_oksigeniahechauka{{/str}}</h2>
                     <div class="hkp-uses" role="radiogroup" aria-label="{{#str}}sheet_use, local_oksigeniahechauka{{/str}}">{{#uses}}<label class="hkp-use"><input type="radio" name="screenuse" value="{{value}}"{{#checked}} checked{{/checked}}><span><b>{{label}}</b><small>{{help}}</small></span></label>{{/uses}}</div>
                     <div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-plan" name="planon" value="1"{{#plan.on}} checked{{/plan.on}}><div><label class="form-check-label" for="hkp-plan"><b>{{#str}}sheet_useplan, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}sheet_useplan_help, local_oksigeniahechauka{{/str}}</p></div></div>
                     <div id="hkp-plan-box"{{^plan.on}} hidden{{/plan.on}}>
@@ -72,12 +72,12 @@
                         {{#errors.useplan}}<p class="hkp-hint"><b class="text-danger">{{errors.useplan}}</b></p>{{/errors.useplan}}
                     </div>
                 </section>
-                <section class="hkp-card"><h2>{{#str}}sheet_distance, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.distance"><h2>{{#str}}sheet_distance, local_oksigeniahechauka{{/str}}</h2>
                     <div class="hkp-uses" role="radiogroup" aria-label="{{#str}}sheet_distance, local_oksigeniahechauka{{/str}}">{{#distances}}<label class="hkp-use"><input type="radio" name="distance" value="{{value}}"{{#checked}} checked{{/checked}}><span><b>{{label}}</b><small>{{help}}</small></span></label>{{/distances}}</div>
                     <div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-glass" name="glass" value="1"{{#glass}} checked{{/glass}}><div><label class="form-check-label" for="hkp-glass"><b>{{#str}}sheet_glass, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}sheet_glass_help, local_oksigeniahechauka{{/str}}</p></div></div>
                     <p class="hkp-hint">{{#str}}sheet_distance_help, local_oksigeniahechauka{{/str}}</p>
                 </section>
-                <section class="hkp-card"><h2>{{#str}}sheet_place, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.place"><h2>{{#str}}sheet_place, local_oksigeniahechauka{{/str}}</h2>
                     <p class="hkp-hint">{{#str}}sheet_place_help, local_oksigeniahechauka{{/str}}</p>
                     {{#canteen}}<div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-canteen" name="canteen" value="1"{{#on}} checked{{/on}}><div><label class="form-check-label" for="hkp-canteen"><b>{{#str}}sheet_canteen, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}sheet_canteen_help, local_oksigeniahechauka{{/str}}</p></div></div>{{/canteen}}
                     <div class="hkp-field"><label class="form-label" for="hkp-placename">{{#str}}sheet_place_name, local_oksigeniahechauka{{/str}}</label><input class="form-control" id="hkp-placename" name="placename" maxlength="{{place.maxlength}}" value="{{place.name}}" placeholder="{{#str}}sheet_place_name_placeholder, local_oksigeniahechauka{{/str}}" autocomplete="off"></div>
@@ -90,7 +90,7 @@
                         {{#errors.place}}<p class="hkp-hint"><b class="text-danger">{{errors.place}}</b></p>{{/errors.place}}
                     </div>
                 </section>
-                <section class="hkp-card"><h2>{{#str}}power, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.power"><h2>{{#str}}power, local_oksigeniahechauka{{/str}}</h2>
                     {{#power}}
                     <div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-always" name="always" value="1"{{#always}} checked{{/always}}><label class="form-check-label" for="hkp-always"><b>{{#str}}sheet_always, local_oksigeniahechauka{{/str}}</b></label></div>
                     <div id="hkp-power-hours"{{#always}} hidden{{/always}}>
@@ -114,7 +114,7 @@
                     <p class="hkp-hint" id="hkp-power-sentence" aria-live="polite">{{sentence}}</p>
                     {{/power}}
                 </section>
-                <section class="hkp-card"><h2>{{#str}}sheet_ifdown, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.ifdown"><h2>{{#str}}sheet_ifdown, local_oksigeniahechauka{{/str}}</h2>
                     <div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-al" name="alerts" value="1"{{#alerts}} checked{{/alerts}}><div><label class="form-check-label" for="hkp-al"><b>{{#str}}sheet_alerts, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}sheet_alerts_help, local_oksigeniahechauka{{/str}}</p></div></div>
                 </section>
                 {{> local_oksigeniahechauka/sheet_touch }}
@@ -122,13 +122,13 @@
                     <div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-snd" name="sound" value="1"{{#sound}} checked{{/sound}}><div><label class="form-check-label" for="hkp-snd"><b>{{#str}}sheet_sound, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}sheet_sound_help, local_oksigeniahechauka{{/str}}</p></div></div>
                 </section>
                 <section class="hkp-card"><h2>{{#str}}sheet_theme, local_oksigeniahechauka{{/str}}</h2><div class="hkp-chips" role="radiogroup" aria-label="{{#str}}sheet_theme, local_oksigeniahechauka{{/str}}">{{#themes}}<label class="hkp-chip is-small"><input type="radio" name="theme" value="{{value}}"{{#checked}} checked{{/checked}}>{{label}}</label>{{/themes}}</div></section>
-                <section class="hkp-card"><h2>{{#str}}sheet_surprises, local_oksigeniahechauka{{/str}}</h2>
+                <section class="hkp-card" data-oks-anchor="sheet.surprises"><h2>{{#str}}sheet_surprises, local_oksigeniahechauka{{/str}}</h2>
                     {{#surprises.centreon}}<div class="form-switch form-check"><input class="form-check-input" type="checkbox" role="switch" id="hkp-surprises" name="surprises" value="1"{{#surprises.on}} checked{{/surprises.on}}><div><label class="form-check-label" for="hkp-surprises"><b>{{#str}}sheet_surprises_on, local_oksigeniahechauka{{/str}}</b></label><p class="hkp-hint">{{#str}}sheet_surprises_help, local_oksigeniahechauka, {{surprises.centre}}{{/str}}</p></div></div>
                     {{#surprises.now}}<a class="btn btn-sm btn-outline-secondary" href="{{surprises.now}}">{{#str}}sheet_surprise_now, local_oksigeniahechauka{{/str}}</a>{{/surprises.now}}{{/surprises.centreon}}
                     {{^surprises.centreon}}{{#surprises.on}}<input type="hidden" name="surprises" value="1">{{/surprises.on}}<p class="hkp-hint">{{#str}}sheet_surprises_off, local_oksigeniahechauka, {{surprises.centre}}{{/str}}</p>{{/surprises.centreon}}
                 </section>
-                <section class="hkp-card"><h2>{{#str}}sheet_device, local_oksigeniahechauka{{/str}}</h2><p>{{#str}}sheet_device_help, local_oksigeniahechauka, {{name}}{{/str}}</p></section>
-                <section class="hkp-card is-danger"><h2>{{#str}}sheet_remove, local_oksigeniahechauka{{/str}}</h2><p>{{#str}}sheet_remove_help, local_oksigeniahechauka{{/str}}</p><p><a class="btn btn-outline-danger" href="{{remove}}">{{#str}}sheet_remove_button, local_oksigeniahechauka, {{name}}{{/str}}</a></p></section>
+                <section class="hkp-card" data-oks-anchor="sheet.device"><h2>{{#str}}sheet_device, local_oksigeniahechauka{{/str}}</h2><p>{{#str}}sheet_device_help, local_oksigeniahechauka, {{name}}{{/str}}</p></section>
+                <section class="hkp-card is-danger" data-oks-anchor="sheet.remove"><h2>{{#str}}sheet_remove, local_oksigeniahechauka{{/str}}</h2><p>{{#str}}sheet_remove_help, local_oksigeniahechauka{{/str}}</p><p><a class="btn btn-outline-danger" href="{{remove}}">{{#str}}sheet_remove_button, local_oksigeniahechauka, {{name}}{{/str}}</a></p></section>
             </div>
         </div>
         <div class="hkp-savebar" id="hkp-savebar"{{^haserrors}} hidden{{/haserrors}} role="status"><p>{{#str}}sheet_unsaved, local_oksigeniahechauka{{/str}}</p><button type="submit" class="btn btn-primary">{{#str}}sheet_save, local_oksigeniahechauka{{/str}}</button><a class="btn btn-outline-secondary" href="{{action}}">{{#str}}sheet_undo, local_oksigeniahechauka{{/str}}</a></div>

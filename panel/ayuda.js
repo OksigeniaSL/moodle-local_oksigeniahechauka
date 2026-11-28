@@ -242,4 +242,35 @@
             (new Piece(button)).open();
         }
     });
+
+    // The help of a piece in «No entiendo algo» opens its walk by an address on the same page: #pasos-<piece>. With the
+    // piece's button, if the page has it; if not, with one made from what the suggestions button carries
+    // (data-hkp-howtos), so that no page is left for it.
+    var fromHash = function() {
+        var m = /^#pasos-([a-z]+)$/.exec(window.location.hash);
+        if (!m) {
+            return;
+        }
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        var button = document.querySelector('[data-hkp-howto="' + m[1] + '"]');
+        if (!button) {
+            var host = document.querySelector('[data-hkp-howtos]');
+            var all = host ? JSON.parse(host.getAttribute('data-hkp-howtos') || 'null') : null;
+            if (!all || !all.titles || !all.titles[m[1]]) {
+                return;
+            }
+            button = document.createElement('button');
+            button.type = 'button';
+            button.hidden = true;
+            button.setAttribute('data-hkp-howto', m[1]);
+            button.setAttribute('data-title', all.titles[m[1]]);
+            button.setAttribute('data-base', all.base);
+            button.setAttribute('data-lang', all.lang);
+            button.setAttribute('data-ui', JSON.stringify(all.ui));
+            (document.querySelector('.hkp') || document.body).appendChild(button);
+        }
+        (new Piece(button)).open();
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
 })();

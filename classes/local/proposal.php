@@ -17,9 +17,10 @@
 namespace local_oksigeniahechauka\local;
 
 /**
- * «Propose an improvement», the piece the tools of the site share, from Oksigenia Marandu where it is: on each page of the
- * panel, beside its title, for whoever may propose. The person marks on a picture of what they see what they would change
- * and says how; it reaches whoever gathers the improvements of the site. Without Marandu, or for whoever may not, nothing.
+ * «Sugerencias», the piece of the common kit (classes/local/proposals.php, copied from Oksigenia Marandu; Marandu is not
+ * needed on the site): on each page of the panel, beside its title, for whoever may propose. The person marks on a picture
+ * of what they see an idea or something that does not work, or rounds what they do not understand and gets its help
+ * (pagehelp), with the walk of «How it works» where there is one. Nothing for whoever may not.
  *
  * @package    local_oksigeniahechauka
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
@@ -33,19 +34,23 @@ class proposal {
      * @return array|false
      */
     public static function button(string $screen) {
-        $api = '\local_oksigeniamarandu\api';
-        if (!class_exists($api) || !method_exists($api, 'proposal_js')) {
+        global $USER;
+        $c = 'local_oksigeniahechauka';
+        if (!proposals::js()) {
             return false;
         }
-        try {
-            if (!$api::proposal_js()) {
-                return false;
-            }
-        } catch (\Throwable $e) {
-            debugging('Hechauka: «Propose an improvement» of Marandu failed: ' . $e->getMessage(), DEBUG_DEVELOPER);
-            return false;
-        }
-        return ['component' => 'local_oksigeniahechauka', 'screen' => $screen,
-            'label' => get_string('proposal:button', 'local_oksigeniamarandu'), 'icon' => icons::svg('msg')];
+        return [
+            'component' => $c,
+            'screen' => clean_param($screen, PARAM_TEXT),
+            'label' => get_string('proposal:button', $c),
+            'icon' => icons::svg('msg'),
+            'tool' => proposals::tool_name($c),
+            'release' => proposals::release($c),
+            'service' => $c . '_proposal_send',
+            'notesservice' => $c . '_notes',
+            'notes' => notes::count($c),
+            'keeper' => proposals::can_read((int) $USER->id) ? 1 : 0,
+            'howtos' => json_encode(howto::walks(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP),
+        ];
     }
 }

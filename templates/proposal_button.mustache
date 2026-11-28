@@ -17,12 +17,15 @@
 {{!
     @template local_oksigeniahechauka/proposal_button
 
-    «Propose an improvement», beside a page's title: Oksigenia Marandu's piece opens it (data-marandu-proposal), with the
-    page's name (data-screen).
+    «Sugerencias», beside a page's title: the piece of the common kit opens it (data-marandu-proposal), with the page's
+    name (data-screen), the tool and its version, and its own services. It carries what «How it works» needs to open a
+    walk from the help of a piece (data-hkp-howtos).
 
     Example context (json):
     {
-        "component": "local_oksigeniahechauka", "screen": "Tu centro", "label": "Proponer una mejora", "icon": ""
+        "component": "local_oksigeniahechauka", "screen": "Tu centro", "label": "Sugerencias", "icon": "",
+        "tool": "Oksigenia Hechauka", "release": "0.42.0", "service": "local_oksigeniahechauka_proposal_send",
+        "notesservice": "local_oksigeniahechauka_notes", "notes": 0, "keeper": 1, "howtos": "{}"
     }
 }}
-<button type="button" class="hkp-howto hkp-proposal" data-marandu-proposal="{{component}}" data-screen="{{screen}}">{{{icon}}}<span>{{label}}</span></button>
+<button type="button" class="hkp-howto hkp-proposal" data-marandu-proposal="{{component}}" data-screen="{{screen}}" data-tool="{{tool}}" data-release="{{release}}" data-service="{{service}}" data-notes-service="{{notesservice}}" data-notes="{{notes}}" data-keeper="{{keeper}}" data-hkp-howtos="{{howtos}}">{{{icon}}}<span>{{label}}</span></button>

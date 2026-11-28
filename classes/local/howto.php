@@ -80,6 +80,29 @@ class howto {
     }
 
     /**
+     * What panel/ayuda.js needs to open any piece without its button on the page (#pasos-<piece>, from the help of «No
+     * entiendo algo»): where the pieces are, their language, the words of the player and the title of each one. It loads
+     * the player on the page.
+     *
+     * @return array base, lang, ui and titles
+     */
+    public static function walks(): array {
+        global $PAGE;
+        $c = 'local_oksigeniahechauka';
+        $PAGE->requires->js(new \moodle_url('/local/oksigeniahechauka/panel/ayuda.js', ['v' => get_config($c, 'version')]));
+        $ui = [];
+        foreach (['prev', 'next', 'play', 'pause', 'again', 'close'] as $key) {
+            $ui[$key] = get_string('howto_' . $key, $c);
+        }
+        $titles = [];
+        foreach (self::PIECES as $piece) {
+            $titles[$piece] = get_string('howto_' . $piece, $c);
+        }
+        return ['base' => (new \moodle_url('/local/oksigeniahechauka/help/'))->out(false), 'lang' => self::lang(), 'ui' => $ui,
+            'titles' => $titles];
+    }
+
+    /**
      * Every piece, for the guide: its button, what it explains and its first frame.
      *
      * @return array

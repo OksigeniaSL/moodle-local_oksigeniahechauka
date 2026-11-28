@@ -36,13 +36,13 @@
     {{#hastabs}}<nav class="hkp-tabs" aria-label="{{#str}}tabs_label, local_oksigeniahechauka{{/str}}">{{#tabs}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{{icon}}}{{label}}</a>{{/tabs}}</nav>{{/hastabs}}
     <div class="hkp-gp">
     <div class="hkp-gp-main">
-    <section aria-labelledby="hkp-h-scr">
+    <section aria-labelledby="hkp-h-scr" data-oks-anchor="screens.list">
         <div class="hkp-sec-head"><h2 id="hkp-h-scr">{{#str}}screens, local_oksigeniahechauka{{/str}}</h2><span class="hkp-count">{{count}}</span><div class="hkp-sec-tools">{{#howtoscreen}}{{> local_oksigeniahechauka/howto_button }}{{/howtoscreen}}<button type="button" class="btn btn-primary" data-hkp-open="hkp-new-dialog">{{{icons.qr}}}{{#str}}addscreen_card, local_oksigeniahechauka{{/str}}</button></div></div>
         <ul class="hkp-glist">
             {{#rows}}<li><span class="hkp-mini"><span class="hkp-bezel{{#vertical}} is-v{{/vertical}}" data-state="{{state}}">{{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}{{^image}}<span class="hkp-bezel-off hkp-mini-icon" aria-hidden="true">{{{shapeicon}}}</span>{{/image}}<span class="hkp-led" aria-hidden="true"></span></span></span><span><b>{{name}}</b><span class="hkp-state" data-state="{{state}}"><span class="hkp-state-word"><span class="hkp-dot" aria-hidden="true"></span>{{label}}</span>{{#meta}} <span class="hkp-meta">{{meta}}</span>{{/meta}}</span></span><span class="hkp-chips">{{#groupnames}}<span class="hkp-chip is-small hkp-static">{{name}}</span>{{/groupnames}}</span><a class="btn btn-sm btn-outline-secondary" href="{{sheet}}">{{{icons.sliders}}}{{#str}}groups_sheet, local_oksigeniahechauka{{/str}}</a></li>{{/rows}}
         </ul>
     </section>
-    <section aria-labelledby="hkp-h-grp">
+    <section aria-labelledby="hkp-h-grp" data-oks-anchor="screens.groups">
         <div class="hkp-sec-head"><h2 id="hkp-h-grp">{{#str}}groups, local_oksigeniahechauka{{/str}}</h2><span class="hkp-count">{{groupcount}}</span>{{#hasgroups}}<div class="hkp-sec-tools"><button type="button" class="btn btn-outline-secondary" data-hkp-open="hkp-group-dialog">{{{icons.plus}}}{{#str}}groups_new, local_oksigeniahechauka{{/str}}</button></div>{{/hasgroups}}<p class="hkp-hint hkp-sec-hint">{{#str}}groups_help, local_oksigeniahechauka{{/str}}</p></div>
         {{^hasgroups}}<div class="hkp-none"><p>{{#str}}groups_none, local_oksigeniahechauka{{/str}}</p><button type="button" class="btn btn-outline-secondary" data-hkp-open="hkp-group-dialog">{{{icons.plus}}}{{#str}}groups_new, local_oksigeniahechauka{{/str}}</button></div>{{/hasgroups}}
         <div class="hkp-groups">
@@ -79,7 +79,7 @@
         </div>
     </section>
     </div>
-    <aside class="hkp-gp-side" aria-labelledby="hkp-h-perms">
+    <aside class="hkp-gp-side" aria-labelledby="hkp-h-perms" data-oks-anchor="screens.permissions">
         <div class="hkp-sec-head"><h2 id="hkp-h-perms">{{#str}}groups_permissions, local_oksigeniahechauka{{/str}}</h2>{{#howtoperms}}{{> local_oksigeniahechauka/howto_button }}{{/howtoperms}}<p class="hkp-hint hkp-sec-hint">{{#str}}groups_permissions_help, local_oksigeniahechauka{{/str}}</p></div>
         <article class="hkp-group is-perm" id="hkp-all" data-list="everywhere" data-group="0">
             <header class="is-stacked"><h3>{{#str}}groups_everywhere, local_oksigeniahechauka{{/str}}</h3><p class="hkp-hint">{{#str}}groups_everywhere_help, local_oksigeniahechauka{{/str}}</p></header>
@@ -116,7 +116,7 @@
         </form>
         <footer><button type="button" class="btn btn-outline-secondary" data-hkp-close>{{#str}}cancel{{/str}}</button><button type="submit" class="btn btn-primary" form="hkp-ng-form">{{#str}}groups_create, local_oksigeniahechauka{{/str}}</button></footer>
     </dialog>
-    <dialog class="hkp-dialog is-narrow" id="hkp-new-dialog" aria-labelledby="hkp-ns-h">
+    <dialog class="hkp-dialog is-narrow" id="hkp-new-dialog" aria-labelledby="hkp-ns-h" data-oks-anchor="screens.new">
         <header>{{{icons.qr}}}<h2 id="hkp-ns-h">{{#str}}addscreen_card, local_oksigeniahechauka{{/str}}</h2><button type="button" class="btn btn-icon" data-hkp-close aria-label="{{#str}}closebuttontitle{{/str}}">{{{icons.x}}}</button></header>
         <div class="hkp-dialog-body">
             <p class="hkp-block"><b>{{#str}}addscreen_step1, local_oksigeniahechauka{{/str}}</b> {{#str}}addscreen_step1_help, local_oksigeniahechauka{{/str}}</p>
