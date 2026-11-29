@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The boot screen of a Raspberry Pi says no word of any language: the mark, «Hechauka» and OKSIGENIA, without «por»,
+  since it shows before the screen knows its centre's language. The screens take it by themselves, with the signed
+  update of the device.
+
 ## 0.46.1
 
 - What walks on the ticker (the worm, the frog, the robin, the crane, the chameleon, the ducks, the paper boat) goes on

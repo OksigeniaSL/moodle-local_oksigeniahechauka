@@ -1,5 +1,5 @@
 # The boot of a Hechauka screen: the mark with its ribbon going from one screen to the other, in a loop, and under it the word
-# with «por OKSIGENIA», at the size of the screen.
+# with OKSIGENIA, no word of any language (it shows before the screen knows its centre's), at the size of the screen.
 Window.SetBackgroundTopColor(0.039, 0.180, 0.314);
 Window.SetBackgroundBottomColor(0.039, 0.180, 0.314);
 

@@ -283,12 +283,12 @@
   {
    "mode": "644",
    "path": "/usr/share/plymouth/themes/hechauka/hechauka.script",
-   "sha256": "efb11413d6b675514d350911a3acc940474fea68d5ad556114479ce58fef5c88"
+   "sha256": "47a3ac0f52c65e0ab39ab136a1837e34bd359187f63bf0f723fd6dbc2db1c4a6"
   },
   {
    "mode": "644",
    "path": "/usr/share/plymouth/themes/hechauka/palabra.png",
-   "sha256": "42d29a37897df2d7a625d347a287de82ce159d3870fa2be12ead119c40cb8cbf"
+   "sha256": "9cff9c6ed3a153a82261336ea82621fc7224785ecd9e337b6c5bda0ede404935"
   },
   {
    "mode": "644",
@@ -296,6 +296,6 @@
    "sha256": "2a75bc7fb95c0cf402ac330202224deec3f0bb6f68c08dc41b6de60c5cad047e"
   }
  ],
- "serie": 2026112202,
- "version": "30415701917ea406"
+ "serie": 2026112906,
+ "version": "34d57bad97cbba80"
 }
