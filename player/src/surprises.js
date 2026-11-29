@@ -28,6 +28,8 @@ const STEP_BASE = 1080;
 const BY_DISTANCE = {3: 1, 5: 1.25, 8: 1.5};
 // Stands off the very edge of the screen.
 const EDGE = 6;
+// How fast what walks on the ticker goes up or down to the edge in sight, when the birthday strip comes or goes: px a second.
+const FLOOR_GLIDE = 420;
 // Without news from the server for this long, it no longer knows what the sky is doing.
 const SKY_LASTS_MS = 3 * 3600000;
 // None takes this long: one that never ended would leave the screen without the others.
@@ -336,6 +338,22 @@ export function heightOf(meta, height, scale, ticker, random) {
 }
 
 /**
+ * Where the floor of one that walks goes in one frame: towards the edge in sight now (the birthday strip comes and goes with
+ * the slides), at most `most` px, so that it is lifted or set down and never jumps.
+ *
+ * @param {number} at the floor it goes on
+ * @param {number} target the edge in sight now
+ * @param {number} most px in this frame
+ * @returns {number}
+ */
+export function floorStep(at, target, most) {
+    if (Math.abs(target - at) <= most) {
+        return target;
+    }
+    return at + (target > at ? most : -most);
+}
+
+/**
  * Which pages a walk needs: fewer than all of them, with one gesture.
  *
  * @param {object} atlas
@@ -557,6 +575,8 @@ class Walk {
         this.layer = layer;
         this.page = -1;
         this.timer = 0;
+        // The edge in sight, for what walks on the ticker (set by who starts it).
+        this.follow = null;
         this.water = m.agua ? new Water(layer, m.agua, base) : null;
         this.root = document.createElement('div');
         css(this.root, {position: 'absolute', left: '0', top: '0', width: m.cell.w + 'px', height: m.cell.h + 'px',
@@ -754,6 +774,10 @@ class Walk {
             y = height - m.estados.para.avance.reduce((total, step) => total + step[1], 0) * scale;
         }
         this.floor = plan.leap || m.posa ? height : undefined;
+        // The edge it goes on, and the one in sight: looked at every few frames, as the strip comes and goes with the slides.
+        let base = height;
+        let target = height;
+        let look = 0;
         const below = (m.cell.h - m.anchor.y) * scale;
         // On a whole pixel, for it to be as sharp as it can when still.
         this.threadX = Math.round(plan.from) + 0.5;
@@ -767,6 +791,20 @@ class Walk {
         const frame = () => {
             const now = steps[step];
             const st = m.estados[now.state];
+            if (this.follow) {
+                if (--look < 0) {
+                    target = this.follow();
+                    look = 3;
+                }
+                const next = floorStep(base, target, FLOOR_GLIDE * scale / st.fps);
+                if (next !== base) {
+                    y += next - base;
+                    if (this.floor !== undefined) {
+                        this.floor += next - base;
+                    }
+                    base = next;
+                }
+            }
             const back = before.length && now.state === 'entra' ? before.shift() : null;
             this.draw(now.state, back ? 0 : i, x, y, scale, plan.dir < 0);
             due += 1000 / st.fps;
@@ -1309,6 +1347,10 @@ export class Surprises {
                 walk.bottom = height;
                 // What hangs by its feet from the top edge (the bat) stops with them on it.
                 const stop = atlas.meta.cuelga ? 0 : heightOf(atlas.meta, height, scale, this.hooks.floor(), Math.random);
+                // What walks on the ticker goes on the edge in sight, the strip's when it is there, also when it comes or goes.
+                if (!atlas.meta.altura && !atlas.meta.cuelga && !drops && !walk.water) {
+                    walk.follow = () => heightOf(atlas.meta, height, scale, this.hooks.floor(), Math.random);
+                }
                 const plan = drops ? dropOf(atlas.meta, width, height, stop, scale, gesture, Math.random) :
                     atlas.meta.estados.cruza.hilo || atlas.meta.cuelga ? hangOf(atlas.meta, width, stop, scale, Math.random) :
                         (atlas.meta.estados.entra && jumpOf(atlas.meta, width, height, stop, scale, Math.random)) ||

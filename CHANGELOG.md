@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.46.1
+
+- What walks on the ticker (the worm, the frog, the robin, the crane, the chameleon, the ducks, the paper boat) goes on
+  the edge in sight while it walks: when the birthday strip comes or goes with a slide, it is lifted onto it or set down
+  on the ticker, instead of staying on the edge it found when it started, over the names of the strip or in the air.
+- Over a full-screen picture, they go on the birthday strip or on the important band, which stay in sight there, and
+  no longer on the bottom edge, over their text.
+
 ## 0.46.0
 
 - A new Surprise for rainy days, the paper boat: it sails along the edge of the ticker, stops and looks at you, and a

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
-import {cleanOf, dropOf, dueAfter, filesOf, hangOf, heightOf, inSeason, isRaining, jumpOf, leapOf, pagesOf, scaleOf, stepsOf, Surprises, tileOf, walkOf} from '../src/surprises.js';
+import {cleanOf, dropOf, dueAfter, filesOf, floorStep, hangOf, heightOf, inSeason, isRaining, jumpOf, leapOf, pagesOf, scaleOf, stepsOf, Surprises, tileOf, walkOf} from '../src/surprises.js';
 
 const atlasOf = (id) => JSON.parse(readFileSync(new URL('../sorpresas/' + id + '/spr.' + id + '.atlas.json', import.meta.url), 'utf8'));
 const atlas = atlasOf('gusanito');
@@ -621,4 +621,20 @@ test('the mother duck stops where her ducklings come in from out of sight, on an
             }
         }
     }
+});
+
+test('what walks on the ticker goes up onto the birthday strip when it comes, and down when it goes, without jumping', () => {
+    // The strip comes in under one that walks on the ticker at 1012: it is lifted to 880, a step at a time.
+    let at = 1012;
+    const steps = [];
+    while (at !== 880) {
+        at = floorStep(at, 880, 28);
+        steps.push(at);
+        assert.ok(steps.length < 10);
+    }
+    assert.deepEqual(steps, [984, 956, 928, 900, 880]);
+    // And down again when it goes; what is already there stays.
+    assert.equal(floorStep(880, 1012, 28), 908);
+    assert.equal(floorStep(1012, 1012, 28), 1012);
+    assert.equal(floorStep(1012, 1000, 28), 1000);
 });

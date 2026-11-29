@@ -241,13 +241,15 @@ export class Screen {
 
     /** Where the ticker starts, when it is in sight: something to walk on. */
     tickerTop() {
-        if (FULL[this.frame.getAttribute('data-composicion')]) {
-            return null;
-        }
-        // Over the birthday strip when it is there: it is the edge that is in sight.
+        // Over the birthday strip when it is there: it is the edge that is in sight, also over a full-screen picture.
         const strip = this.birthdayStrip.getBoundingClientRect();
         if (strip.height > 0 && strip.top < window.innerHeight) {
             return strip.top;
+        }
+        // A full-screen composition takes the ticker away, all but the important band over a full-screen picture.
+        const comp = this.frame.getAttribute('data-composicion');
+        if (FULL[comp] && !(comp === 'foto-completa' && this.ticker.classList.contains('hk-cinta-importante'))) {
+            return null;
         }
         const box = this.ticker.getBoundingClientRect();
         return box.height > 0 && box.top < window.innerHeight ? box.top : null;
