@@ -424,7 +424,7 @@ class compose {
     }
 
     /**
-     * «Apaisada · 1600 × 1067», «Vídeo vertical · 1080 × 1920 · 0:08».
+     * «Apaisada, 1600 × 1067», «Vídeo vertical, 1080 × 1920, 0:08».
      *
      * @param int $width
      * @param int $height
@@ -443,7 +443,7 @@ class compose {
             $s = (int) round($seconds);
             $parts[] = floor($s / 60) . ':' . sprintf('%02d', $s % 60);
         }
-        return implode(' · ', $parts);
+        return implode(', ', $parts);
     }
 
     /**

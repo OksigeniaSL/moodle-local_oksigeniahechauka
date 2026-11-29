@@ -154,7 +154,7 @@
 .hk-pa-texto > * {
     flex: none;
 }
-.hk .hk-pa-cuando {                     /* how near: «Este sábado», «Hoy · 10:00 – 13:00», on a tag of the accent */
+.hk .hk-pa-cuando {                     /* how near: «Este sábado», «Hoy» and «10:00 – 13:00» with room between, on a tag of the accent */
     align-self: flex-start;
     max-width: 100%;
     padding: .28em .6em .3em;
@@ -407,6 +407,12 @@
     justify-content: flex-end;
     align-self: flex-end;
     margin: 4rem 0 0 3rem;
+}
+
+/* How near (or the date) and the hours on the tag: room between them, no sign. */
+.hk .hk-pa-cerca,
+.hk .hk-pa-fecha {
+    margin-right: .6em;
 }
 
 /* --- The date on the tag, when the leaf is not there and «Faltan 12 días» does not say which day ---------------------- */

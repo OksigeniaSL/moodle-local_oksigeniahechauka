@@ -48,7 +48,7 @@ class sheet {
         if (isset($device['temp'])) {
             $hot = ($device['throttled'] ?? '0x0') !== '0x0';
             $out[] = ['term' => get_string('sheet_temp', $c), 'value' => round($device['temp']) . ' °C' .
-                ($hot ? ' · ' . get_string('sheet_temp_hot', $c) : '')];
+                ($hot ? ', ' . get_string('sheet_temp_hot', $c) : '')];
         }
         if (!empty($device['last_reboot'])) {
             $out[] = ['term' => get_string('sheet_rebooted', $c), 'value' => $device['last_reboot']];
@@ -147,7 +147,7 @@ class sheet {
             'id' => (int) $screen->id,
             'name' => format_string($screen->name),
             'rawname' => $screen->name,
-            'proposal' => proposal::button(get_string('tab_screens', $c) . ' · ' . format_string($screen->name)),
+            'proposal' => proposal::button(get_string('tab_screens', $c) . ', ' . format_string($screen->name)),
             'back' => (new \moodle_url('/local/oksigeniahechauka/screens.php'))->out(false),
             'backlabel' => get_string('tab_screens', $c),
             'backicon' => icons::svg('back'),

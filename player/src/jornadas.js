@@ -315,12 +315,12 @@ export function buildOpenAct(c, act, phase, o) {
     const near = day ? (s.open_today || '') : whenWords(act, now, s, o.capitalDays);
     const far = !day && daysBetween(now, act.timestart * 1000) > 6;
     if (near) {
-        tag.appendChild(el('span', 'hk-pa-cerca', near + ' · '));
+        tag.appendChild(el('span', 'hk-pa-cerca', near));
     }
     // «Faltan 12 días» does not say which day: without its leaf, the date takes its place.
     if (far) {
         tag.classList.add('hk-pa-lejos');
-        tag.appendChild(el('span', 'hk-pa-fecha', dateOf(act, s) + ' · '));
+        tag.appendChild(el('span', 'hk-pa-fecha', dateOf(act, s)));
     }
     tag.appendChild(el('span', 'hk-pa-horas', hoursOf(act, s)));
     words.appendChild(tag);
@@ -341,7 +341,7 @@ export function buildOpenAct(c, act, phase, o) {
         facts.push(act.centre);
     }
     if (facts.length) {
-        words.appendChild(el('p', 'hk-pa-donde', facts.join(' · ')));
+        words.appendChild(el('p', 'hk-pa-donde', facts.join(', ')));
     }
     const turns = turnsOf(act, now);
     if (turns.length > 1 && turns.length <= TURNS_MOST[day ? 'ahora' : 'antes']) {

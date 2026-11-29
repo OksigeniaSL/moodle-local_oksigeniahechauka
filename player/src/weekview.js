@@ -92,7 +92,7 @@ export function buildWeek(week, labels) {
             stage(b, t.color);
             const text = el('p', 'hk-tramo-texto');
             text.appendChild(el('b', '', t.title));
-            const line = [t.group, t.note].filter(Boolean).join(' · ');
+            const line = [t.group, t.note].filter(Boolean).join(', ');
             if (line) {
                 const small = el('small', '', line);
                 small.hkShort = t.group;

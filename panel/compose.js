@@ -651,7 +651,7 @@
                 });
                 const name = q('#hkp-photos-name');
                 if (name && photos.files.length) {
-                    name.textContent = String(photos.files.length) + ' · ' + photos.files[0].name;
+                    name.textContent = String(photos.files.length) + ', ' + photos.files[0].name;
                 }
             });
         }

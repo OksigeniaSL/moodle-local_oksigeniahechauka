@@ -1301,6 +1301,10 @@
     font-size: 3.6rem;
     font-weight: 700;
 }
+/* The hours beside the title, with room and no sign; under it, where the layout puts them on their own line. */
+.hk-tc-como h2 .hk-tc-horas {
+    margin-left: .6em;
+}
 /* The whole plan, never cropped: every label of the way reads whole. */
 .hk-tc-plano {
     display: block;
@@ -2010,9 +2014,9 @@
 .hk-vertical .hk-tc-media.hk-tc-sin-plano .hk-tc-como {
     justify-content: center;
 }
-.hk-vertical .hk-tc-holgada.hk-tc-sin-plano .hk-tc-como h2 .hk-tc-punto,
-.hk-vertical .hk-tc-media.hk-tc-sin-plano .hk-tc-como h2 .hk-tc-punto {
-    display: none;
+.hk-vertical .hk-tc-holgada.hk-tc-sin-plano .hk-tc-como h2 .hk-tc-horas,
+.hk-vertical .hk-tc-media.hk-tc-sin-plano .hk-tc-como h2 .hk-tc-horas {
+    margin-left: 0;
 }
 .hk-vertical .hk-tc-media.hk-tc-sin-plano .hk-tc-quien b {
     font-size: 9.6rem;
@@ -2211,8 +2215,8 @@
 .hk-horizontal .hk-tc-holgada.hk-tc-sin-plano .hk-tc-como p {
     font-size: 5rem;
 }
-.hk-horizontal .hk-tc-columna .hk-tc-como h2 .hk-tc-punto {
-    display: none;
+.hk-horizontal .hk-tc-columna .hk-tc-como h2 .hk-tc-horas {
+    margin-left: 0;
 }
 .hk-horizontal .hk-tc-columna .hk-tc-como h2 small {
     display: block;

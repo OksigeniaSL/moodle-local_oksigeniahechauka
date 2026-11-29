@@ -1,5 +1,5 @@
 // The place of a screen (screen.place of the manifest: a library, a canteen, an office, a gym) and whether it is open now,
-// said in words from the screen's own clock: «Abierto · hasta las 17:00», «Cerrado · abre mañana a las 8:00». Nothing here
+// said in words from the screen's own clock: «Abierto» and «hasta las 17:00», «Cerrado» and «abre mañana a las 8:00». Nothing here
 // touches the page, so it is tested on its own (test/sitio.test.js).
 //
 //   screen.place = {name: 'Biblioteca', hours: [{days: [1, 2, 3, 4, 5], from: '08:00', until: '17:00'}],
@@ -168,7 +168,7 @@ function capital(s) {
 }
 
 /**
- * The state in one line: «Abierto · hasta las 17:00», «Cerrado · abre el lunes a las 8:00».
+ * The state and what follows: «Abierto» and «hasta las 17:00», «Cerrado» and «abre el lunes a las 8:00».
  *
  * @param {object|null} state from placeState
  * @param {object} w placeWords
@@ -220,8 +220,8 @@ export function todayHours(place, wall, w) {
 }
 
 /**
- * The week's hours, the days with the same hours together: «Lunes a jueves · 8:00 – 17:00», «Viernes · 8:00 – 14:00»,
- * «Sábado y domingo · Cerrado». The days the centre closes are not in it: they are the state's.
+ * The week's hours, the days with the same hours together: «Lunes a jueves», «8:00 – 17:00»; «Viernes», «8:00 – 14:00»;
+ * «Sábado y domingo», «Cerrado». The days the centre closes are not in it: they are the state's.
  *
  * @param {object} place
  * @param {object} w placeWords

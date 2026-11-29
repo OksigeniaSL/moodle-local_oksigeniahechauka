@@ -525,14 +525,13 @@
 .hk-sitio-estado span {
     font-weight: 700;
 }
-.hk-sitio-sep {
-    font-style: normal;
-    font-weight: 700;
-    white-space: pre;
+/* the state and what follows, on one line with room between them (no sign) */
+.hk-sitio-mas {
+    margin-left: .6em;
 }
-/* in two lines: the second under the first, where the words start, with no separator */
-.hk-sitio-estado-dos .hk-sitio-sep {
-    display: none;
+/* in two lines: the second under the first, where the words start */
+.hk-sitio-estado-dos .hk-sitio-mas {
+    margin-left: 0;
 }
 .hk-sitio-estado-dos span {
     width: 100%;

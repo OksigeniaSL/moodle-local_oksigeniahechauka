@@ -680,3 +680,8 @@ body {
     }
 }
 
+/* Two facts of a different kind side by side (a day and a group, a group and an hour): each in its span, with room
+   between them and no sign (src/lista.js, 29 November 2026). */
+.hk-aparte + .hk-aparte {
+    margin-left: .6em;
+}

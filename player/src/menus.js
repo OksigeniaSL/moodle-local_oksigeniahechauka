@@ -13,6 +13,7 @@
 // «y N más»). Chromium 56: a <table> (no grid there), flexbox, margins for gaps.
 import {PLATE, fitWord, menuKind} from './lead.js';
 import {allergenNode, drawn} from './alergenos.js';
+import {listOf} from './lista.js';
 
 // How many menus a table holds, and how many tables a page.
 const PER_TABLE = {h: {3: 4, 5: 3, 8: 1}, v: {3: 2, 5: 2, 8: 1}};
@@ -51,7 +52,7 @@ export function menuShort(name) {
 
 /**
  * The day's menus as the slide needs them, from the item of the menu: each menu with its short name and kind, each of its
- * courses as one text (its dishes, «·» between) with its allergens, the courses in the order they first come, and which
+ * courses as one text (its dishes as a list, «a, b y c») with its allergens, the courses in the order they first come, and which
  * menus share each dish. Null when there is no canteen.
  *
  * @param {object} item {label, note, closed, menus: [{name, courses: [{label, dishes, allergens}]}], allergennames}
@@ -86,7 +87,7 @@ export function menusData(item, fallback) {
                     }
                 });
             });
-            by[key] = {text: dishes.join(' · '), same: norm(dishes.join(' · ')), allergens};
+            by[key] = {text: listOf(dishes, true), same: norm(dishes.join('\n')), allergens};
         });
         return {name: menu.name || '', word: names.word, short: names.short, kind: menuKind(menu.name), by};
     });

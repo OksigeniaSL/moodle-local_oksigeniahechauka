@@ -19,7 +19,7 @@ body.hkp-page #page.drawers .main-inner {
     pointer-events: none;
 }
 
-/* A state keeps its dot and its word together; only what follows («· se enciende el jueves…») wraps. */
+/* A state keeps its dot and its word together; only what follows («se enciende el jueves…») wraps. */
 .hkp-state-word {
     display: inline-flex;
     align-items: center;
@@ -699,8 +699,8 @@ dialog.hkp-dialog > footer {
     .hkp-screen .hkp-state .hkp-meta {
         display: block;
     }
-    .hkp-screen .hkp-state .hkp-meta::before {
-        content: none;
+    .hkp-screen .hkp-state .hkp-meta {
+        margin-inline-start: 0;
     }
     .hkp-dialog > footer .btn {
         flex: 1 1 100%;
@@ -709,8 +709,8 @@ dialog.hkp-dialog > footer {
 .hkp-state-word {
     white-space: normal;
 }
-.hkp-state .hkp-meta::before {
-    content: "· ";
+.hkp-state .hkp-meta {
+    margin-inline-start: .5em;
 }
 .hkp-row {
     align-items: start;
@@ -2509,9 +2509,7 @@ dialog.hkp-dialog > footer {
     font-family: var(--hkg-letter);
     font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .16em;
     line-height: 1.2;
-    text-transform: uppercase;
 }
 .hk-greeting-kicker svg {
     flex: none;

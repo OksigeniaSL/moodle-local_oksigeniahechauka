@@ -80,7 +80,7 @@ function agendaItem(days, words) {
         day.appendChild(head);
         if (d.holiday) {
             const h = el('p', 'hk-zonas-ev hk-zonas-festivo');
-            const said = [d.holiday.label || words.holiday, d.holiday.name].filter(Boolean).join(' · ');
+            const said = [d.holiday.label || words.holiday, d.holiday.name].filter(Boolean).join(': ');
             h.appendChild(el('span', 'hk-zonas-ev-titulo', said));
             day.appendChild(h);
         }
@@ -123,9 +123,8 @@ export function buildPlaceCard(place, wall, w, names) {
     state.appendChild(el('i', 'hk-sitio-punto'));
     state.appendChild(el('b', '', line.state));
     if (line.more) {
-        // The separator only between the two on one line: in two, the second starts clean under the first.
-        state.appendChild(el('i', 'hk-sitio-sep', ' · '));
-        state.appendChild(el('span', '', line.more));
+        // Room between the two on one line (zonas.css); in two, the second starts clean under the first.
+        state.appendChild(el('span', 'hk-sitio-mas', line.more));
     }
     words.appendChild(state);
     card.setAttribute('data-estado', line.state === w.place_open ? 'abierto' : 'cerrado');

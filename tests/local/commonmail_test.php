@@ -135,7 +135,7 @@ final class commonmail_test extends \advanced_testcase {
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user(['firstname' => 'Lucas', 'lang' => 'en']);
         $a = (object) ['month' => 'November 2026', 'percent' => '97', 'url' => 'https://example.com/report.php'];
-        $rows = [['label' => 'Library', 'value' => '97 % of its hours · No cuts']];
+        $rows = [['label' => 'Library', 'value' => '97 % of its hours, no cuts']];
         $pieces = report::letter($user, 'The screens in November 2026', $a, $rows, 'en');
         $this->assertSame(['paragraph', 'data', 'small', 'action'], $this->kinds($pieces));
         $this->assertSame('How the screens did in November 2026, each within its hours:', $pieces['blocks'][0]['paragraph']);

@@ -60,7 +60,7 @@ final class compose_test extends \advanced_testcase {
         $this->assertSame('today', compose::default_when('ticker', '2026-11-06'));
         $this->assertSame('twoweeks', compose::default_when('media', $today));
         $this->assertSame('untilover', compose::default_when('event', $today));
-        $this->assertSame('Portrait photo · 683 × 1024', compose::file_about(683, 1024, false));
+        $this->assertSame('Portrait photo, 683 × 1024', compose::file_about(683, 1024, false));
     }
 
     /**

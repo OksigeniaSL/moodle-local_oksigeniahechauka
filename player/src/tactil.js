@@ -24,6 +24,7 @@
 import {allergenNode, drawn} from './alergenos.js';
 import {FOOD} from './comida.js';
 import {here} from './zone.js';
+import {apart, listOf} from './lista.js';
 
 /** The doors, in the order of the contract, each with the colour of the skin it wears and its audience. */
 export const DOORS = [
@@ -873,7 +874,7 @@ export class Tactil {
         const later = !!(next && !next.day.today);
         if (next) {
             lines.push([capital(next.day.label || next.day.weekday) + (next.ev.time ? ', ' + next.ev.time : '') + ': ', next.ev.title,
-                next.ev.group ? ' · ' + next.ev.group : '']);
+                next.ev.group ? ', ' + next.ev.group : '']);
         }
         const important = (d.notices || []).filter(function (n) {
             return n.tone === 'important';
@@ -1054,9 +1055,9 @@ export class Tactil {
                     p.appendChild(el('i', 'hk-tc-comida hk-tc-comida-' + drawing));
                 }
                 p.appendChild(el('small', '', c.label));
-                p.appendChild(el('b', '', c.dishes.map(function (x) {
+                p.appendChild(el('b', '', listOf(c.dishes.map(function (x) {
                     return x.text;
-                }).join(' · ')));
+                }), true)));
                 row.appendChild(p);
             });
             big.appendChild(row);
@@ -1359,7 +1360,7 @@ export class Tactil {
             if (a.stages && a.stages.length) {
                 const pills = el('div', 'hk-tc-etapas');
                 a.stages.forEach(function (st) {
-                    const pill = el('span', '', st.name + (st.line ? ' · ' + st.line : ''));
+                    const pill = el('span', '', st.name + (st.line ? ', ' + st.line : ''));
                     pill.setAttribute('data-n', String(st.color || ''));
                     pills.appendChild(pill);
                 });
@@ -1409,7 +1410,7 @@ export class Tactil {
                     pic.appendChild(im);
                 }
                 const words = el('div', 'hk-tc-momento-pie');
-                words.appendChild(el('b', '', (m.time ? m.time + ' · ' : '') + (m.title || '')));
+                words.appendChild(apart(el('b'), [m.time, m.title]));
                 if (m.words) {
                     words.appendChild(el('span', '', m.words));
                 }
@@ -1457,8 +1458,7 @@ export class Tactil {
         const how = el('div', 'hk-tc-tarjeta hk-tc-llena hk-tc-como');
         const h2 = el('h2', '', this.word('touch_visit_how'));
         const end = v.timeend || (v.timestart + (v.minutes || 60) * 60);
-        h2.appendChild(el('small', 'hk-tc-punto', ' · '));
-        h2.appendChild(el('small', '', this.word('touch_from_to', {a: hourOf(v.timestart), b: hourOf(end)})));
+        h2.appendChild(el('small', 'hk-tc-horas', this.word('touch_from_to', {a: hourOf(v.timestart), b: hourOf(end)})));
         how.appendChild(h2);
         const plan = v.plan ? this.o.media(v.plan) : null;
         if (plan) {
@@ -1473,9 +1473,9 @@ export class Tactil {
             how.appendChild(el('p', '', v.where));
         }
         if (v.turns && v.turns.length > 1) {
-            const t = el('p', 'hk-tc-turnos', this.word('touch_turns') + ': ' + v.turns.map(function (x) {
+            const t = el('p', 'hk-tc-turnos', this.word('touch_turns') + ': ' + listOf(v.turns.map(function (x) {
                 return hourOf(x.timestart);
-            }).join(' · '));
+            })));
             how.appendChild(t);
         }
         room.appendChild(how);
@@ -1514,7 +1514,7 @@ export class Tactil {
         const card = el('div', 'hk-tc-tarjeta hk-tc-acto-grande' + (web ? '' : ' hk-tc-acto-suelto'));
         card.appendChild(leafOf(first));
         const words = el('div', 'hk-tc-acto-texto');
-        words.appendChild(el('span', 'hk-tc-cuando', dayOfIt(first) + ' · ' + whenOf(first)));
+        words.appendChild(el('span', 'hk-tc-cuando', dayOfIt(first) + ', ' + whenOf(first)));
         // A word of a letter or two never ends a line, nor a dash starts one.
         words.appendChild(el('h2', '', first.name.replace(/\s([-–—])\s/g, '\u00a0$1 ').replace(/(\s[^\s–—-]{1,2})\s/g,
             '$1\u00a0')));
@@ -1537,7 +1537,7 @@ export class Tactil {
                 one.appendChild(leafOf(act));
                 const says = el('div');
                 says.appendChild(el('b', '', act.name));
-                says.appendChild(el('span', '', dayOfIt(act) + ' · ' + whenOf(act)));
+                says.appendChild(el('span', '', dayOfIt(act) + ', ' + whenOf(act)));
                 if (act.place) {
                     says.appendChild(el('span', '', act.place));
                 }

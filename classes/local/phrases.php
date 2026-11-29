@@ -188,7 +188,7 @@ class phrases {
             $parts[] = get_string('everyweeks_n', $c, $when['every']);
         }
         if ($parts && !$out['soon']) {
-            $out['small'] = implode(' · ', $parts);
+            $out['small'] = implode(', ', $parts);
         }
         return $out;
     }

@@ -42,7 +42,9 @@ class birthdayspage {
         $months = \core_calendar\type_factory::get_calendar_instance()->get_months();
         $monthlist = [];
         foreach ($months as $n => $name) {
-            $monthlist[] = ['value' => $n, 'label' => $name];
+            // Sentence case: «Enero», not «enero» (the calendar gives it in lower case in some languages).
+            $label = \core_text::strtoupper(\core_text::substr($name, 0, 1)) . \core_text::substr($name, 1);
+            $monthlist[] = ['value' => $n, 'label' => $label];
         }
         $people = [];
         $rows = birthdays::all();

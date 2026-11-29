@@ -458,7 +458,7 @@
  *     <div class="hk-tipografica-marcador"><p class="hk-tipografica-etiqueta">Faltan</p>
  *       <div class="hk-paletas hk-tipografica-paletas"><b class="hk-paleta">3</b></div></div>
  *     <div class="hk-tipografica-lado"><p class="hk-tipografica-dias">días para</p>
- *       <h2 class="hk-tipografica-texto">Acampada</h2><p class="hk-tipografica-pie">Jue 5 · 3.º ESO</p></div> */
+ *       <h2 class="hk-tipografica-texto">Acampada</h2><p class="hk-tipografica-pie"><span>Jue 5</span><span>3.º ESO</span></p></div> */
 .hk-tipografica[data-tipo="cuenta"] {
     flex-direction: row;
     align-items: center;

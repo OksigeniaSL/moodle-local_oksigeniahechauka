@@ -518,7 +518,7 @@ class home {
                 $parts[] = get_string('health_last', $c, phrases::ago($now - $last));
             }
             return ['ok' => true, 'title' => count($cards) === 1 ? get_string('health_one', $c) :
-                get_string('health_all', $c, count($cards)), 'detail' => implode(' · ', $parts)];
+                get_string('health_all', $c, count($cards)), 'detail' => implode(', ', $parts)];
         }
         $sentences = [];
         if ($down) {
@@ -745,8 +745,8 @@ class home {
         }
         if ($item->type === 'event' && !empty($data['start'])) {
             $start = (int) $data['start'];
-            $meta[] = ['text' => trim(items::plain((string) $item->body) . ' · ' .
-                phrases::weekday(schedule::day($start)) . ', ' . phrases::hour($start), ' ·')];
+            $meta[] = ['text' => trim(items::plain((string) $item->body) . ', ' .
+                phrases::weekday(schedule::day($start)) . ', ' . phrases::hour($start), ' ,')];
         }
         if ($item->type === 'table') {
             $meta[] = ['text' => ($data['result'] ?? '') === 'ok' ? get_string('table_meta', $c, (object) [
@@ -829,9 +829,9 @@ class home {
             'mine' => (int) ($item->createdby ?? 0) === $userid,
             'title' => $title,
             'thumb' => $thumb,
-            'kind' => get_string('kind_' . $kind, $c) . ($thumb['video'] ? ' · ' . $thumb['video'] : '') .
-                ($thumb['unready'] ? ' · ' . $thumb['unready'] : '') .
-                ($photos ? ' · ' . get_string('kind_album_photos', $c, $photos) : ''),
+            'kind' => get_string('kind_' . $kind, $c) . ($thumb['video'] ? ', ' . $thumb['video'] : '') .
+                ($thumb['unready'] ? ', ' . $thumb['unready'] : '') .
+                ($photos ? ', ' . get_string('kind_album_photos', $c, $photos) : ''),
             'kindicon' => icons::svg(['photo' => 'photo', 'video' => 'video', 'album' => 'photo', 'notice' => 'notice',
                 'event' => 'event', 'ticker' => 'ticker', 'agenda' => 'agenda', 'table' => 'table', 'urgent' => 'urgent'][$kind]),
             'meta' => $meta,

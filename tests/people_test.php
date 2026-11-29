@@ -60,7 +60,7 @@ final class people_test extends \advanced_testcase {
         $found = people::find('dperez@cen', []);
         $this->assertCount(1, $found);
         $this->assertSame('Darío Pérez', $found[0]['name']);
-        $this->assertSame('Secretaría · dperez@centre.example', $found[0]['detail']);
+        $this->assertSame('Secretaría, dperez@centre.example', $found[0]['detail']);
         $this->assertSame('DP', $found[0]['initials']);
 
         // Less than two characters, nobody.

@@ -98,7 +98,7 @@ class place {
     }
 
     /**
-     * «28,4853° N · 16,3201° O», with the decimal mark of the language.
+     * «28.4853° N, 16.3201° O», always with a decimal point, so the comma between the two reads.
      *
      * @param float $lat
      * @param float $lon
@@ -107,9 +107,9 @@ class place {
     public static function degrees(float $lat, float $lon): string {
         $c = self::C;
         $n = function (float $v): string {
-            return format_float(abs($v), 4, true, false);
+            return number_format(abs($v), 4, '.', '');
         };
-        return $n($lat) . '° ' . get_string($lat >= 0 ? 'place_north' : 'place_south', $c) . ' · ' .
+        return $n($lat) . '° ' . get_string($lat >= 0 ? 'place_north' : 'place_south', $c) . ', ' .
             $n($lon) . '° ' . get_string($lon >= 0 ? 'place_east' : 'place_west', $c);
     }
 

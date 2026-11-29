@@ -23,7 +23,7 @@
     Example context (json):
     {
         "style": "", "isform": true, "title": "Una pantalla nueva", "action": "#", "sesskey": "abc", "code": "KM7 Q4X",
-        "about": "Código KM7 Q4X · 1920 × 1080, horizontal", "vertical": false, "replace": false, "name": "",
+        "about": "Código KM7 Q4X, 1920 × 1080, horizontal", "vertical": false, "replace": false, "name": "",
         "groups": [{"id": 1, "name": "Infantil", "checked": false}], "screens": [], "hasscreens": false,
         "errors": {}, "icons": {"plus": ""}, "strings": "{}"
     }
@@ -51,7 +51,7 @@
         {{#hasscreens}}
         <fieldset class="hkp-pick hkp-plain hkp-claim-part" id="hkp-claim-replace">
             <legend class="hkp-label">{{#str}}claim_which, local_oksigeniahechauka{{/str}}</legend>
-            {{#screens}}<label><input type="radio" name="screenid" value="{{id}}"{{#checked}} checked{{/checked}}><b>{{name}}</b><span class="hkp-state" data-state="{{state}}"><span class="hkp-state-word"><span class="hkp-dot" aria-hidden="true"></span>{{label}}</span>{{#meta}} <span class="hkp-meta">· {{meta}}</span>{{/meta}}</span>{{#down}}<span>{{#str}}claim_isthis, local_oksigeniahechauka{{/str}}</span>{{/down}}</label>{{/screens}}
+            {{#screens}}<label><input type="radio" name="screenid" value="{{id}}"{{#checked}} checked{{/checked}}><b>{{name}}</b><span class="hkp-state" data-state="{{state}}"><span class="hkp-state-word"><span class="hkp-dot" aria-hidden="true"></span>{{label}}</span>{{#meta}}<span class="hkp-meta">{{meta}}</span>{{/meta}}</span>{{#down}}<span>{{#str}}claim_isthis, local_oksigeniahechauka{{/str}}</span>{{/down}}</label>{{/screens}}
         </fieldset>
         {{/hasscreens}}
         <button type="submit" class="btn btn-primary btn-lg" id="hkp-claim-go">{{#replace}}{{#str}}claim_change, local_oksigeniahechauka{{/str}}{{/replace}}{{^replace}}{{#str}}claim_start, local_oksigeniahechauka{{/str}}{{/replace}}</button>

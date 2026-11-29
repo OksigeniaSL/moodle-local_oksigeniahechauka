@@ -84,7 +84,7 @@ class claimpage {
             'action' => (new \moodle_url('/local/oksigeniahechauka/claim.php', ['code' => $code]))->out(false),
             'sesskey' => sesskey(),
             'code' => self::spaced($code),
-            'about' => implode(' · ', $about),
+            'about' => implode(', ', $about),
             'vertical' => $height > $width,
             'replace' => $replace,
             'name' => optional_param('name', '', PARAM_TEXT),

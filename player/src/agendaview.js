@@ -4,6 +4,7 @@
 // not fit whole does not show. From the art direction's demo: construirMes, construirAgenda, partirDias, paradasAgenda,
 // calendarioEnParada, irAParada, arrancarAgenda. Measured with the layer in the page.
 
+import {apart} from './lista.js';
 import {stage} from './today.js';
 
 /** The most events by the distance it is read from. */
@@ -122,9 +123,9 @@ function buildEvent(e) {
         b.appendChild(el('b', 'hk-agenda-hora', e.time));
     }
     b.appendChild(el('span', 'hk-agenda-titulo', e.title));
-    const said = [e.group, e.time && e.until ? e.time : '', e.until].filter(Boolean).join(' · ');
-    if (said) {
-        b.appendChild(el('small', 'hk-agenda-quien', said));
+    const said = [e.group, e.time && e.until ? e.time : '', e.until].filter(Boolean);
+    if (said.length) {
+        b.appendChild(apart(el('small', 'hk-agenda-quien'), said));
     }
     return b;
 }

@@ -326,6 +326,8 @@ class report {
                         $strings->get_string($cuts === 1 ? 'report_cuts_one' : 'report_cuts_many', $c, $cuts, $lang),
                 ];
                 $lines[] = $strings->get_string('report_line', $c, $b, $lang);
+                // After a comma, in lower case: «97 % de su horario, sin cortes».
+                $b->cutsrow = \core_text::strtolower(\core_text::substr($b->cuts, 0, 1)) . \core_text::substr($b->cuts, 1);
                 $rows[] = [
                     'label' => commonmail::plain($b->name),
                     'value' => $strings->get_string('report_mail_row', $c, $b, $lang),

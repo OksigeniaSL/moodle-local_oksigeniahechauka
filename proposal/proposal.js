@@ -931,6 +931,27 @@
     // path, so that the same piece can be found again and the suggestions about it put together. Among the pieces that
     // can be named, the one whose box falls most inside the box of the mark wins, with a quarter at least.
     var PIECES = 'button, label, a[href], input, select, textarea, summary, th, h1, h2, h3, h4, [role="button"], [role="tab"]';
+    // What a person can see: a box, and nothing that the browser skips, such as the content of a closed <details> (Chrome
+    // gives it a box under content-visibility: hidden) or a piece with visibility: hidden.
+    function visible(node, box) {
+        if (node.checkVisibility) {
+            if (!node.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })) {
+                return false;
+            }
+        } else {
+            // Browsers without it: inside each closed <details>, only its own <summary> shows.
+            var shut = node.parentElement && node.parentElement.closest('details:not([open])');
+            while (shut) {
+                var summary = shut.querySelector(':scope > summary');
+                if (!summary || !summary.contains(node)) {
+                    return false;
+                }
+                shut = shut.parentElement && shut.parentElement.closest('details:not([open])');
+            }
+        }
+        box = box || node.getBoundingClientRect();
+        return box.width > 0 && box.height > 0;
+    }
     function anchors() {
         if (!state || !state.shot || !state.strokes.length) {
             return [];
@@ -945,7 +966,7 @@
         }).map(function (node) {
             return { node: node, box: node.getBoundingClientRect() };
         }).filter(function (one) {
-            return one.box.width > 0 && one.box.height > 0;
+            return visible(one.node, one.box);
         });
         var out = [];
         var seen = {};
@@ -1151,10 +1172,6 @@
     function inLayer(node) {
         return !!(node.closest && node.closest('.sg-notas, .sg-capa, [' + SKIP + ']'));
     }
-    function shown(node) {
-        var r = node.getBoundingClientRect();
-        return r.width > 0 && r.height > 0;
-    }
     // The piece of a note on this page: by its common name; without one, by its words among the pieces that have them.
     function findPiece(key) {
         var nodes;
@@ -1162,7 +1179,7 @@
         if (key.indexOf('text:') !== 0) {
             nodes = document.querySelectorAll('[' + anchorName() + ']');
             for (i = 0; i < nodes.length; i++) {
-                if (nodes[i].getAttribute(anchorName()) === key && !inLayer(nodes[i]) && shown(nodes[i])) {
+                if (nodes[i].getAttribute(anchorName()) === key && !inLayer(nodes[i]) && visible(nodes[i])) {
                     return nodes[i];
                 }
             }
@@ -1171,7 +1188,7 @@
         var words = key.slice(5);
         nodes = document.querySelectorAll(PIECES);
         for (i = 0; i < nodes.length; i++) {
-            if (!inLayer(nodes[i]) && shown(nodes[i]) && label(nodes[i]) === words) {
+            if (!inLayer(nodes[i]) && visible(nodes[i]) && label(nodes[i]) === words) {
                 return nodes[i];
             }
         }
@@ -1188,7 +1205,7 @@
                 continue;
             }
             var b = nodes[i].getBoundingClientRect();
-            if (!b.width || !b.height) {
+            if (!visible(nodes[i], b)) {
                 continue;
             }
             var w = Math.min(right, b.right) - Math.max(left, b.left);
@@ -1318,7 +1335,8 @@
         NOTES.ring.style.top = (r.top + sy - 5) + 'px';
         NOTES.ring.style.width = (r.width + 10) + 'px';
         NOTES.ring.style.height = (r.height + 10) + 'px';
-        notesBox().appendChild(NOTES.ring);
+        // Under the balloon: on a phone the balloon is a sheet at the bottom that can cover the piece.
+        notesBox().insertBefore(NOTES.ring, NOTES.balloon && NOTES.balloon.parentNode === notesBox() ? NOTES.balloon : null);
     }
     function noteHtml(n, removable) {
         var h = '<div class="sg-posit-nota">';
@@ -1366,6 +1384,18 @@
         if (node) {
             var mid = r.left + Math.min(r.width, 120) / 2 - x;
             b.style.setProperty('--sg-punta', Math.max(16, Math.min(w - 28, mid)) + 'px');
+        }
+        // On a phone the balloon is a sheet at the bottom: the page moves up so that the piece shows above it, whatever
+        // scrolls it (the window, or the page box of a theme), at once (Bootstrap makes scrolling smooth), and the ring follows.
+        if (node && root.getComputedStyle(b).position === 'fixed' && r.bottom + 12 > b.getBoundingClientRect().top) {
+            var before = node.style.scrollMarginBottom;
+            node.style.scrollMarginBottom = (root.innerHeight - b.getBoundingClientRect().top + 12) + 'px';
+            node.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+            node.style.scrollMarginBottom = before;
+            if (NOTES.ring) {
+                NOTES.ring.remove();
+                ringOn(node);
+            }
         }
     }
     function balloon(node, opts, mode, extra) {

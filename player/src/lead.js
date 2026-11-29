@@ -7,6 +7,7 @@
 import {dayNumber, weekdayOf} from './rules.js';
 import {stage} from './today.js';
 import {allergenNode} from './alergenos.js';
+import {apart, listOf} from './lista.js';
 
 const IMPORTANT_EVERY = 12;
 
@@ -148,12 +149,12 @@ export function menuParts(menu) {
     const courses = (menu && menu.courses) || [];
     const main = courses[1] || courses[0];
     return {
-        main: main ? (main.dishes || []).join(' · ') : '',
+        main: main ? listOf(main.dishes || [], true) : '',
         mainAllergens: allergensOf(main),
         others: courses.filter(function (c) {
             return c !== main;
         }).map(function (c) {
-            return {label: c.label, text: (c.dishes || []).join(' · '), allergens: allergensOf(c)};
+            return {label: c.label, text: listOf(c.dishes || [], true), allergens: allergensOf(c)};
         }),
     };
 }
@@ -205,7 +206,7 @@ function activityIcon(icon, cls) {
 
 /**
  * What a menu is called on the screen: with its own name when a day has several, so the dishes of one are not taken for
- * those of another («Menú de hoy · Infantil»), and without saying the same word twice («Menú de hoy · D», of «Menú D»).
+ * those of another («Menú de hoy: Infantil»), and without saying the same word twice («Menú de hoy: D», of «Menú D»).
  *
  * @param {object} menu {label, name}
  * @returns {string}
@@ -217,7 +218,7 @@ export function menuLabel(menu) {
     if (first && name.toLowerCase().indexOf(first + ' ') === 0) {
         name = name.slice(first.length + 1);
     }
-    return [label, name].filter(Boolean).join(' · ');
+    return [label, name].filter(Boolean).join(': ');
 }
 
 /**
@@ -307,7 +308,7 @@ export function buildLead(p, today, l) {
             if (m.also && m.also.length) {
                 const also = el('p', 'hk-lider-tambien');
                 also.appendChild(el('small', '', l.also || ''));
-                also.appendChild(document.createTextNode(m.also.join(' · ')));
+                also.appendChild(document.createTextNode(listOf(m.also)));
                 also.hkList = m.also;
                 also.hkKinds = m.alsoKinds || [];
                 b.appendChild(also);
@@ -395,9 +396,8 @@ export function buildLead(p, today, l) {
         s.appendChild(board);
         b.appendChild(el('p', 'hk-lider-etiqueta', l.daysfor));
         b.appendChild(el('h2', 'hk-lider-titular', c.title));
-        const foot = [c.day, c.group].filter(Boolean).join(' · ');
-        if (foot) {
-            b.appendChild(el('p', 'hk-lider-entrada', foot));
+        if (c.day || c.group) {
+            b.appendChild(apart(el('p', 'hk-lider-entrada'), [c.day, c.group]));
         }
         s.appendChild(b);
         const stamp = activityIcon(c.icon, 'hk-lider-sello');
@@ -780,7 +780,7 @@ export function turnFixed(a, turn, l) {
 
 /**
  * «También» takes two lines at most, and says every other menu or none: all of them by name; if they do not fit, all of them by
- * their kind («vegetariano · sin gluten»), when each one has a kind; else the line goes. Never «and 2 more»: nobody can ask a
+ * their kind («vegetariano y sin gluten»), when each one has a kind; else the line goes. Never «and 2 more»: nobody can ask a
  * screen which. It goes before the headline's fit, which then has its room.
  *
  * @param {HTMLElement} lead
@@ -799,12 +799,12 @@ export function fitAlso(lead) {
         return Math.round(inside / parseFloat(cs.lineHeight)) > 2;
     };
     box.style.display = '';
-    text.nodeValue = list.join(' · ');
+    text.nodeValue = listOf(list);
     if (!tall()) {
         return;
     }
     if (kinds.length && kinds.length === list.length) {
-        text.nodeValue = kinds.join(' · ');
+        text.nodeValue = listOf(kinds);
         if (!tall()) {
             return;
         }

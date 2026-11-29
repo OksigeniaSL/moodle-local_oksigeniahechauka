@@ -43,6 +43,7 @@ class player_page {
             'pair_name' => get_string('pair_name', $c),
             'pair_waiting' => get_string('pair_waiting', $c),
             'menus_also' => get_string('menus_also', $c),
+            'and' => get_string('list_and', $c, (object) ['list' => '{list}', 'last' => '{last}']),
             'offline' => get_string('offline', $c),
             'sample' => get_string('sample', $c),
             'menu' => get_string('label_menu', $c),

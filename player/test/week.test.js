@@ -7,6 +7,9 @@ import assert from 'node:assert/strict';
 import {afterDayEnd, categoryOf, colourOf, eventsOn, iconOf, upcoming} from '../src/agenda.js';
 import {weekOf} from '../src/week.js';
 import {isHoliday} from '../src/lead.js';
+import {setAnd} from '../src/lista.js';
+
+setAnd('{list} y {last}');
 
 const L = {
     days: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
@@ -190,13 +193,13 @@ test('«También» says every other menu or none: never «and 2 more»', () => {
     try {
         let l = lead(['Revuelto (vegetariano)', 'Pollo asado'], ['vegetariano']);
         fitAlso(l);
-        assert.equal(l.box.lastChild.nodeValue, 'Revuelto (vegetariano) · Pollo asado');
+        assert.equal(l.box.lastChild.nodeValue, 'Revuelto (vegetariano) y Pollo asado');
         assert.equal(l.box.style.display, '');
         // Too long by name, every one with a kind: all of them by kind.
         l = lead(['Revuelto con queso y setas (vegetariano)', 'Pollo con verduras de temporada (sin gluten)',
             'Lentejas estofadas con verduras (sin cerdo)'], ['vegetariano', 'sin gluten', 'sin cerdo']);
         fitAlso(l);
-        assert.equal(l.box.lastChild.nodeValue, 'vegetariano · sin gluten · sin cerdo');
+        assert.equal(l.box.lastChild.nodeValue, 'vegetariano, sin gluten y sin cerdo');
         assert.equal(l.box.style.display, '');
         // Too long, and one without a kind: the line goes, rather than a count of what is not said.
         l = lead(['Revuelto con queso y setas (vegetariano)', 'Pollo asado con verduras de temporada',

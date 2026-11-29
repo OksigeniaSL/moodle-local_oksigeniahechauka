@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.43.0
+
+- No more middle dots between data, on the panel or on the screens: a comma, a colon or «y» where it reads as a sentence
+  («Lentejas, pollo con papas y fruta», «Biblioteca: abierta», «Paso 2 de 3: ponle nombre»), and two facts of a different
+  kind (a day and a group, a group and an hour) each in its own element, with room between them. The lists of the screens
+  use the language's own «a, b y c».
+- The labels that were in spaced capitals (the power hours, the month of the birthdays calendar, the greeting, the sign of
+  a place and the halls of the touch screen) go in sentence case and bold. The month names start with a capital.
+- The coordinates of a place, «28.4853° N, 16.3201° O», always with a decimal point, so the comma between them reads.
+- «No entiendo algo» and the marks of «Sugerencias» no longer pick what is not on view: rounding the space of a closed
+  menu used to name that menu. On a phone, the page moves up so the ring of the piece shows above the sheet.
+
 ## 0.42.1
 
 - html2canvas, the library that draws the picture of a suggestion, declared in thirdpartylibs.xml and left out of the

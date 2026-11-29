@@ -3,6 +3,7 @@
 // ticker, and a layer over everything for a picture at full screen. The frame is built once; layers come and go, so a
 // screen that runs for months does not pile up nodes.
 
+import {apart} from './lista.js';
 import {ratio, shapeOf} from './compose.js';
 import {buildWeatherThird} from './today.js';
 import {MARK, buildLead, buildRest, fitAlso, fitHeadline, fitWord, leadOfTurn, leadsOf, linesOf, paginateRest, showRestPage, turnFixed, weekHeadline, wordsCramped} from './lead.js';
@@ -415,7 +416,7 @@ export class Screen {
     }
 
     /**
-     * The place of the screen in its header: a lit dot and «Biblioteca · Abierta» over «hasta las 17:00», or a hollow one and
+     * The place of the screen in its header: a lit dot and «Biblioteca: abierta» over «hasta las 17:00», or a hollow one and
      * when it opens; from 5 m without the name. A chip of two lines, as narrow as it can be: the clock needs the room. Nothing
      * without a place.
      *
@@ -441,7 +442,8 @@ export class Screen {
         const words = p.sitio.querySelector('p');
         // From 5 m the chip says only the state, so that it stays beside the clock (12 November 2026).
         const named = this.place.name && this.distance !== 5;
-        words.firstChild.textContent = named ? this.place.name + ' · ' + line.state : line.state;
+        words.firstChild.textContent = named ? this.place.name + ': ' + line.state.charAt(0).toLowerCase() + line.state.slice(1) :
+            line.state;
         words.lastChild.textContent = line.more;
         words.lastChild.style.display = line.more ? '' : 'none';
         return true;
@@ -1208,9 +1210,8 @@ export class Screen {
             const side = el('div', 'hk-tipografica-lado');
             side.appendChild(el('p', 'hk-tipografica-dias', l.daysfor));
             side.appendChild(el('h2', 'hk-tipografica-texto', c.title));
-            const foot = [c.day, c.group].filter(Boolean).join(' · ');
-            if (foot) {
-                side.appendChild(el('p', 'hk-tipografica-pie', foot));
+            if (c.day || c.group) {
+                side.appendChild(apart(el('p', 'hk-tipografica-pie'), [c.day, c.group]));
             }
             s.appendChild(side);
         } else if (x.centre) {

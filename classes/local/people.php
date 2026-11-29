@@ -74,7 +74,7 @@ class people {
                 'name' => fullname($user),
                 'initials' => \core_text::strtoupper(\core_text::substr($words[0] ?? '', 0, 1) .
                     \core_text::substr(end($words) ?: '', 0, 1)),
-                'detail' => implode(' · ', $detail),
+                'detail' => implode(', ', $detail),
                 'already' => in_array((int) $user->id, $already, true),
             ];
         }

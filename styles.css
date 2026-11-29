@@ -2561,7 +2561,7 @@ body.hkp-page #page.drawers .main-inner {
     pointer-events: none;
 }
 
-/* A state keeps its dot and its word together; only what follows («· se enciende el jueves…») wraps. */
+/* A state keeps its dot and its word together; only what follows («se enciende el jueves…») wraps. */
 .hkp-state-word {
     display: inline-flex;
     align-items: center;
@@ -3073,8 +3073,6 @@ dialog.hkp-dialog > footer {
     color: var(--hkp-muted);
     font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
 }
 
 .hkp-power-row .hkp-time {
@@ -3446,8 +3444,8 @@ dialog.hkp-dialog > footer {
     .hkp-screen .hkp-state .hkp-meta {
         display: block;
     }
-    .hkp-screen .hkp-state .hkp-meta::before {
-        content: none;
+    .hkp-screen .hkp-state .hkp-meta {
+        margin-inline-start: 0;
     }
     .hkp-dialog > footer .btn {
         flex: 1 1 100%;
@@ -3456,8 +3454,8 @@ dialog.hkp-dialog > footer {
 .hkp-state-word {
     white-space: normal;
 }
-.hkp-state .hkp-meta::before {
-    content: "· ";
+.hkp-state .hkp-meta {
+    margin-inline-start: .5em;
 }
 .hkp-row {
     align-items: start;
@@ -3808,6 +3806,9 @@ dialog.hkp-dialog > footer {
 .hkp-bd-who small {
     color: var(--hkp-muted);
 }
+.hkp-bd-who small + small {
+    margin-inline-start: .5em;
+}
 .hkp-bd-date {
     flex: none;
     color: var(--hkp-muted);
@@ -3879,8 +3880,6 @@ dialog.hkp-dialog > footer {
     background: var(--hkp-accent);
     font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
 }
 .hkp-bd-cal .hkp-bd-cal-day {
     padding: .35rem 0 .6rem;
@@ -5576,9 +5575,7 @@ dialog.hkp-dialog > footer {
     font-family: var(--hkg-letter);
     font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .16em;
     line-height: 1.2;
-    text-transform: uppercase;
 }
 .hk-greeting-kicker svg {
     flex: none;
@@ -6515,8 +6512,6 @@ dialog.hkp-dialog > footer {
     justify-self: center;
     font-size: .8125rem;
     font-weight: 800;
-    letter-spacing: .14em;
-    text-transform: uppercase;
 }
 .hkp-cartel .hkp-place-row {
     display: flex;
@@ -6831,8 +6826,6 @@ input.hkp-red-cuenta:focus {
     color: var(--hkp-muted);
     font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .02em;
-    text-transform: uppercase;
 }
 .hkp-touch-hall ol {
     display: flex;

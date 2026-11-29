@@ -239,7 +239,7 @@ export function weekOf(events, today, vertical, labels) {
     });
     best.left.forEach(function (t) {
         for (let j = t.from; j <= t.to; j++) {
-            days[j].events.unshift({title: t.title, group: (t.group ? t.group + ' · ' : '') + labels.until + ' ' +
+            days[j].events.unshift({title: t.title, group: (t.group ? t.group + ', ' : '') + labels.until + ' ' +
                 shortDay(days[t.to].n, days[j].n, labels), color: t.color, time: '', order: ''});
         }
     });

@@ -88,7 +88,7 @@ final class phrases_test extends \advanced_testcase {
         $item = $this->item(null, null);
         $item->days = '1,3';
         $item->times = json_encode([['10:30', '11:30']]);
-        $this->assertSame('M W · 10:30–11:30', phrases::when($item, $today)['small']);
+        $this->assertSame('M W, 10:30–11:30', phrases::when($item, $today)['small']);
     }
 
     /**
@@ -165,7 +165,7 @@ final class phrases_test extends \advanced_testcase {
         $this->assertSame('The clock of Office is 6 minutes off. The others are running.', $health['detail']);
         $this->assertStringContainsString('screen.php?id=2', $health['see']);
         $fine = home::health([$cards[0], ['state' => 'off'] + $cards[0]], $now, true);
-        $this->assertSame(['All 2 screens fine', 'one off by its hours · last signal 1 min ago'], [$fine['title'],
+        $this->assertSame(['All 2 screens fine', 'one off by its hours, last signal 1 min ago'], [$fine['title'],
             $fine['detail']]);
     }
 }

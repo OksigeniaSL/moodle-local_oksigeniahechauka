@@ -4,6 +4,7 @@
 // - preview: inside the management panel, with the session of the person signed in and a clock of their choosing;
 // - demo: a static manifest and its media, for development and for testing a device without a server.
 
+import {setAnd} from './lista.js';
 import {menuKind, menuParts, isHoliday} from './lead.js';
 import {makeApi} from './api.js';
 import {realClock, simulatedClock} from './clock.js';
@@ -60,6 +61,7 @@ class Player {
         this.boot = boot;
         this.mode = boot.mode || 'screen';
         this.strings = boot.strings || {};
+        setAnd(this.strings.and);
         this.root = document.getElementById('hechauka') || document.body;
         this.played = new Played();
         // Only listens: tells the server whether a touch screen's touches reach the page.

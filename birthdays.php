@@ -123,7 +123,7 @@ if ($action !== '' && confirm_sesskey()) {
         }
         $message = get_string('birthdays_imported', $c, $done['added']);
         if ($done['wrong']) {
-            $message .= ' ' . get_string('birthdays_import_wrong', $c, s(implode(' · ', array_slice($done['wrong'], 0, 5))));
+            $message .= ' ' . get_string('birthdays_import_wrong', $c, s(implode(', ', array_slice($done['wrong'], 0, 5))));
             $kind = notification::NOTIFY_WARNING;
         }
     } else if ($action === 'photos') {
