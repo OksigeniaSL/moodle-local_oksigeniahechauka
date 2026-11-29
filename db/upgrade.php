@@ -459,5 +459,15 @@ function xmldb_local_oksigeniahechauka_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112904, 'local', 'oksigeniahechauka');
     }
 
+    if ($oldversion < 2026112905) {
+        // The paper boat comes only while it rains: a centre that asked for the rain, or the ducks in it, gets it too.
+        $who = get_config('local_oksigeniahechauka', 'surprisewho');
+        if ($who !== false && array_intersect(['lluvia', 'patoslluvia'], explode(',', (string) $who))) {
+            $all = array_unique(array_merge(explode(',', (string) $who), ['barquito']));
+            set_config('surprisewho', implode(',', $all), 'local_oksigeniahechauka');
+        }
+        upgrade_plugin_savepoint(true, 2026112905, 'local', 'oksigeniahechauka');
+    }
+
     return true;
 }

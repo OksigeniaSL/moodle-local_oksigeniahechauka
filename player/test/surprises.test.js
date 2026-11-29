@@ -573,22 +573,26 @@ test('the bat comes down from out of sight, stops with its feet on the top edge,
     assert.equal(pagesOf(one, ['cruza', 'para', 'huye'].concat(meta.gestos)).length, meta.pages.length);
 });
 
-test('the chameleon and the ducks walk in, play their own steps after the gesture once each and go round the last until out', () => {
-    for (const id of ['camaleon', 'patos', 'patoslluvia']) {
+test('the chameleon, the ducks and the paper boat walk in, play their own steps after the gesture once each and go round the last until out', () => {
+    for (const id of ['camaleon', 'patos', 'patoslluvia', 'barquito']) {
         const one = atlasOf(id);
         const meta = one.meta;
-        const gesture = meta.gestos[0];
-        const steps = stepsOf(meta, gesture, 3);
-        assert.deepEqual(steps.map((s) => s.state), meta.secuencia.map((s) => s === 'gesto' ? gesture : s), id);
-        assert.deepEqual(steps.map((s) => s.times), steps.map((s, k) => k === 0 ? 3 : k === steps.length - 1 ? 0 : 1), id);
-        for (const step of steps) {
-            const e = meta.estados[step.state];
-            assert.ok(e && e.avance.length === e.frames, id + ' ' + step.state);
-            for (let i = 0; i < e.frames; i++) {
-                assert.ok(one.frames[step.state + '_' + (i < 10 ? '0' : '') + i], id + ' ' + step.state + ' ' + i);
+        // Each pass loads only the sheets of its gesture; all the gestures together, every sheet.
+        const used = new Set();
+        for (const gesture of meta.gestos) {
+            const steps = stepsOf(meta, gesture, 3);
+            assert.deepEqual(steps.map((s) => s.state), meta.secuencia.map((s) => s === 'gesto' ? gesture : s), id);
+            assert.deepEqual(steps.map((s) => s.times), steps.map((s, k) => k === 0 ? 3 : k === steps.length - 1 ? 0 : 1), id);
+            for (const step of steps) {
+                const e = meta.estados[step.state];
+                assert.ok(e && e.avance.length === e.frames, id + ' ' + step.state);
+                for (let i = 0; i < e.frames; i++) {
+                    assert.ok(one.frames[step.state + '_' + (i < 10 ? '0' : '') + i], id + ' ' + step.state + ' ' + i);
+                }
             }
+            pagesOf(one, steps.map((s) => s.state)).forEach((page) => used.add(page));
         }
-        assert.equal(pagesOf(one, steps.map((s) => s.state)).length, meta.pages.length, id);
+        assert.equal(used.size, meta.pages.length, id);
     }
     // Without its own, as always.
     assert.deepEqual(stepsOf(m, 'gesto.susto', 2).map((s) => [s.state, s.times]),

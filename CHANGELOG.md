@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.46.0
+
+- A new Surprise for rainy days, the paper boat: it sails along the edge of the ticker, stops and looks at you, and a
+  raindrop falls right into it, or a little wave comes that it rides up and surfs down; then it sails on. Only while it
+  really rains where the centre is, as the rain; it joins a centre that had asked for the rain or the ducks in it.
+- «By the weather», in «Your centre», speaks of them in the plural: there are three now.
+
 ## 0.45.0
 
 - A new Surprise, the paper crane: it flies in, lands on the edge of the ticker and folds its wings, looks at you twice
