@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.1
+
+- html2canvas, the library that draws the picture of a suggestion, declared in thirdpartylibs.xml and left out of the
+  scan of secrets: its minified data looked like a key.
+
 ## 0.42.0
 
 - «Sugerencias» beside the title of each page of the panel, now with its own copy of the common piece: an idea or something
