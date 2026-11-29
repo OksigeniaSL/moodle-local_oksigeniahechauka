@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.0
+
+- A new Surprise, the paper crane: it flies in, lands on the edge of the ticker and folds its wings, looks at you twice
+  and claps, or bows until its beak touches the ticker, and flies away. It joins a centre that had chosen every other one.
+
 ## 0.44.1
 
 - The table of the creatives installs without a debugging message: the first day of a run may be empty (a text that may

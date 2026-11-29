@@ -447,5 +447,17 @@ function xmldb_local_oksigeniahechauka_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112903, 'local', 'oksigeniahechauka');
     }
 
+    if ($oldversion < 2026112904) {
+        // The paper crane: as the others, it joins a centre that had chosen every one of the others.
+        $who = get_config('local_oksigeniahechauka', 'surprisewho');
+        $before = ['gusanito', 'abeja', 'mosca', 'arana', 'pulpo', 'pezglobo', 'geco', 'rana', 'petirrojo', 'bruja', 'abuelo',
+            'mariquita', 'murcielago', 'camaleon', 'patos'];
+        if ($who !== false && !array_diff($before, explode(',', (string) $who))) {
+            $all = array_unique(array_merge(explode(',', (string) $who), ['grulla']));
+            set_config('surprisewho', implode(',', $all), 'local_oksigeniahechauka');
+        }
+        upgrade_plugin_savepoint(true, 2026112904, 'local', 'oksigeniahechauka');
+    }
+
     return true;
 }
