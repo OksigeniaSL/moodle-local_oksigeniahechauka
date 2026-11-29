@@ -429,5 +429,13 @@ function xmldb_local_oksigeniahechauka_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112800, 'local', 'oksigeniahechauka');
     }
 
+    if ($oldversion < 2026112902) {
+        // The creatives: what each piece of the collection did in this centre.
+        if (!$dbman->table_exists('local_oksigeniahechauka_creative')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_oksigeniahechauka_creative');
+        }
+        upgrade_plugin_savepoint(true, 2026112902, 'local', 'oksigeniahechauka');
+    }
+
     return true;
 }

@@ -107,6 +107,12 @@ const PARTS = {
         ['.hk-fdd-pie', 'sube', 3.4],
         ['.hk-fdd-credito', 'fundido', 4.5],
     ],
+    // Our animated pieces: the plate appears with the piece, which starts on its own a moment later; then the name.
+    'creatividad': [
+        ['.hk-cre', 'marco', 0],
+        ['.hk-cre-icono', 'sube', 1.4],
+        ['.hk-cre-nombre', 'sube', 1.8],
+    ],
     'celebra': [
         ['.hk-celebra', 'marco', 0],
         ['.hk-celebra-portada', 'libro', 1],

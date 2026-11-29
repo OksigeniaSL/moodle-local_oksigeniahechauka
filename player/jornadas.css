@@ -238,7 +238,6 @@
     margin-left: .4em;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    text-transform: uppercase;
 }
 .hk .hk-pa-quedan,
 .hk .hk-pa-vinieron {
@@ -358,9 +357,7 @@
     font-family: var(--hk-letra-titulos);
     font-size: calc(var(--hk-t-titular) * .72);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1;
-    text-transform: uppercase;
     transform: rotate(-8deg);
     opacity: .92;
 }

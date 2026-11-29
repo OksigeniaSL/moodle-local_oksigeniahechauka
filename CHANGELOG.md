@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.44.0
+
+- «The creatives»: short animated pieces of Oksigenia (the first series, a blackboard that explains why it rains) that
+  come by themselves, like the picture of the day, each with its rhythm: some stay several school days, some come out
+  now and then and some come back a year later, in their season. The new ones first, never on a weekend or a holiday,
+  and nothing back before its rest is over; what each piece did is kept for the centre (`docs/creatives.md`). Their
+  themes in «Your centre»; on by default.
+- Their slide: the piece whole, with the name of its series and its title in one sentence, beside it or under it, from 3
+  to 8 m, lying and standing, with glass and on a touch screen; its still where the videos rest that day.
+- The labels of the screens in sentence case and bold, with no spaced capitals («Importante», «Al día», «Hoy cumple
+  años», «Festivo»…), and the countdown with its number alone, without «Faltan» over it.
+- On the panel, the days of the week as each language writes them («lunes 30», «Monday 30»); the text of an event and
+  its date apart, so that a text ending in a full stop never gets a comma; and the birthday greeting without the line
+  over its headline, which said it twice.
+
 ## 0.43.0
 
 - No more middle dots between data, on the panel or on the screens: a comma, a colon or «y» where it reads as a sentence

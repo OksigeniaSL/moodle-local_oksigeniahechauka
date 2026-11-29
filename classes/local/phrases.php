@@ -59,7 +59,8 @@ class phrases {
     public static function weekday(string $day): string {
         $t = self::noon($day);
         $tz = \core_date::get_server_timezone();
-        return \core_text::strtolower(userdate($t, '%A', $tz, false)) . ' ' . (int) substr($day, 8, 2);
+        // As each language writes it: «lunes 30», «Monday 30».
+        return userdate($t, '%A', $tz, false) . ' ' . (int) substr($day, 8, 2);
     }
 
     /**

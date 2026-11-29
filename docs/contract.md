@@ -149,6 +149,13 @@ changed, or the manifest with its `ETag` header:
   the season of its hemisphere: `{"id": "photoday-2026-11-21", "type": "photoday", "zone": "extra", "label": "…",
   "image": {media}, "title": "…", "caption": "…", "credit": "…", "category": "naturaleza", "orientation": "h"}`. It
   comes only once its picture is on the device.
+- Items of type `creative`: our animated pieces of the day (two at most), chosen once a day for the whole centre from
+  the collection, each with its rhythm (`classes/local/creatives.php`): `{"id": "creative-pizarra-por-que-llueve",
+  "type": "creative", "zone": "extra", "kind": "pizarra", "label": "La pizarra de hoy", "title": "por qué llueve",
+  "media": {"h": {media}, "v": {media}}, "poster": {"h": {media}, "v": {media}}, "seconds": 18}`. `media` brings one shape
+  or both (silent MP4, each with its `stream`, like a video); the screen takes its own and, without it, the other.
+  `title` is written to go after a colon, in lower case but for a name, and may be empty. `poster`, optional: the last
+  picture of each shape, shown where the videos rest that day. It comes only once its file is on the device.
 - `screen.distance`: from where it is read, in metres: `3`, `5` or `8`. Every size of the screen comes from it. From 5 m
   there is no week; from 8 m no thirds and no ticker: «Today» comes one thing at a time and the ticker's sentences come
   as slides of their own. Without it, `3`.

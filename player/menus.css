@@ -154,8 +154,6 @@
     margin-bottom: .6rem;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .04em;
-    text-transform: uppercase;
     color: var(--hk-texto-suave);
 }
 .hk .hk-menus-letra b {

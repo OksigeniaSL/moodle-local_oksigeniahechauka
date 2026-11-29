@@ -248,9 +248,7 @@ body {
     color: var(--hk-color, var(--hk-primario));
     font-size: 2.8rem;
     font-weight: 800;
-    letter-spacing: .08em;
     line-height: 1;
-    text-transform: uppercase;
 }
 [data-tema="oscuro"] .hk-etiqueta {
     color: var(--hk-color-oscuro, var(--hk-texto));
@@ -367,8 +365,6 @@ body {
     color: var(--hk-sobre-acento);
     font-size: 3rem;
     font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
 }
 .hk-cinta-pista {
     flex: 1 1 auto;

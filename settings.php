@@ -245,6 +245,19 @@ if ($hassiteconfig) {
             ));
         }
         $settings->add(new admin_setting_configcheckbox(
+            "$p/sourcecreative",
+            get_string('sourcecreative', $p),
+            get_string('sourcecreative_desc', $p),
+            1
+        ));
+        $settings->add(new admin_setting_configtext(
+            "$p/creativebase",
+            get_string('creativebase', $p),
+            get_string('creativebase_desc', $p, \local_oksigeniahechauka\local\creatives::BASE),
+            '',
+            PARAM_URL
+        ));
+        $settings->add(new admin_setting_configcheckbox(
             "$p/sourcephotoday",
             get_string('sourcephotoday', $p),
             get_string('sourcephotoday_desc', $p),

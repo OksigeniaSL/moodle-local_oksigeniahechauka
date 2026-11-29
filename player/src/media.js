@@ -291,6 +291,13 @@ export function mediaOf(manifest) {
     (manifest.items || []).forEach(function (it) {
         add(it.media);
         add(it.poster);
+        // A creative (src/creatividad.js): lying and standing, and the still of each.
+        if (it.type === 'creative') {
+            ['h', 'v'].forEach(function (shape) {
+                add((it.media || {})[shape]);
+                add((it.poster || {})[shape]);
+            });
+        }
         add(it.backdrop);
         add(it.webqr);
         if (it.album) {

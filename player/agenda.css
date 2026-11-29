@@ -438,9 +438,7 @@
     color: var(--hk-acento-texto);
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1.12;
-    text-transform: uppercase;
 }
 .hk .hk-agenda-rayas b {
     font-size: var(--hk-t-lista);

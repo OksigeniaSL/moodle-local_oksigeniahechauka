@@ -5134,7 +5134,7 @@ dialog.hkp-dialog > footer {
  *     svg.hk-greeting-garland                   the bunting (greeting_garland.mustache): .hk-greeting-swag, -flag
  *     .hk-greeting-body
  *       .hk-greeting-medal                      .hk-greeting-rays, -orbit, -face (img, or the initial and the creature)
- *       .hk-greeting-text                       .hk-greeting-kicker, -title, -line
+ *       .hk-greeting-text                       .hk-greeting-title, -line
  *     svg.hk-greeting-spark-0…4                 little four-point stars
  *     form.hk-greeting-close > .hk-greeting-x   closing it until next year
  *
@@ -5566,23 +5566,6 @@ dialog.hkp-dialog > footer {
     flex: 1 1 auto;
     min-width: 0;
 }
-.hk-greeting .hk-greeting-kicker {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    margin: 0 0 .5rem;
-    color: var(--hkg-gold);
-    font-family: var(--hkg-letter);
-    font-size: .8125rem;
-    font-weight: 700;
-    line-height: 1.2;
-}
-.hk-greeting-kicker svg {
-    flex: none;
-    width: .8rem;
-    height: .8rem;
-    fill: currentColor;
-}
 .hk-greeting .hk-greeting-title {
     margin: 0;
     padding: 0 0 .06em;
@@ -5815,10 +5798,6 @@ dialog.hkp-dialog > footer {
     .hk-greeting-initial {
         font-size: 2.5rem;
     }
-    .hk-greeting .hk-greeting-kicker {
-        justify-content: center;
-        font-size: .75rem;
-    }
     .hk-greeting .hk-greeting-title {
         font-size: 1.95rem;
     }
@@ -5929,10 +5908,6 @@ dialog.hkp-dialog > footer {
     .hk-greeting:not(.is-seen):not(.is-still) .hk-greeting-orbit {
         -webkit-animation: hkg-orbit 2.6s cubic-bezier(.2, .8, .2, 1) .8s backwards;
         animation: hkg-orbit 2.6s cubic-bezier(.2, .8, .2, 1) .8s backwards;
-    }
-    .hk-greeting:not(.is-seen):not(.is-still) .hk-greeting-kicker {
-        -webkit-animation: hkg-rise .65s cubic-bezier(.2, .8, .2, 1) .9s backwards;
-        animation: hkg-rise .65s cubic-bezier(.2, .8, .2, 1) .9s backwards;
     }
     .hk-greeting:not(.is-seen):not(.is-still) .hk-greeting-title {
         -webkit-animation:

@@ -68,6 +68,7 @@ class pagehelp {
         'centre.birthdays' => ['birthdays_title', 'birthdays', 'cumpleanos'],
         'centre.day' => ['centre_day', 'centre', ''],
         'centre.photoday' => ['centre_photoday', 'centre', ''],
+        'centre.creative' => ['centre_creative', 'centre', ''],
         'centre.phrase' => ['centre_phrase', 'centre', ''],
         'centre.surprises' => ['centre_surprises', 'centre', ''],
         'centre.directions' => ['door_centre', 'centre', ''],

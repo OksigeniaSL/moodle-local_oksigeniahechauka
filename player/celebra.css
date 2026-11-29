@@ -142,9 +142,7 @@
     color: var(--hk-acento-texto);
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .05em;
     line-height: 1.04;
-    text-transform: uppercase;
 }
 .hk .hk-celebra-texto {
     padding-bottom: .1em;

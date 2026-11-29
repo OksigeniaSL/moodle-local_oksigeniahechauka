@@ -386,8 +386,8 @@ export function buildLead(p, today, l) {
         const c = today.countdown;
         const n = c.color || 0;
         stage(s, n);
+        // The number alone: «3» over «días para / Acampada» says it, with no «Faltan» over it (29 November 2026).
         const board = el('div', 'hk-lider-pieza hk-marcador');
-        board.appendChild(el('p', 'hk-marcador-faltan', l.countdown));
         const flaps = el('div', 'hk-paletas');
         String(c.days).split('').forEach(function (digit) {
             flaps.appendChild(el('b', 'hk-paleta', digit));

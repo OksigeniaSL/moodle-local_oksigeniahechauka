@@ -44,8 +44,6 @@
     margin: 0;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .12em;
-    text-transform: uppercase;
 }
 .hk-urgente h1 {
     margin: 2.8rem 0 0;

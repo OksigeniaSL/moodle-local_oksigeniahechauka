@@ -293,6 +293,14 @@ class manifest {
             if (($item['type'] ?? '') === 'video' && !empty($item['media']['id']) && !empty($screen->keyhash)) {
                 $item['media']['stream'] = files::stream((int) $item['media']['id'], $screen, $until);
             }
+            // A creative's two shapes, the same.
+            if (($item['type'] ?? '') === 'creative' && !empty($screen->keyhash)) {
+                foreach (['h', 'v'] as $shape) {
+                    if (!empty($item['media'][$shape]['id'])) {
+                        $item['media'][$shape]['stream'] = files::stream((int) $item['media'][$shape]['id'], $screen, $until);
+                    }
+                }
+            }
         }
         unset($item);
         $m['etag'] = self::etag($m);
@@ -483,6 +491,9 @@ class manifest {
             },
             'photoday' => empty($config->sourcephotoday) ? null : function () use ($now) {
                 return photoday::items($now);
+            },
+            'creative' => empty($config->sourcecreative) ? null : function () use ($now) {
+                return creatives::items($now);
             },
             'moments' => empty($config->sourcemoments) ? null : function () use ($now, $scope) {
                 return sources::moments($now, $scope);

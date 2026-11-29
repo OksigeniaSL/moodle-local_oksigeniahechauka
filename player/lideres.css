@@ -134,9 +134,7 @@
     margin-bottom: 1.2rem;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk .hk-talon-cuando:last-child {        /* an event of all day: no hour, its word big */
     margin-bottom: 0;
@@ -196,9 +194,7 @@
     margin-bottom: 1.6rem;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk-paletas {
     display: flex;

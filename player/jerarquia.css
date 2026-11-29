@@ -125,9 +125,7 @@
     color: var(--hk-color, var(--hk-primario));
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .08em;
     line-height: 1;
-    text-transform: uppercase;
 }
 [data-tema="oscuro"] .hk-lider-etiqueta {
     color: var(--hk-color-oscuro, var(--hk-texto));
@@ -300,9 +298,7 @@
     color: var(--hk-color, var(--hk-primario));
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk .hk-resto-grupo:first-child {
     margin-top: 0;
@@ -405,9 +401,7 @@
     color: var(--hk-acento-texto);
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk-aviso-fijo h3 {
     margin-top: 1.2rem;
@@ -513,9 +507,7 @@
     border-right: .3rem solid currentColor;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk .hk-semana-titular b {
     flex: 1 1 auto;

@@ -131,9 +131,7 @@
     color: var(--hk-acento-texto);
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .05em;
     line-height: 1.04;
-    text-transform: uppercase;
 }
 .hk .hk-biblio-titulo {
     padding-bottom: .1em;                  /* the descenders of a tight line, inside its box: otherwise the column measures as overflowing */

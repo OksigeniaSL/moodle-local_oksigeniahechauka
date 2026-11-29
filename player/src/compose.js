@@ -45,6 +45,9 @@ const BOOKS_EVERY = 16;
 /** How many slides go by between two of the picture of the day. */
 const PHOTODAY_EVERY = 12;
 
+/** How many slides go by between two of our animated pieces (the creatives); the first comes soon after starting. */
+const CREATIVE_EVERY = 9;
+
 /** How many slides go by between two of every menu of the day: while the canteen serves, and the rest of the day. */
 const MENUS_MEAL_EVERY = 3;
 const MENUS_EVERY = 12;
@@ -151,6 +154,17 @@ const WEEK_FULL = 4;
 export const VIDEO_GAP = 3;
 
 /**
+ * How long a creative stays: the piece and a second more; its still, a while.
+ *
+ * @param {{item: object, still: boolean}} c
+ * @returns {number} seconds
+ */
+export function creativeSeconds(c) {
+    const s = Number((c && c.item && c.item.seconds) || 0);
+    return c && c.still ? 12 : Math.max(6, Math.min(61, (s || 20) + 1));
+}
+
+/**
  * The videos of the day: of those without days of their own, each screen shows only `perDay` a day, the next ones the
  * next day, in turn, so that the more there are the more they share out (a week moves the turn on by one, so that a
  * video does not always fall on the same weekday). Those with days of their own come on their days, besides. A weekend
@@ -230,9 +244,11 @@ export class Composer {
         const pick = (comp, items, seconds, extra) => {
             this.sameRun = comp === this.last ? this.sameRun + 1 : 1;
             this.last = comp;
+            // A creative that moves counts as a video: no video right after it, nor it right after one.
             this.sinceVideo = items.some(function (it) {
                 return it && it.type === 'video';
-            }) ? 0 : (this.sinceVideo === undefined ? VIDEO_GAP : this.sinceVideo) + 1;
+            }) || (comp === 'creatividad' && extra && !extra.still) ? 0 :
+                (this.sinceVideo === undefined ? VIDEO_GAP : this.sinceVideo) + 1;
             if (items.length) {
                 this.lastId = items[items.length - 1].id;
             }
@@ -334,6 +350,14 @@ export class Composer {
             this.sincePhotoday = 1;
             return pick('fotodia', [], 15, {item: o.photoday});
         }
+        // Our animated piece of the day (src/creatividad.js), as long as the piece; never right after a video nor a picture
+        // over the whole screen. Where the videos rest today, its still, a while.
+        this.sinceCreative = (this.sinceCreative === undefined ? CREATIVE_EVERY - 4 : this.sinceCreative) + 1;
+        if (o.creative && this.sinceCreative > CREATIVE_EVERY && this.last !== 'foto-completa' &&
+                (this.sinceVideo === undefined || this.sinceVideo >= VIDEO_GAP)) {
+            this.sinceCreative = 1;
+            return pick('creatividad', [], creativeSeconds(o.creative), o.creative);
+        }
         // The Instagram posts, one a turn: never right after a network, which would read as the same slide twice. With
         // several accounts (the centre's, its club's…), the next account each turn, and in each its next post.
         this.sinceInstagram = (this.sinceInstagram === undefined ? INSTAGRAM_EVERY - 6 : this.sinceInstagram) + 1;
@@ -428,7 +452,13 @@ export class Composer {
             if (!h && !(o.phrases || []).length) {
                 // At rest, the picture of the day comes and goes with the screen at rest: a whole night with one picture
                 // tires more than one that leaves and comes back.
+                // With both, the picture of the day and our piece take turns.
+                if (this.last === 'reposo' && o.creative && (!o.photoday || this.restExtra === 'fotodia')) {
+                    this.restExtra = 'creatividad';
+                    return pick('creatividad', [], creativeSeconds(o.creative), o.creative);
+                }
                 if (o.photoday && this.last === 'reposo') {
+                    this.restExtra = 'fotodia';
                     return pick('fotodia', [], 30, {item: o.photoday});
                 }
                 const idle = {qr: o.idleQr || null};

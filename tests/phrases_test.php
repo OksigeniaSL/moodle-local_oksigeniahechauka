@@ -67,12 +67,12 @@ final class phrases_test extends \advanced_testcase {
         $cases = [
             [null, null, 'Always', '', 'now'],
             [null, '2026-11-02', 'Today only', 'ends today', 'now'],
-            [null, '2026-11-06', 'Until friday 6', '4 days left', 'now'],
-            ['2026-10-26', '2026-11-08', 'Until sunday 8', '6 days left', 'now'],
+            [null, '2026-11-06', 'Until Friday 6', '4 days left', 'now'],
+            ['2026-10-26', '2026-11-08', 'Until Sunday 8', '6 days left', 'now'],
             ['2026-10-26', '2026-11-20', 'From 26/10 to 20/11', '18 days left', 'now'],
             ['2026-11-09', '2026-11-12', 'From 9/11 to 12/11', 'starts in 7 days', 'later'],
-            ['2026-11-03', '2026-11-03', 'On tuesday 3', 'starts tomorrow', 'later'],
-            [null, '2026-10-30', 'Ended on friday 30', '', 'done'],
+            ['2026-11-03', '2026-11-03', 'On Tuesday 3', 'starts tomorrow', 'later'],
+            [null, '2026-10-30', 'Ended on Friday 30', '', 'done'],
             ['2026-10-01', null, 'From 1/10', '', 'now'],
         ];
         foreach ($cases as [$from, $until, $when, $small, $moment]) {
@@ -99,7 +99,7 @@ final class phrases_test extends \advanced_testcase {
         $this->setTimezone('Atlantic/Canary');
         force_current_language('en');
         $power = [['days' => [4], 'on' => '16:00', 'off' => '20:00']];
-        $this->assertSame('comes on on thursday 5 at 16:00', phrases::next_on($power, $this->moment('2026-11-02 10:00')));
+        $this->assertSame('comes on on Thursday 5 at 16:00', phrases::next_on($power, $this->moment('2026-11-02 10:00')));
         $this->assertSame('comes on today at 16:00', phrases::next_on($power, $this->moment('2026-11-05 09:00')));
         $this->assertSame('comes on tomorrow at 16:00', phrases::next_on($power, $this->moment('2026-11-04 21:00')));
         $this->assertSame('', phrases::next_on([], $this->moment('2026-11-04 21:00')));
@@ -149,7 +149,7 @@ final class phrases_test extends \advanced_testcase {
         $half = home::state($screen($now - 60), ['time' => $now - 60 - 3720, 'skew' => 1800], $now);
         $this->assertSame(['warn', 32], [$half['key'], $half['drift']]);
         $off = home::state($screen($now - DAYSECS, [['days' => [4], 'on' => '16:00', 'off' => '20:00']]), [], $now);
-        $this->assertSame(['off', 'comes on on thursday 5 at 16:00'], [$off['key'], $off['meta']]);
+        $this->assertSame(['off', 'comes on on Thursday 5 at 16:00'], [$off['key'], $off['meta']]);
         $down = home::state($screen($this->moment('2026-11-02 10:12')), [], $now);
         $this->assertSame(['down', 'since 10:12'], [$down['key'], $down['meta']]);
 

@@ -260,6 +260,7 @@ class player_page {
             'lideres.css', 'agenda-lista.css', 'cumple.css', 'reposo.css', 'plazos.css', 'tabla.css',
             'biblioteca.css', 'celebra.css', 'canal.css', 'instagram.css', 'jornadas.css', 'alergenos.css', 'menus.css',
             'fotodia.css',
+            'creatividad.css',
             'identidad.css', 'zonas.css',
             'pieles.css', 'fondos.css', 'letras.css', 'actividad.css',
             'movimiento.css', 'tactil.css'] as $file

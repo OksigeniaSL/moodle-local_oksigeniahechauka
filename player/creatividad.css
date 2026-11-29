@@ -1,0 +1,122 @@
+/* Oksigenia Hechauka: «Las creatividades» (29 November 2026). Goes after fotodia.css.
+ *
+ *   <div class="hk-cuerpo hk-capa" data-composicion="creatividad">
+ *     <section class="hk-cre" data-forma="h|v" data-sitio="lado|abajo" data-serie="pizarra" data-ajuste="-2…3">
+ *       <figure class="hk-cre-marco"><section class="hk-medio hk-medio-contener hk-cre-pieza"><div class="hk-diapo">
+ *         <video>…</div></section></figure>
+ *       <div class="hk-cre-lado"><span class="hk-cre-icono"><svg></span>
+ *         <h2 class="hk-cre-nombre"><span class="hk-cre-serie">La pizarra de hoy:</span> <span class="hk-cre-titulo">…
+ *
+ * The piece's size is set by fitCreative() from its shape and the room. Chromium 56: flexbox, margins instead of gap. */
+.hk-cuerpo[data-composicion="creatividad"] {
+    flex-direction: column;
+}
+.hk .hk-cre {
+    --hk-cre-nombre: var(--hk-t-entrada);
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 2.8rem 3.2rem;
+    overflow: hidden;
+    border-radius: calc(2.8rem * var(--hk-esquina));
+    background: var(--hk-superficie);
+    color: var(--hk-texto);
+}
+.hk .hk-cre[data-sitio="abajo"] {
+    flex-direction: column;
+}
+.hk.hk-vertical .hk-cre {
+    padding: 2.8rem;
+}
+
+/* The piece, whole, on its plate: its box has the piece's own shape, so nothing is cut and there are no bands. */
+.hk .hk-cre-marco {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    margin: 0;
+}
+.hk .hk-cre .hk-cre-pieza {
+    flex: none;
+    border-radius: calc(1.4rem * var(--hk-esquina));
+    background: var(--hk-fondo);
+    box-shadow: 0 1.6rem 3.2rem -2rem rgba(0, 0, 0, .55);
+}
+.hk .hk-cre .hk-cre-pieza img,
+.hk .hk-cre .hk-cre-pieza video {
+    object-fit: contain;
+}
+
+/* The name: the series' pictogram and one sentence. Beside the piece, the pictogram over the sentence; under it, before it,
+   the two centred under the piece. */
+.hk .hk-cre-lado {
+    display: flex;
+    flex: 1 1 0px;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    margin-left: 4.4rem;
+    overflow: hidden;
+}
+.hk .hk-cre[data-sitio="abajo"] .hk-cre-lado {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: 2.6rem 0 0;
+    text-align: center;
+}
+.hk .hk-cre-icono {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--hk-cre-nombre) * 1.25);
+    height: calc(var(--hk-cre-nombre) * 1.25);
+    margin: 0 0 2rem;
+    border-radius: 50%;
+    background: var(--hk-acento);
+    color: var(--hk-sobre-acento);
+}
+.hk .hk-cre[data-sitio="abajo"] .hk-cre-icono {
+    width: calc(var(--hk-cre-nombre) * 1.1);
+    height: calc(var(--hk-cre-nombre) * 1.1);
+    margin: 0 2rem 0 0;
+}
+.hk .hk-cre-icono svg {
+    width: 58%;
+    height: 58%;
+}
+.hk .hk-cre-nombre {
+    min-width: 0;
+    margin: 0;
+    font-family: var(--hk-letra-titulos);
+    font-size: var(--hk-cre-nombre);
+    font-weight: 800;
+    line-height: 1.08;
+}
+.hk .hk-cre-serie {
+    color: var(--hk-acento-texto);
+}
+
+/* The fit: with room to spare the name grows (the piece keeps its size); without, it comes down by steps. */
+.hk .hk-cre[data-ajuste="-2"] {
+    --hk-cre-nombre: calc(var(--hk-t-entrada) * 1.5);
+}
+.hk .hk-cre[data-ajuste="-1"] {
+    --hk-cre-nombre: calc(var(--hk-t-entrada) * 1.25);
+}
+.hk .hk-cre[data-ajuste="1"] {
+    --hk-cre-nombre: calc(var(--hk-t-entrada) * .92);
+}
+.hk .hk-cre[data-ajuste="2"] {
+    --hk-cre-nombre: calc(var(--hk-t-entrada) * .84);
+}
+.hk .hk-cre[data-ajuste="3"] {
+    --hk-cre-nombre: calc(var(--hk-t-entrada) * .76);
+}

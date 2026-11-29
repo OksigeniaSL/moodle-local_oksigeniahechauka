@@ -411,6 +411,25 @@ class Player {
         });
     }
 
+    creativeOf(wall) {
+        const media = this.media;
+        // The screen's shape as it is measured (render.js), not as it is declared.
+        const horizontal = !this.screen || this.screen.horizontal !== false;
+        const still = !!this.videoWay && !this.videoWay.goes(wall.date);
+        const pick = function (pair) {
+            const m = pair || {};
+            return (horizontal ? m.h || m.v : m.v || m.h) || null;
+        };
+        const item = (this.manifest.items || []).filter(function (it) {
+            if (it.type !== 'creative' || !isLive(it, wall)) {
+                return false;
+            }
+            const file = pick(still ? it.poster : it.media);
+            return !!file && (!media || media.ready(file));
+        })[0];
+        return item ? {item: item, still: still} : null;
+    }
+
     mainList(wall) {
         const media = this.media;
         const bad = this.bad;
@@ -833,6 +852,9 @@ class Player {
                 photoday: (m.items || []).filter(function (it) {
                     return it.type === 'photoday' && it.image && isLive(it, wall) && (!media || media.ready(it.image));
                 })[0] || null,
+                // Our animated piece of the day (src/creatividad.js): the first one live whose file for this screen's shape
+                // is on the device. Where the videos rest today, its still instead, if it has one; without, no piece.
+                creative: this.creativeOf(wall),
                 // Every menu of the day, for their slide (src/menus.js); none on a day with no canteen.
                 menus: today.menu ? this.menusOf(wall) : null,
                 mealTime: mealTime(wall, this.manifest.mealhours),

@@ -165,6 +165,10 @@ class centre {
                 return ['value' => $t, 'label' => get_string('photoday_' . $t, $c),
                     'checked' => in_array($t, photoday::themes(), true)];
             }, photoday::THEMES)],
+            'creative' => empty($config->sourcecreative) ? false : ['themes' => array_map(function ($t) use ($c) {
+                return ['value' => $t, 'label' => get_string('photoday_' . $t, $c),
+                    'checked' => in_array($t, creatives::themes(), true)];
+            }, photoday::THEMES)],
             'videosmost' => sources::VIDEOS_MOST,
             'phrase' => ['value' => self::phrase($config), 'max' => self::PHRASE, 'upright' => self::PHRASE_UPRIGHT,
                 'uprightscreens' => self::upright_far(), 'left' => get_string('centre_phrase_left', $c, '{$a}'),
@@ -303,6 +307,11 @@ class centre {
         if (optional_param('photodaysent', 0, PARAM_BOOL)) {
             $themes = array_intersect(photoday::THEMES, optional_param_array('photodaythemes', [], PARAM_ALPHA));
             set_config('photodaythemes', implode(',', $themes), $c);
+        }
+        // The themes of the creatives, the same.
+        if (optional_param('creativesent', 0, PARAM_BOOL)) {
+            $themes = array_intersect(photoday::THEMES, optional_param_array('creativethemes', [], PARAM_ALPHA));
+            set_config('creativethemes', implode(',', $themes), $c);
         }
         // How many videos a day each screen shows, in turn; 0, all of them.
         $videos = optional_param('videosperday', null, PARAM_RAW_TRIMMED);

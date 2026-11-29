@@ -269,6 +269,9 @@ class files {
         if ($file->get_component() === self::COMPONENT && $file->get_filearea() === photoday::AREA) {
             return !$file->is_directory() && (int) $file->get_itemid() === 0;
         }
+        if ($file->get_component() === self::COMPONENT && $file->get_filearea() === creatives::AREA) {
+            return !$file->is_directory() && (int) $file->get_itemid() === 0;
+        }
         if ($file->get_component() === self::COMPONENT && $file->get_filearea() === instagram::AREA) {
             return !$file->is_directory() && (int) $file->get_itemid() === 0;
         }

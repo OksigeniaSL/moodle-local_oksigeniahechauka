@@ -73,6 +73,9 @@ class check_screens extends \core\task\scheduled_task {
             'The picture of the day' => function () {
                 return \local_oksigeniahechauka\local\photoday::refresh(time());
             },
+            'The creatives' => function () {
+                return \local_oksigeniahechauka\local\creatives::refresh(time());
+            },
             'Instagram' => function () {
                 return \local_oksigeniahechauka\local\instagram::refresh(time());
             },

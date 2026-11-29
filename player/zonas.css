@@ -496,9 +496,7 @@
     margin-bottom: 1.6rem;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .08em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk .hk-sitio-nombre {
     font-family: var(--hk-letra-titulos);
@@ -1011,9 +1009,7 @@
     color: var(--hk-acento-texto);
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .06em;
     line-height: 1.1;
-    text-transform: uppercase;
 }
 [data-tema="oscuro"] .hk-franja-antetitulo {
     color: var(--hk-acento);

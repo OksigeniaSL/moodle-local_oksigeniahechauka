@@ -298,9 +298,7 @@
     margin-bottom: 3.6rem;
     font-size: var(--hk-t-min);
     font-weight: 800;
-    letter-spacing: .1em;
     line-height: 1;
-    text-transform: uppercase;
 }
 .hk .hk-tipografica-etiqueta::before {        /* the accent as a short bar: the client's two colours, nothing else */
     content: "";

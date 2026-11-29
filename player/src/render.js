@@ -15,6 +15,7 @@ import {buildBooks, fitBooks} from './biblioteca.js';
 import {buildMoments, fitMoments} from './celebra.js';
 import {buildMenus, fitMenus} from './menus.js';
 import {buildPhotoday, fitPhotoday} from './fotodia.js';
+import {buildCreative, fitCreative} from './creatividad.js';
 import {buildChannel, fitChannel, startChannel, stopChannel} from './canal.js';
 import {buildInstagram, fitInstagram, startInstagram, stopInstagram} from './instagram.js';
 import {buildOpenAct, fitOpenAct} from './jornadas.js';
@@ -39,7 +40,7 @@ const PHRASE_WAITS_MS = 25000;
 const CAPTION_MS = 2800;
 
 /** The compositions that are made anew each time, never only their pictures changed. */
-const NEW_EACH = {'solo-hoy': true, semana: true, titular: true, agenda: true, muro: true, 'fotos-tercio': true, cumple: true, biblioteca: true, celebra: true, menus: true, fotodia: true, canal: true, instagram: true, jornadas: true, plazos: true,
+const NEW_EACH = {'solo-hoy': true, semana: true, titular: true, agenda: true, muro: true, 'fotos-tercio': true, cumple: true, biblioteca: true, celebra: true, menus: true, fotodia: true, creatividad: true, canal: true, instagram: true, jornadas: true, plazos: true,
     tabla: true, zonas: true};
 
 /** The width over the height of each slot shape, to measure a portrait slot when the body is lower than the sheet expects. */
@@ -52,7 +53,7 @@ const CAPITAL_DAYS = {en: true, de: true};
 const FULL = {'foto-completa': true, 'escaparate': true, 'reposo': true};
 // The slides with a sheet of their own: with the birthday strip under them they lose what they say (the review of 21
 // November 2026). From 8 m they always step it aside; nearer, when they do not fit with it (stripSpoils).
-const OWN_SHEET = {'menus': true, 'jornadas': true, 'fotodia': true, 'instagram': true, 'canal': true, 'tabla': true,
+const OWN_SHEET = {'menus': true, 'jornadas': true, 'fotodia': true, 'creatividad': true, 'instagram': true, 'canal': true, 'tabla': true,
     'plazos': true, 'tiempo-tercio': true, 'biblioteca': true, 'zonas': true, 'muro': true};
 
 /**
@@ -897,6 +898,15 @@ export class Screen {
                 label: this.s.photoday || ''});
             return c;
         }
+        if (comp === 'creatividad') {
+            // One of our animated pieces, whole and leading, with its name in one sentence (src/creatividad.js). The video
+            // comes in a media box of its own, by the three ways (videos.js), and stops with the layer.
+            buildCreative(c, extra && extra.item, {horizontal: this.horizontal, still: !!(extra && extra.still),
+                series: {pizarra: this.labels.creative_pizarra || '', any: this.labels.creative || ''}, slot: function (it) {
+                    return self0.slot(it, comp);
+                }});
+            return c;
+        }
         if (comp === 'menus') {
             // Every menu of the day: one page each turn (src/menus.js).
             buildMenus(c, extra && extra.item, (extra && extra.page) || 0, {distance: this.distance || 3,
@@ -1197,10 +1207,9 @@ export class Screen {
         const l = this.labelsLead();
         const c = today && today.countdown;
         if (x.type === 'cuenta' && c) {
-            // The number is the slide: a board of flaps as tall as the block, «Faltan» over it, and the words beside it
-            // (8 November 2026), so that from afar the figure is read before the name.
+            // The number is the slide: a board of flaps as tall as the block and the words beside it (8 November 2026), so
+            // that from afar the figure is read before the name; no «Faltan» over it, «días para» says it (29 November).
             const board = el('div', 'hk-tipografica-marcador');
-            board.appendChild(el('p', 'hk-tipografica-etiqueta', l.countdown));
             const flaps = el('div', 'hk-paletas hk-tipografica-paletas');
             String(c.days).split('').forEach(function (d) {
                 flaps.appendChild(el('b', 'hk-paleta', d));
@@ -1454,6 +1463,7 @@ export class Screen {
         fitMoments(c, this.horizontal);
         fitMenus(c);
         fitPhotoday(c, this.horizontal);
+        fitCreative(c, this.horizontal);
         fitChannel(c, this.horizontal);
         fitInstagram(c, this.horizontal);
         fitOpenAct(c, this.horizontal);

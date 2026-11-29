@@ -745,8 +745,12 @@ class home {
         }
         if ($item->type === 'event' && !empty($data['start'])) {
             $start = (int) $data['start'];
-            $meta[] = ['text' => trim(items::plain((string) $item->body) . ', ' .
-                phrases::weekday(schedule::day($start)) . ', ' . phrases::hour($start), ' ,')];
+            // What it says and when, each on its own: a text that ends in a full stop never gets a comma after it.
+            $said = trim(items::plain((string) $item->body));
+            if ($said !== '') {
+                $meta[] = ['text' => $said];
+            }
+            $meta[] = ['text' => phrases::weekday(schedule::day($start)) . ', ' . phrases::hour($start)];
         }
         if ($item->type === 'table') {
             $meta[] = ['text' => ($data['result'] ?? '') === 'ok' ? get_string('table_meta', $c, (object) [
