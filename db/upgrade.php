@@ -437,5 +437,15 @@ function xmldb_local_oksigeniahechauka_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112902, 'local', 'oksigeniahechauka');
     }
 
+    if ($oldversion < 2026112903) {
+        // The first day of a run may be empty: a CHAR NOT NULL with an empty default is not valid XMLDB.
+        $table = new xmldb_table('local_oksigeniahechauka_creative');
+        $field = new xmldb_field('runday', XMLDB_TYPE_CHAR, '10', null, null, null, null, 'lastday');
+        if ($dbman->field_exists($table, $field)) {
+            $dbman->change_field_notnull($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026112903, 'local', 'oksigeniahechauka');
+    }
+
     return true;
 }

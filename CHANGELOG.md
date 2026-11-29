@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.44.1
+
+- The table of the creatives installs without a debugging message: the first day of a run may be empty (a text that may
+  not be empty cannot default to an empty one).
+
 ## 0.44.0
 
 - «The creatives»: short animated pieces of Oksigenia (the first series, a blackboard that explains why it rains) that

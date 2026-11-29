@@ -375,7 +375,7 @@ class creatives {
             if (($before[$id] ?? null) === $h) {
                 continue;
             }
-            $row = (object) ['piece' => $id, 'firstday' => $h['first'], 'lastday' => $h['last'], 'runday' => $h['run'],
+            $row = (object) ['piece' => $id, 'firstday' => $h['first'], 'lastday' => $h['last'], 'runday' => $h['run'] ?: null,
                 'runlength' => $h['length'], 'runshown' => $h['shown'], 'rest' => $h['rest'], 'days' => $h['days'],
                 'timemodified' => $now];
             $old = $DB->get_record(self::TABLE, ['piece' => $id], 'id');

@@ -321,7 +321,7 @@
         <FIELD NAME="piece" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="The id of the piece in the index"/>
         <FIELD NAME="firstday" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The day it first came out, YYYY-MM-DD"/>
         <FIELD NAME="lastday" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The last day it came out"/>
-        <FIELD NAME="runday" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="The first day of its current run"/>
+        <FIELD NAME="runday" TYPE="char" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="The first day of its current run"/>
         <FIELD NAME="runlength" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="School days its run lasts"/>
         <FIELD NAME="runshown" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="School days of its run it has come out"/>
         <FIELD NAME="rest" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Days of rest after its last day"/>
