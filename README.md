@@ -2,7 +2,7 @@
 
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3+-blue.svg)](LICENSE)
 ![Moodle](https://img.shields.io/badge/Moodle-4.5%E2%80%936.0-orange)
-![Status](https://img.shields.io/badge/status-beta-yellow)
+![Status](https://img.shields.io/badge/status-release%20candidate-yellowgreen)
 [![Sponsor](https://img.shields.io/badge/sponsor-Oksigenia-00d4ff)](https://oksigenia.com/en/open-source#sponsor)
 
 **Oksigenia Hechauka** runs the information screens of any centre from its Moodle™ site (a school, a university, an
@@ -14,7 +14,7 @@ afar exactly as it is. *Hechauka* means "to show" in Guarani.
 
 ## Status
 
-**Alpha**, in use since November 2026 with screens of every kind below (two Raspberry Pi and two Samsung professional
+**Release candidate**, in use since November 2026 with screens of every kind below (two Raspberry Pi and two Samsung professional
 displays, one of them a touch screen). A screen opens one address and shows a code; someone gives it a name from the
 phone and it starts. The panel («Screens», in the main bar) shows each screen as it is now and what is on it; adding
 content puts the screen beside the form, changing as one types; an urgent notice covers every screen in two clicks.
