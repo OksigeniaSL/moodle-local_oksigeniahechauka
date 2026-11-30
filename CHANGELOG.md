@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The user's guide, in Spanish and English, and the README: the same case in «If something does not work». The
+  guide's page foot loses its middle dots.
 - «A Samsung for the screen», in «If something does not work»: what to do when the app starts and the screen stays
   black, or says it cannot reach the site, while the others are fine (reinstall the app and add it as the screen it
   replaces, which keeps everything it had).

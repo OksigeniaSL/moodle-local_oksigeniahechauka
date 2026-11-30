@@ -353,6 +353,11 @@ or printed, and on the 1st of each month a message reaches whoever runs the scre
 - **A video takes a while.** It is prepared on the server before reaching the screens; meanwhile, it does not come out.
 - **An agenda or a table cannot be read.** The address has to be published, without asking to sign in. The panel says
   when it was last read.
+- **A screen that stays black, or says it cannot reach your Moodle, while the others are fine.** What it keeps of the
+  player has gone wrong. On a professional Samsung: in **URL Launcher Settings**, **Uninstall**; open **URL Launcher**
+  again, which installs the app anew, and type your Moodle's address. On a television or a mini computer with a
+  browser, clear that browser's data for the address and open it again. With the code it shows, add it from your phone
+  with **It replaces another** and its name: it keeps its name, groups, hours and everything published.
 
 Without a network for a while, a screen goes on showing the last thing it received.
 

@@ -6,10 +6,11 @@
 @page {
   size: A4;
   margin: 16mm 17mm 18mm;
-  @bottom-left { content: "Hechauka · Guía de uso · oksigenia.com"; font: 7.5pt "DejaVu Sans", sans-serif; color: #7a847f; }
+  @bottom-left { content: "Guía de uso de Hechauka"; font: 7.5pt "DejaVu Sans", sans-serif; color: #7a847f; }
+  @bottom-center { content: "oksigenia.com"; font: 7.5pt "DejaVu Sans", sans-serif; color: #7a847f; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "DejaVu Sans", sans-serif; color: #7a847f; }
 }
-@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
 html { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 9.6pt; line-height: 1.5; color: var(--ink); }
 body { margin: 0; }
 h1, h2, h3 { font-family: "Gabarito", "DejaVu Sans", sans-serif; color: var(--navy); line-height: 1.15; }

@@ -351,6 +351,12 @@ descargar en CSV o imprimir, y el día 1 de cada mes llega un mensaje a quien ll
 - **Un vídeo tarda.** Se prepara en el servidor antes de llegar a las pantallas; mientras tanto, no sale.
 - **Una agenda o una tabla no se leen.** La dirección tiene que estar publicada, sin pedir que se inicie sesión. El panel
   dice cuándo se leyó por última vez.
+- **Una pantalla en negro, o que dice que no consigue llegar a tu Moodle, mientras las demás van bien.** Lo que guarda
+  del reproductor se ha estropeado. En una Samsung profesional: en **URL Launcher Settings**, **Uninstall**; vuelve a
+  abrir **URL Launcher**, que instala la app otra vez, y escribe la dirección de tu Moodle. En una tele o un
+  miniordenador con navegador, borra los datos del navegador de esa dirección y vuelve a abrirla. Con el código que
+  enseña, dala de alta desde el móvil con **Sustituye a otra** y su nombre: se queda con su nombre, sus grupos, sus
+  horarios y lo publicado.
 
 Si la pantalla no tiene red un rato, sigue enseñando lo último que recibió.
 
