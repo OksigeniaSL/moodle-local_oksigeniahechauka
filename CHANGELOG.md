@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A screen that cannot reach its site and has no copy of the player yet says so, with the site's address, and tries
+  again every half minute, instead of staying black like a broken television.
 - Release candidate: the plugin leaves alpha.
 - The boot screen of a Raspberry Pi says no word of any language: the mark, «Hechauka» and OKSIGENIA, without «por»,
   since it shows before the screen knows its centre's language. The screens take it by themselves, with the signed

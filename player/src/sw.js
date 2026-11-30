@@ -39,11 +39,26 @@ function fromCache(req, exact) {
     });
 }
 
-// What a screen shows when it has nothing kept yet and the server cannot give it the page: black, and again in half a
-// minute. Never the server's own error page, which has nothing that would bring the screen back.
+// What a screen shows when it has nothing kept yet and the server cannot give it the page: what is going on, in words
+// someone passing by can read, and again in half a minute. Never the server's own error page, which has nothing that
+// would bring the screen back, nor plain black, which looks like a broken television (the library's Samsung, 30-11-2026).
+const RETRY_TEXTS = {
+    es: ['Esta pantalla no consigue llegar a {host}.', 'Lo vuelve a intentar sola cada medio minuto.'],
+    en: ['This screen cannot reach {host}.', 'It tries again by itself every half minute.'],
+};
+
 function retryPage() {
-    return new Response('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="30">' +
-        '<title>Hechauka</title><body style="margin:0;background:#000"></body>',
+    const host = new URL(self.registration.scope).host;
+    const lang = /^es\b/i.test(self.navigator.language || '') ? 'es' : 'en';
+    const lines = RETRY_TEXTS[lang].map(function (line) {
+        return line.replace('{host}', host);
+    });
+    return new Response('<!doctype html><html lang="' + lang + '"><meta charset="utf-8">' +
+        '<meta http-equiv="refresh" content="30"><title>Hechauka</title>' +
+        '<body style="margin:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;' +
+        'background:#0a2e50;color:#e8eef5;font-family:sans-serif;text-align:center">' +
+        '<p style="margin:0 6vw;font-size:4vmin;font-weight:bold">' + lines[0] + '</p>' +
+        '<p style="margin:2vmin 6vw 0;font-size:3vmin;color:#a9bccf">' + lines[1] + '</p></body></html>',
         {headers: {'Content-Type': 'text/html; charset=utf-8'}});
 }
 
