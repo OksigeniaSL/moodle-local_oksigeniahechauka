@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_oksigeniahechauka';
-$plugin->version   = 2026112906;
-$plugin->release   = '0.46.1';
+$plugin->version   = 2026113000;
+$plugin->release   = '0.47.0';
 $plugin->maturity  = MATURITY_RC;
 $plugin->requires  = 2024100700; // Moodle 4.5, the oldest branch that still gets security fixes.
 $plugin->supported = [405, 600];

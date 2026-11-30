@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.47.0
 
+- A creative that moves stays until its piece ends, and the finished board a moment more: a screen slow to start the
+  video cut it before its end. It has a limit, the piece and 15 seconds more, for a video that does not start.
 - The user's guide, in Spanish and English, and the README: the same case in «If something does not work». The
   guide's page foot loses its middle dots.
 - «A Samsung for the screen», in «If something does not work»: what to do when the app starts and the screen stays

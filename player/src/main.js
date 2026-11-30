@@ -36,6 +36,10 @@ const HEARTBEAT_MS = 60000;
 const REFRESH_MS = 15 * 60000;
 // The longest the big birthday slide waits for its photos to be on the device.
 const BIRTHDAYS_WAIT_MS = 10 * 60000;
+// A creative that moves goes on until its piece ends, and the finished board stays this long; a screen slow to start its
+// video (a Samsung tries another way after 8 s, videos.js) has this much more than the piece before the slide goes anyway.
+const CREATIVE_HOLD_MS = 1500;
+const CREATIVE_LATE_MS = 15000;
 
 function query() {
     const q = {};
@@ -119,7 +123,14 @@ class Player {
         this.videoWay = this.mode === 'screen' ? new VideoWay(store) : null;
         this.screen = new Screen(this.root, this.strings, this.media, {
             videoEnded: function (item) {
-                if (self.isShowing(item)) {
+                if (self.isCreativeShowing(item)) {
+                    // The piece is over: its last picture a moment, then the next slide (the timer was only its limit).
+                    clearTimeout(self.timer);
+                    self.turnDue = Date.now() + CREATIVE_HOLD_MS;
+                    self.timer = setTimeout(function () {
+                        self.next();
+                    }, CREATIVE_HOLD_MS);
+                } else if (self.isShowing(item)) {
                     self.next();
                 }
             },
@@ -453,6 +464,18 @@ class Player {
         return this.screen.showing().some(function (s) {
             return s.zone === 'main' && s.item === item.id;
         });
+    }
+
+    /**
+     * Whether this video is the piece of the creative on screen now, moving (not its still).
+     *
+     * @param {object} item the video's item, {id}
+     * @returns {boolean}
+     */
+    isCreativeShowing(item) {
+        const c = this.lastChoice;
+        return !!(c && c.comp === 'creatividad' && c.extra && !c.extra.still && c.extra.item && item &&
+            c.extra.item.id === item.id);
     }
 
     // The menu of the day, one for all the slides: the first as the lead and the others in a line under it, «También: …», with
@@ -909,9 +932,11 @@ class Player {
         if (this.mode === 'screen') {
             this.played.add(this.screen.shownIds(choice), seconds);
         }
-        const lasts = seconds * 1000 + (choice.items.some(function (it) {
+        // A moving creative ends when its piece ends (videoEnded): this is only its limit, for a video that starts late.
+        const moving = choice.comp === 'creatividad' && choice.extra && !choice.extra.still;
+        const lasts = seconds * 1000 + (moving ? CREATIVE_LATE_MS : (choice.items.some(function (it) {
             return it.type === 'video';
-        }) ? 5000 : 0);
+        }) ? 5000 : 0));
         this.turnDue = Date.now() + lasts;
         this.timer = setTimeout(function () {
             self.next();
