@@ -1160,6 +1160,7 @@ $string['samsung_help'] = 'Samsung\'s professional displays with URL Launcher op
 $string['samsung_if'] = 'If something does not work';
 $string['samsung_if_back'] = 'To leave it as it was: «Play via» as before, and the source it used.';
 $string['samsung_if_install'] = 'If it does not install, try the same address without the slash at the end; if it still does not, take a photo of the error with its number.';
+$string['samsung_if_stuck'] = 'If the app starts and, after its bar, the screen stays black or says it cannot reach your Moodle while the other screens are fine, what the app keeps has gone wrong. In URL Launcher Settings, Uninstall; open URL Launcher again, which installs it anew, and type your Moodle\'s address. With the code it shows, add it from your phone with «It replaces another» and its name: it keeps everything it had.';
 $string['samsung_if_timer'] = 'If its timer switches it on and the player does not come up: in the timer\'s menu, start it with URL Launcher, and in System, the automatic source switching, set the default source to URL Launcher. Otherwise it switches on in an input with no signal and goes off again.';
 $string['samsung_install'] = 'The player, in its URL Launcher';
 $string['samsung_install_address'] = 'The player\'s whole address';

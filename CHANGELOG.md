@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- «A Samsung for the screen», in «If something does not work»: what to do when the app starts and the screen stays
+  black, or says it cannot reach the site, while the others are fine (reinstall the app and add it as the screen it
+  replaces, which keeps everything it had).
 - A screen that cannot reach its site and has no copy of the player yet says so, with the site's address, and tries
   again every half minute, instead of staying black like a broken television.
 - Release candidate: the plugin leaves alpha.

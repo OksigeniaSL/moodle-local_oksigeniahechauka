@@ -1160,6 +1160,7 @@ $string['samsung_help'] = 'Las pantallas profesionales de Samsung con URL Launch
 $string['samsung_if'] = 'Si algo no va';
 $string['samsung_if_back'] = 'Para dejarla como estaba: «Play via» como antes y la fuente (Source) en la que usaba.';
 $string['samsung_if_install'] = 'Si no se instala, prueba la misma dirección sin la barra del final; si sigue sin instalarse, haz una foto del error con su número.';
+$string['samsung_if_stuck'] = 'Si arranca la app y, tras su barra, se queda en negro o dice que no consigue llegar a tu Moodle mientras las demás pantallas van bien, lo que guarda la app se ha estropeado. En URL Launcher Settings, Uninstall; vuelve a abrir URL Launcher, que la instala otra vez, y escribe la dirección de tu Moodle. Con el código que enseña, dala de alta desde el móvil con «Sustituye a otra» y su nombre: se queda con todo lo suyo.';
 $string['samsung_if_timer'] = 'Si su temporizador la enciende y no sale el reproductor: en el menú del temporizador, que arranque con URL Launcher, y en Sistema › Cambio de fuente auto., «Entrada predeterminada» en «Inicio URL». Si no, se enciende en una entrada sin señal y se vuelve a apagar.';
 $string['samsung_install'] = 'El reproductor, en su URL Launcher';
 $string['samsung_install_address'] = 'La dirección entera del reproductor';
