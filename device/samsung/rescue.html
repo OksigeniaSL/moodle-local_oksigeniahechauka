@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- Where the Samsung app (device/samsung/app/) goes when the way to the player hangs: the page never comes and the screen
+     stays black, because what the display keeps of the player broke (as when its timer cuts the power while it writes).
+     It lives outside the player's folder, so the player's service worker does not stand in front of it: it unregisters
+     that worker, empties the copy of the player's pages (on a second try, everything the player keeps but its key and its
+     settings, which are not in those stores) and opens the player again. If the player does not come either, it says so
+     and tries again every five minutes. Plain ES5 for Chromium 56. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hechauka</title>
+<style>
+html, body { margin: 0; height: 100%; background: #0a2e50; color: #e8eef5; font-family: sans-serif; }
+body { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+p { margin: 0 6vw; }
+#titulo { font-size: 4vmin; font-weight: bold; }
+#texto { margin-top: 2vmin; font-size: 3vmin; color: #a9bccf; }
+</style>
+</head>
+<body>
+<p id="titulo"></p>
+<p id="texto"></p>
+<script>
+(function () {
+    'use strict';
+    var TEXTS = {
+        es: {
+            repairing: 'Un momento: la pantalla está arreglando lo que tenía guardado.',
+            stuckTitle: 'Esta pantalla no consigue abrir el reproductor.',
+            stuck: 'Lo vuelve a intentar sola cada cinco minutos. Si sigue así, desinstala la app en URL Launcher Settings ' +
+                'y abre URL Launcher otra vez.'
+        },
+        en: {
+            repairing: 'One moment: the screen is repairing what it had stored.',
+            stuckTitle: 'This screen cannot open the player.',
+            stuck: 'It tries again by itself every five minutes. If it stays like this, uninstall the app in URL Launcher ' +
+                'Settings and open URL Launcher again.'
+        }
+    };
+    var WAIT = 10000;
+    var STUCK = 45000;
+    var AGAIN = 300000;
+    var t = TEXTS[/^es\b/i.test(navigator.language || '') ? 'es' : 'en'];
+    document.documentElement.lang = t === TEXTS.es ? 'es' : 'en';
+    var scope = location.protocol + '//' + location.host +
+        location.pathname.replace(/\/device\/samsung\/rescue\.html$/, '/player/');
+    // Only this site's player: the address comes in the query, from the app.
+    var asked = /[?&]a=([^&]*)/.exec(location.search);
+    var target = asked ? decodeURIComponent(asked[1]) : '';
+    if (target.indexOf(scope) !== 0) {
+        target = scope;
+    }
+    var tries = 1;
+    try {
+        tries = (parseInt(window.sessionStorage.getItem('hk-rescue') || '0', 10) || 0) + 1;
+        window.sessionStorage.setItem('hk-rescue', String(tries));
+    } catch (e) {
+        tries = 1;
+    }
+
+    function say(title, text) {
+        document.getElementById('titulo').textContent = title;
+        document.getElementById('texto').textContent = text || '';
+    }
+
+    // A step that may hang on the same broken store: it is given up after a while.
+    function within(promise) {
+        return new Promise(function (done) {
+            var timer = setTimeout(done, WAIT);
+            promise.then(function () {
+                clearTimeout(timer);
+                done();
+            }, function () {
+                clearTimeout(timer);
+                done();
+            });
+        });
+    }
+
+    function unregister() {
+        if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) {
+            return Promise.resolve();
+        }
+        return within(navigator.serviceWorker.getRegistrations().then(function (list) {
+            return Promise.all(list.filter(function (r) {
+                return r.scope.indexOf(scope) === 0;
+            }).map(function (r) {
+                return r.unregister();
+            }));
+        }));
+    }
+
+    function empty() {
+        if (!window.caches) {
+            return Promise.resolve();
+        }
+        var prefix = tries > 1 ? 'hechauka-' : 'hechauka-shell-';
+        return within(window.caches.keys().then(function (keys) {
+            return Promise.all(keys.filter(function (k) {
+                return k.indexOf(prefix) === 0;
+            }).map(function (k) {
+                return window.caches.delete(k);
+            }));
+        }));
+    }
+
+    say(t.repairing);
+    unregister().then(empty).then(function () {
+        location.replace(target);
+        // Still here: the player does not come either.
+        setTimeout(function () {
+            try {
+                window.stop();
+            } catch (e) {
+                // It goes on below.
+            }
+            say(t.stuckTitle, t.stuck);
+            setTimeout(function () {
+                location.reload();
+            }, AGAIN);
+        }, STUCK);
+    });
+})();
+</script>
+</body>
+</html>

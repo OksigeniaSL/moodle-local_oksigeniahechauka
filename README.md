@@ -40,11 +40,13 @@ screen», with a short one when the site has a shortener:
 
 Each one shows a code; whoever runs the screens names it from their phone with the QR.
 
-If one screen stays black, or says it cannot reach the site, while the others are fine, what it keeps of the player has
-gone wrong: on a Samsung, uninstall the app in URL Launcher Settings and open URL Launcher again, which installs it anew;
-on a browser, clear its data for the address. The screen then shows a new code: add it as «It replaces another», with the
-screen's name, and it keeps its name, groups, hours and everything published. The user's guide (`docs/guia/`, and «Guide»
-in the panel) says the same, in «If something does not work».
+If one screen stays black, or says it cannot reach the site or open the player, while the others are fine, what it keeps
+of the player has gone wrong. The Samsung app tries to repair it by itself: when the way to the player hangs, it goes
+through a page of the plugin that removes what broke and opens the player again. If it stays like that: on a Samsung,
+uninstall the app in URL Launcher Settings and open URL Launcher again, which installs it anew; on a browser, clear its
+data for the address. The screen then shows a new code: add it as «It replaces another», with the screen's name, and it
+keeps its name, groups, hours and everything published. The user's guide (`docs/guia/`, and «Guide» in the panel) says
+the same, in «If something does not work».
 
 ## What it asks outside the site
 

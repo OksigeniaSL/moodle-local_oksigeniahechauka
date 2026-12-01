@@ -3,18 +3,28 @@
 // package is the same for every centre, so the first time it asks for the address of the Moodle, with the remote, as the
 // Raspberry Pi does (device/raiz/usr/local/lib/hechauka/ajuste.py); it checks that Hechauka answers there and keeps it.
 // From then on it says where it is going for a few seconds, in which OK changes the address, and opens the player. Without
-// a network it waits for one instead of falling on an error page. Plain ES5 for Chromium 56.
+// a network it waits for one instead of falling on an error page. If the way to the player hangs (what the display keeps of
+// the player broken, as when its timer cuts the power while it writes, and the screen black all day), it goes through a
+// page of the plugin that repairs it (device/samsung/rescue.html). Plain ES5 for Chromium 56.
 (function () {
     'use strict';
 
     var PLUGIN = '/local/oksigeniahechauka';
     var HELLO = PLUGIN + '/api/device.php?f=hola';
     var PLAYER = PLUGIN + '/player/';
+    // A file in the player's folder that its service worker lets through to the network, and the page that repairs.
+    var ALIVE = PLUGIN + '/player/alive.txt';
+    var RESCUE = PLUGIN + '/device/samsung/rescue.html';
     var KEY = 'hechauka.direccion';
     var WAIT = 6000;
     var SHOWN = 2500;
     var RETRY = 30000;
     var TIMEOUT = 15000;
+    // How long the player's folder may take to answer, and the player to come, before the way is taken for hung; and how
+    // often a screen that could not be repaired tries again.
+    var PROBE_WAIT = 20000;
+    var STUCK = 45000;
+    var AGAIN = 300000;
     var LABEL = '[a-z0-9]([a-z0-9-]*[a-z0-9])?';
     var ADDRESS = new RegExp('^https?://' + LABEL + '(\\.' + LABEL + ')*(:[0-9]{1,5})?(/[A-Za-z0-9._~%-]+)*$');
     // OK is Enter. Back and the on-screen keyboard's Done and Cancel are Tizen's own codes; Esc does for Back on a computer.
@@ -40,6 +50,10 @@
             opening: 'Conectando con {site}…',
             openingHint: 'Para conectarla con otro Moodle, pulsa OK.',
             dry: 'Ensayo: abriría {url}',
+            repairing: 'Abrir el reproductor está tardando: la pantalla arregla lo que tenía guardado.',
+            stuckTitle: 'Esta pantalla no consigue abrir el reproductor de {site}',
+            stuck: 'Lo vuelve a intentar sola cada cinco minutos. Si sigue así, desinstala la app en URL Launcher Settings y ' +
+                'abre URL Launcher otra vez.',
             errors: {
                 'mal-escrita': 'Eso no parece la dirección de una web. Escríbela así: moodle.example.org.',
                 'sin-red': 'La pantalla no tiene red. Conecta el cable de red: lo vuelve a intentar sola cada medio minuto.',
@@ -67,6 +81,10 @@
             opening: 'Connecting to {site}…',
             openingHint: 'To connect it to another Moodle, press OK.',
             dry: 'Dry run: it would open {url}',
+            repairing: 'Opening the player is taking too long: the screen is repairing what it had stored.',
+            stuckTitle: 'This screen cannot open the player of {site}',
+            stuck: 'It tries again by itself every five minutes. If it stays like this, uninstall the app in URL Launcher ' +
+                'Settings and open URL Launcher again.',
             errors: {
                 'mal-escrita': 'That does not look like a web address. Type it like this: moodle.example.org.',
                 'sin-red': 'The screen has no network. Plug in the network cable: it tries again every half minute.',
@@ -94,6 +112,7 @@
     var token = 0;
     var enterOnField = 0;
     var trouble = '';
+    var repaired = false;
 
     document.documentElement.lang = lang;
     $('conectar').textContent = t.connect;
@@ -371,6 +390,107 @@
             keep(saved);
         }
         go(saved.url);
+        // The display keeps this page until the player comes. Still here after a while: the way hangs.
+        if (!DRY) {
+            later(repair, STUCK);
+        }
+    }
+
+    // The Moodle of the address kept, when it says so (a short address does not).
+    function rootOf(url) {
+        var at = url.indexOf(PLUGIN);
+        return at > 0 ? url.slice(0, at) : null;
+    }
+
+    // Whether the player's folder answers: a hidden frame at a file there, which the player's service worker lets through
+    // to the network. A worker that hangs never lets it load; a network error loads all the same, as an error page.
+    function answers(url) {
+        var root = rootOf(url);
+        if (!root) {
+            return Promise.resolve(true);
+        }
+        // After this page has loaded: a frame that hangs would hold its load back.
+        var loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(function (resolve) {
+            window.addEventListener('load', resolve);
+        });
+        return loaded.then(function () {
+            return probe(root);
+        });
+    }
+
+    function probe(root) {
+        return new Promise(function (resolve) {
+            var frame = document.createElement('iframe');
+            var over = false;
+            var timer = setTimeout(function () {
+                end(false);
+            }, PROBE_WAIT);
+            function end(ok) {
+                if (over) {
+                    return;
+                }
+                over = true;
+                clearTimeout(timer);
+                if (frame.parentNode) {
+                    frame.parentNode.removeChild(frame);
+                }
+                resolve(ok);
+            }
+            frame.onload = function () {
+                end(true);
+            };
+            frame.setAttribute('aria-hidden', 'true');
+            frame.tabIndex = -1;
+            frame.style.cssText = 'position:absolute;left:-10px;top:-10px;width:1px;height:1px;border:0;visibility:hidden';
+            frame.src = root + ALIVE + '?t=' + Date.now();
+            document.body.appendChild(frame);
+        });
+    }
+
+    function launch(healthy) {
+        if (healthy === false) {
+            repair();
+        } else {
+            toPlayer();
+        }
+    }
+
+    // Through the page that repairs, once each time it starts; if that page does not come either, it says so here.
+    function repair() {
+        var root = rootOf(saved.url);
+        if (!root || repaired) {
+            stuck();
+            return;
+        }
+        repaired = true;
+        halt();
+        view({state: 'repara', title: fill(t.opening, {site: saved.site || shown(saved)}), other: shown(saved),
+            message: t.repairing, change: true});
+        $('cambiar').focus();
+        go(root + RESCUE + '?a=' + encodeURIComponent(saved.url) + '&t=' + Date.now());
+        if (!DRY) {
+            later(stuck, STUCK);
+        }
+    }
+
+    function stuck() {
+        halt();
+        view({state: 'atascada', title: fill(t.stuckTitle, {site: saved.site || shown(saved)}), other: shown(saved),
+            message: t.stuck, error: true, change: true});
+        $('cambiar').focus();
+        later(function () {
+            repaired = false;
+            open();
+        }, AGAIN);
+    }
+
+    // What the display was opening, stopped.
+    function halt() {
+        try {
+            window.stop();
+        } catch (e) {
+            // Nothing was on its way.
+        }
     }
 
     function shown(v) {
@@ -480,6 +600,7 @@
         bar.style.transform = 'scaleX(0)';
         var ready = false;
         var answered = null;
+        var healthy = null;
         function next() {
             if (mine !== token) {
                 return;
@@ -491,8 +612,8 @@
                 }
             } else if (answered === false) {
                 wait(navigator.onLine === false ? 'sin-red' : 'no-contesta');
-            } else if (answered && ready) {
-                toPlayer();
+            } else if (answered && ready && healthy !== null) {
+                launch(healthy);
             }
         }
         later(function () {
@@ -506,7 +627,14 @@
         }
         reach(saved.url).then(function (ok) {
             answered = ok;
-            next();
+            if (!ok) {
+                next();
+                return;
+            }
+            answers(saved.url).then(function (h) {
+                healthy = h;
+                next();
+            });
         });
     }
 
@@ -532,12 +660,16 @@
                 if (mine !== token) {
                     return;
                 }
-                if (ok) {
-                    stop();
-                    toPlayer();
-                } else {
+                if (!ok) {
                     wait('no-contesta');
+                    return;
                 }
+                answers(saved.url).then(function (h) {
+                    if (mine === token) {
+                        stop();
+                        launch(h);
+                    }
+                });
             });
         }
     }

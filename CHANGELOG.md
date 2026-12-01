@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.47.1
+
+- The Samsung app (1.0.5) repairs a screen that stays black when it starts. When its timer cut the power while the app
+  was writing, what the display keeps of the player can break, and the way to the player hangs without reaching the site,
+  all day. Before opening the player, the app checks that its folder answers; if it does not, or the player has not come
+  a while later, it goes through a page of the plugin, outside the player's folder, that unregisters the player's
+  service worker, empties its copy of the player's pages and opens the player again. If even that does not work, the
+  screen says so, tries again every five minutes and says how to reinstall the app. The displays take the new app by
+  themselves the next time they start.
+- «A Samsung for the screen», in «If something does not work», says that the app tries to repair it first.
+
 ## 0.47.0
 
 - A creative that moves stays until its piece ends, and the finished board a moment more: a screen slow to start the
