@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.3
+
+- On a Samsung display the videos, and the creatives, come from the server's own address first. One of them (Tizen 5)
+  ran the videos it was given from what the screen keeps with their time going on and nothing on the glass, white or
+  black, so the player took them for good and never tried another way. A display that had learnt that way starts over.
+
 ## 0.47.2
 
 - At the end of its power hours a screen goes quiet: from 2 minutes before to 45 minutes after, it sends no heartbeat,

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VideoWay, WAYS} from '../src/videos.js';
+import {TIZEN_WAYS, VideoWay, WAYS, waysOf} from '../src/videos.js';
 
 const DAY = '2026-11-25';
 
@@ -59,4 +59,30 @@ test('what is kept, damaged or refused, is as nothing', () => {
     assert.deepEqual(new VideoWay({get: () => '{', set: () => {}}).ways(), WAYS);
     assert.deepEqual(new VideoWay({get: () => '{"way":"other"}', set: () => {}}).ways(), WAYS);
     assert.equal(new VideoWay({get: () => null, set: () => {}}).goes(DAY), true);
+});
+
+test('a Samsung display tries the server\'s address first, and forgets a store way learnt before', () => {
+    const tizen5 = 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/5.0 TV Safari/537.36';
+    const tizen4 = 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36';
+    const pi = 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+    assert.deepEqual(waysOf(tizen5), TIZEN_WAYS);
+    assert.deepEqual(waysOf(tizen4), TIZEN_WAYS);
+    assert.deepEqual(waysOf(pi), WAYS);
+    assert.deepEqual(waysOf(''), WAYS);
+    // The library on 2-12: «kept» learnt as sure, with the time of its videos going on and nothing on the glass.
+    const keep = keeper();
+    keep.set('videos', JSON.stringify({way: 'kept', sure: true, rest: ''}));
+    const way = new VideoWay(keep, waysOf(tizen5));
+    assert.deepEqual(way.ways(), TIZEN_WAYS);
+    way.moved('stream');
+    assert.deepEqual(new VideoWay(keep, waysOf(tizen5)).ways(), ['stream']);
+    // A screen that is not a Samsung keeps what it learnt, with or without the mark of the first way.
+    const pikeep = keeper();
+    pikeep.set('videos', JSON.stringify({way: 'kept', sure: true, rest: ''}));
+    assert.deepEqual(new VideoWay(pikeep, waysOf(pi)).ways(), ['kept']);
+    // Where none moves, tomorrow it starts over from its own first way.
+    const rest = new VideoWay(keeper(), TIZEN_WAYS);
+    rest.failed(DAY);
+    rest.failed(DAY);
+    assert.equal(rest.way, 'stream');
 });

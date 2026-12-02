@@ -23,14 +23,14 @@ import {menusData} from './menus.js';
 import {dayNumber, isDark, isLive, isPowerOn, isQuiet, liveItems, urgentOf, useOf, weekdayOf} from './rules.js';
 import {Screen} from './render.js';
 import {store} from './store.js';
-import {VideoWay} from './videos.js';
+import {VideoWay, waysOf} from './videos.js';
 import {filesOf, isRaining, Surprises} from './surprises.js';
 import {countToday} from './today.js';
 import {Touches} from './touch.js';
 import {Tactil, menuWeek, dayOf} from './tactil.js';
 import {weekOf} from './week.js';
 
-const VERSION = '0.9.2';
+const VERSION = '0.9.3';
 const COMING_DAYS = 7;
 const HEARTBEAT_MS = 60000;
 const REFRESH_MS = 15 * 60000;
@@ -122,7 +122,7 @@ class Player {
         this.media = new MediaStore(this.mode === 'screen' ? this.api : null);
         // Around the end of the power hours nothing is brought down (isQuiet): what was left comes after.
         this.media.hold = () => this.quiet();
-        this.videoWay = this.mode === 'screen' ? new VideoWay(store) : null;
+        this.videoWay = this.mode === 'screen' ? new VideoWay(store, waysOf(navigator.userAgent)) : null;
         this.screen = new Screen(this.root, this.strings, this.media, {
             videoEnded: function (item) {
                 if (self.isCreativeShowing(item)) {
