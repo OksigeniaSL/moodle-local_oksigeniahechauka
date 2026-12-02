@@ -34,6 +34,37 @@ import {wallOf} from './rules.js';
 import {here} from './zone.js';
 import {STUCK_MS} from './videos.js';
 
+// A Samsung display (Tizen) draws a video under the page, through a hole the page leaves for it. A box with rounded corners
+// that clips the video fills that hole with its own background: the video runs and the box stays white or black (the
+// library, 2-12-2026; with the centre's corners square it showed). There, the boxes that clip a video lose their rounding
+// before it plays, and keep it so; every other box keeps its corners.
+const SQUARE_VIDEOS = typeof navigator !== 'undefined' && /\bTizen\b/.test(navigator.userAgent || '');
+
+/**
+ * The boxes around a video, from the video up, that clip it with rounded corners: square from now on (SQUARE_VIDEOS).
+ *
+ * @param {HTMLElement} video
+ * @returns {HTMLElement[]} the boxes squared now
+ */
+export function squareAround(video) {
+    const squared = [];
+    for (let n = video; n && n.nodeType === 1 && n !== document.body; n = n.parentNode) {
+        if (n.hkSquare) {
+            continue;
+        }
+        const cs = window.getComputedStyle(n);
+        const clips = n === video || cs.overflowX !== 'visible' || cs.overflowY !== 'visible';
+        const round = parseFloat(cs.borderTopLeftRadius) || parseFloat(cs.borderTopRightRadius) ||
+            parseFloat(cs.borderBottomRightRadius) || parseFloat(cs.borderBottomLeftRadius);
+        if (clips && round) {
+            n.style.borderRadius = '0';
+            n.hkSquare = true;
+            squared.push(n);
+        }
+    }
+    return squared;
+}
+
 // The share of a wide zone a picture must leave free to have its words on a block beside it.
 const BESIDE_LEAST = 0.3;
 const PHRASE_WAITS_MS = 25000;
@@ -730,6 +761,9 @@ export class Screen {
         const self = this;
         const v = d.hkVideo;
         v.hkStarted = true;
+        if (SQUARE_VIDEOS) {
+            squareAround(v);
+        }
         quiet(v.play());
         clearTimeout(d.hkWatch);
         if (!this.hooks.videos || d.hkMoved) {

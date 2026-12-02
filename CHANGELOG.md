@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.47.4
+
+- The videos and the creatives show on Samsung displays. Such a display draws a video under the page, through a hole the
+  page leaves for it, and a box with rounded corners that clips the video filled that hole with its own background: the
+  video ran and its box stayed white or black. There, the boxes that clip a video lose their rounding before it plays;
+  every other box, and every other screen, keeps its corners.
+
 ## 0.47.3
 
 - On a Samsung display the videos, and the creatives, come from the server's own address first. One of them (Tizen 5)
