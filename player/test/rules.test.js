@@ -2,7 +2,7 @@
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dayNumber, eventOver, inRange, isDark, isLive, isPowerOn, liveItems, matchesWhen, urgentOf, wallOf,
+import {dayNumber, eventOver, inRange, isDark, isLive, isPowerOn, isQuiet, liveItems, matchesWhen, urgentOf, wallOf,
     weekdayOf} from '../src/rules.js';
 
 function wall(stamp) {
@@ -117,6 +117,29 @@ test('power hours', () => {
     assert.equal(isPowerOn(power, wall('2026-11-02T18:30')), false);
     assert.equal(isPowerOn(power, wall('2026-11-07T10:00')), false);
     assert.equal(isPowerOn(undefined, wall('2026-11-07T10:00')), true);
+});
+
+test('quiet around the end of the power hours, when the device may cut the power', () => {
+    const power = [{days: [1, 2, 3, 4, 5], on: '07:05', off: '19:55'}];
+    assert.equal(isQuiet(power, wall('2026-11-30T19:52')), false);
+    assert.equal(isQuiet(power, wall('2026-11-30T19:53')), true);
+    assert.equal(isQuiet(power, wall('2026-11-30T20:00')), true);
+    assert.equal(isQuiet(power, wall('2026-11-30T20:39')), true);
+    assert.equal(isQuiet(power, wall('2026-11-30T20:40')), false);
+    assert.equal(isQuiet(power, wall('2026-11-30T12:00')), false);
+    // Not on a day without hours, nor without hours at all.
+    assert.equal(isQuiet(power, wall('2026-12-05T20:00')), false);
+    assert.equal(isQuiet(undefined, wall('2026-11-30T20:00')), false);
+    assert.equal(isQuiet([{on: '00:00', off: '00:00'}], wall('2026-11-30T20:00')), false);
+    // A second window that carries on from the first: no end there.
+    const two = [{days: [6], on: '08:05', off: '12:00'}, {days: [6], on: '12:00', off: '12:55'}];
+    assert.equal(isQuiet(two, wall('2026-12-05T12:00')), false);
+    assert.equal(isQuiet(two, wall('2026-12-05T13:00')), true);
+    // An end late at night: its quiet minutes go on past midnight, into the next day.
+    const late = [{days: [1], on: '18:00', off: '23:50'}];
+    assert.equal(isQuiet(late, wall('2026-11-30T23:55')), true);
+    assert.equal(isQuiet(late, wall('2026-12-01T00:34')), true);
+    assert.equal(isQuiet(late, wall('2026-12-01T00:35')), false);
 });
 
 test('the dark theme: always, never or by hours', () => {

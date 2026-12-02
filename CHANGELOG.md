@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.47.2
+
+- At the end of its power hours a screen goes quiet: from 2 minutes before to 45 minutes after, it sends no heartbeat,
+  asks for no manifest and brings no photo or video down. A television whose own timer cuts the power a few minutes after
+  the screen's hours caught the player writing, and what the browser keeps could break: the next morning the app started
+  with no network and the screen stayed black. What was left to bring comes after.
+
 ## 0.47.1
 
 - The Samsung app (1.0.5) repairs a screen that stays black when it starts. When its timer cut the power while the app

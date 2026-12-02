@@ -112,6 +112,10 @@ export class MediaStore {
                 if (self.pending) {
                     return cache;
                 }
+                // The screen's power may go now: what is left is brought after (Player.quiet).
+                if (self.hold && self.hold()) {
+                    return cache;
+                }
                 // A download that hangs (the network gone with no answer) must not keep the rest waiting.
                 const limit = Math.max(600000, (wanted[sha1].size || 0) / 100);
                 let timer = 0;

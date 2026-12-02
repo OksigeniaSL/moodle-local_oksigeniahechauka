@@ -20,7 +20,7 @@ import {channelShow} from './canal.js';
 import {instagramReady} from './instagram.js';
 import {openActsNow} from './jornadas.js';
 import {menusData} from './menus.js';
-import {dayNumber, isDark, isLive, isPowerOn, liveItems, urgentOf, useOf, weekdayOf} from './rules.js';
+import {dayNumber, isDark, isLive, isPowerOn, isQuiet, liveItems, urgentOf, useOf, weekdayOf} from './rules.js';
 import {Screen} from './render.js';
 import {store} from './store.js';
 import {VideoWay} from './videos.js';
@@ -30,7 +30,7 @@ import {Touches} from './touch.js';
 import {Tactil, menuWeek, dayOf} from './tactil.js';
 import {weekOf} from './week.js';
 
-const VERSION = '0.9.1';
+const VERSION = '0.9.2';
 const COMING_DAYS = 7;
 const HEARTBEAT_MS = 60000;
 const REFRESH_MS = 15 * 60000;
@@ -120,6 +120,8 @@ class Player {
     run() {
         const self = this;
         this.media = new MediaStore(this.mode === 'screen' ? this.api : null);
+        // Around the end of the power hours nothing is brought down (isQuiet): what was left comes after.
+        this.media.hold = () => this.quiet();
         this.videoWay = this.mode === 'screen' ? new VideoWay(store) : null;
         this.screen = new Screen(this.root, this.strings, this.media, {
             videoEnded: function (item) {
@@ -327,7 +329,18 @@ class Player {
     }
 
     /** Fetches the manifest; a screen keeps what it has when the network fails. */
+    /**
+     * Whether a screen is in the minutes around the end of its power hours (isQuiet): then it asks for nothing and keeps
+     * nothing, so the device cutting the power never catches it writing.
+     */
+    quiet() {
+        return this.mode === 'screen' && !!this.manifest && isQuiet(this.manifest.power, this.clock.wall());
+    }
+
     refresh() {
+        if (this.quiet()) {
+            return Promise.resolve();
+        }
         const self = this;
         let request;
         if (this.mode === 'demo') {
@@ -1172,6 +1185,9 @@ class Player {
     }
 
     heartbeat() {
+        if (this.quiet()) {
+            return;
+        }
         const m = this.manifest;
         const wall = this.clock.wall();
         const body = {

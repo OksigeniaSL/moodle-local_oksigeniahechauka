@@ -143,6 +143,52 @@ export function isPowerOn(power, wall) {
     return false;
 }
 
+/** Minutes before the end of the power hours, and after it, in which the player writes nothing (isQuiet). */
+export const QUIET_BEFORE = 2;
+export const QUIET_AFTER = 45;
+
+/**
+ * Whether the screen is in the minutes around the end of its power hours, when the device itself may cut the power: a
+ * television's own timer, set a few minutes after the screen's hours by a clock that may be some minutes out. Then the
+ * player asks for nothing and keeps nothing, since a cut in the middle of a write can break what the browser keeps and
+ * leave the screen black at the next start (two Samsung displays, three mornings, always the first start after their
+ * timer). A window that another one carries on does not end.
+ */
+export function isQuiet(power, wall) {
+    if (!power || !power.length) {
+        return false;
+    }
+    const yesterday = wall.dow === 1 ? 7 : wall.dow - 1;
+    for (let i = 0; i < power.length; i++) {
+        const p = power[i];
+        const on = toMinutes(p.on);
+        const off = toMinutes(p.off);
+        if (on === off) {
+            continue;
+        }
+        const days = p.days && p.days.length ? p.days : null;
+        // Today's end, and yesterday's when it ends so late that its quiet minutes go past midnight.
+        const ends = [];
+        if (!days || days.indexOf(wall.dow) !== -1) {
+            ends.push({dow: wall.dow, at: off});
+        }
+        if (off + QUIET_AFTER > 1440 && (!days || days.indexOf(yesterday) !== -1)) {
+            ends.push({dow: yesterday, at: off - 1440});
+        }
+        for (let j = 0; j < ends.length; j++) {
+            const at = ends[j].at;
+            if (wall.min < at - QUIET_BEFORE || wall.min >= at + QUIET_AFTER) {
+                continue;
+            }
+            const end = ends[j].dow === wall.dow ? at : at + 1440;
+            if (!isPowerOn(power, {dow: end >= 1440 ? (ends[j].dow % 7) + 1 : ends[j].dow, min: end % 1440})) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 /** Whether the dark theme is on: always, never or by hours. */
 export function isDark(theme, wall) {
     if (!theme || !theme.mode || theme.mode === 'light') {

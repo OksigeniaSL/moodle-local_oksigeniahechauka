@@ -253,7 +253,9 @@ changed, or the manifest with its `ETag` header:
   "…", "media": {media}}]}`. `stages` are the centre's categories, `color` their position, `line` what the centre wrote of
   each (may be empty). `day` is «A day here», one to eight moments, each with its picture; `time` may be empty.
 - `power`: when the screen should be on. Outside these hours the player shows black and a device agent may turn the
-  display off. Without `power`, always on.
+  display off. Without `power`, always on. From 2 minutes before the end of the hours to 45 minutes after it the player
+  asks for nothing and keeps nothing (no heartbeat, manifest or media): a television whose own timer cuts the power then
+  never catches it writing.
 
 ### Items
 
