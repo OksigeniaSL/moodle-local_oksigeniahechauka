@@ -37,6 +37,9 @@ class sources {
     /** @var int The most books a screen gets. */
     const BOOKS_MOST = 12;
 
+    /** @var string[] Whether a new book can be taken now: a copy on its shelf, all lent, set aside, only to read there. */
+    const BOOK_STATES = ['free', 'out', 'held', 'consult'];
+
     /** @var int The most of the library's moments a screen gets: what is worth telling this week, not a report. */
     const MOMENTS_MOST = 4;
 
@@ -449,6 +452,10 @@ class sources {
             }
             if ($book['cover']) {
                 $one['cover'] = files::media($book['cover']);
+            }
+            // Whether it can be taken now (Ayvurenda 1.13.0 and later; before, nothing is said).
+            if (in_array($book['state'] ?? '', self::BOOK_STATES, true)) {
+                $one['state'] = $book['state'];
             }
             $books[] = $one;
         }
