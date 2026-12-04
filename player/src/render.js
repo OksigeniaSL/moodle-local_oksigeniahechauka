@@ -918,7 +918,7 @@ export class Screen {
         }
         if (comp === 'biblioteca') {
             buildBooks(c, extra && extra.item, (extra && extra.page) || 0, {distance: this.distance || 3, horizontal: this.horizontal,
-                media: mediaOf, qr: function (url, image) {
+                media: mediaOf, s: this.s, qr: function (url, image) {
                     return self0.qrBox(url, false, image);
                 }});
             return c;

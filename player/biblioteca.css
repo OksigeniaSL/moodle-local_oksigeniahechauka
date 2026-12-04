@@ -294,6 +294,9 @@
     padding: 18% 14% 18% 17%;
     text-align: center;
 }
+.hk.hk-vertical .hk-libro-grande.hk-libro-sellado .hk-libro-dibujado {
+    padding-top: 34%;
+}
 .hk.hk-vertical .hk-libro-grande .hk-libro-dibujado::before {
     content: "";
     position: absolute;
@@ -332,4 +335,137 @@
     width: 30rem;
     margin-left: 2.4rem;
     padding: 2rem 2rem 1.6rem;
+}
+
+/* --- Whether it can be taken now (the book's state, from Ayvurenda 1.13.0; 4 December 2026) ---------------------------
+ *
+ *   on a cover:     <span class="hk-estado-sello" data-estado="free|out|consult"><svg>…</svg></span>
+ *   beside it:      <p class="hk-biblio-estado" data-estado="…"><span class="hk-estado-sello">…</span>
+ *                     <span class="hk-biblio-estado-texto"><b>Ahora lo tiene alguien</b>
+ *                     <span class="hk-biblio-estado-pide">Pídelo en la biblioteca</span></span></p>
+ *
+ * A sticker on the cover, as libraries put on their books, and the same sticker on a band of its colour beside the title.
+ * Three colours that say it to who reads little: green, it is there; amber, wait, somebody has it; blue, it is read there.
+ * Never red: a red one reads as «not for you», or «forbidden». The same in every skin: they are not the centre's colours.
+ * In the dark theme, a step lighter, so they still stand out from the surface; their words, large and bold, keep 4:1. */
+.hk {
+    --hk-estado-free: #1c7a44;
+    --hk-estado-out: #f4b63f;
+    --hk-estado-consult: #2559a8;
+    --hk-sobre-estado-free: #ffffff;
+    --hk-sobre-estado-out: #1b1a17;
+    --hk-sobre-estado-consult: #ffffff;
+}
+[data-tema="oscuro"] .hk {
+    --hk-estado-free: #208a4d;
+    --hk-estado-consult: #3271c4;
+}
+.hk-estado-sello {
+    display: block;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--hk-estado);
+    color: var(--hk-sobre-estado);
+}
+[data-estado="free"] {
+    --hk-estado: var(--hk-estado-free);
+    --hk-sobre-estado: var(--hk-sobre-estado-free);
+}
+[data-estado="out"] {
+    --hk-estado: var(--hk-estado-out);
+    --hk-sobre-estado: var(--hk-sobre-estado-out);
+}
+[data-estado="consult"] {
+    --hk-estado: var(--hk-estado-consult);
+    --hk-sobre-estado: var(--hk-sobre-estado-consult);
+}
+.hk-estado-sello svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* On a cover: in its top corner (as wide as a share of the cover, and as tall: its padding), ringed in white so it shows on
+ * any cover, and with its shadow, stuck on. On a cover drawn here, the words start under it. */
+.hk .hk-libro .hk-estado-sello {
+    position: absolute;
+    z-index: 1;
+    top: 4%;
+    right: 6%;
+    width: 40%;
+    height: 0;
+    padding-bottom: 40%;
+    box-shadow: 0 0 0 .4rem #fff, 0 .3rem 1rem .3rem rgba(0, 0, 0, .3);
+}
+.hk .hk-libro .hk-estado-sello svg {
+    position: absolute;
+    top: 9%;
+    left: 9%;
+    width: 82%;
+    height: 82%;
+}
+.hk .hk-libro-sellado .hk-libro-dibujado {
+    padding-top: 52%;
+}
+.hk .hk-libro-grande .hk-estado-sello {
+    width: 22%;
+    padding-bottom: 22%;
+    box-shadow: 0 0 0 calc(var(--hk-libro-alto) * .011) #fff, 0 .4rem 1.4rem .4rem rgba(0, 0, 0, .3);
+}
+.hk .hk-libro-grande.hk-libro-sellado .hk-libro-dibujado {
+    padding-top: 34%;
+}
+/* Beside the title: the band, as wide as its words. */
+.hk .hk-biblio-estado {
+    display: -webkit-inline-box;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 2rem;
+    padding: .9rem 2.4rem .9rem .9rem;
+    border-radius: 10rem;
+    background: var(--hk-estado);
+    color: var(--hk-sobre-estado);
+    vertical-align: top;
+}
+.hk .hk-biblio-estado .hk-estado-sello {
+    flex: none;
+    width: calc(var(--hk-t-lista) * 1.25);
+    height: calc(var(--hk-t-lista) * 1.25);
+    margin-right: 1.6rem;
+    padding: calc(var(--hk-t-lista) * .1);
+    background: #fff;
+    color: var(--hk-estado);
+}
+.hk .hk-biblio-estado[data-estado="out"] .hk-estado-sello {
+    color: var(--hk-sobre-estado-out);   /* the amber's drawing in ink: amber on white is barely seen */
+}
+.hk .hk-biblio-estado-texto {
+    display: block;
+    min-width: 0;
+}
+.hk .hk-biblio-estado-texto b {
+    display: block;
+    font-size: var(--hk-t-lista);
+    font-weight: 800;
+    line-height: 1.04;
+}
+.hk .hk-biblio-estado-pide {
+    display: block;
+    margin-top: .4rem;
+    font-size: var(--hk-t-min);
+    font-weight: 700;
+    line-height: 1.04;
+}
+.hk .hk-biblio.hk-biblio-solo-titulo .hk-biblio-estado-pide {
+    display: none;
+}
+.hk .hk-biblio-estado.hk-biblio-estado-justo .hk-biblio-estado-texto b {
+    font-size: var(--hk-t-min);
+}
+.hk.hk-vertical .hk-biblio-holgada .hk-biblio-estado {
+    margin-top: 2.8rem;
 }

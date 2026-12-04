@@ -17,6 +17,68 @@ function el(tag, cls, text) {
 // How many other books stand on the shelf beside the one that stands out.
 const NEXT = {h: {3: 4, 5: 3, 8: 0}, v: {3: 2, 5: 2, 8: 0}};
 
+// Whether a book can be taken now (the manifest's state, from Ayvurenda 1.13.0): a sticker on its cover, as libraries put
+// on their books, and its words beside it. The youngest read little, so the colour and the drawing say it too: a tick, it
+// is on its shelf; a clock, somebody has it now; an open book, it is read there. Held goes as out: whoever asks next has
+// it kept. Without a state, nothing is said, as before.
+const KIND = {free: 'free', out: 'out', held: 'out', consult: 'consult'};
+const DRAWING = {
+    free: '<path d="M6.2 12.6l3.9 3.9 7.7-8.6"/>',
+    out: '<circle cx="12" cy="12" r="7.4"/><path d="M12 8v4.3l2.9 1.9"/>',
+    consult: '<path d="M12 7.7C10 6.3 7.3 5.9 4.6 6.3v10.4c2.7-.4 5.4 0 7.4 1.4 2-1.4 4.7-1.8 7.4-1.4V6.3c-2.7-.4-5.4 0-7.4 1.4zM12 7.7v10.4"/>',
+};
+
+/**
+ * What a book says of being taken now: free, out (held too) or consult; nothing without a state it knows.
+ *
+ * @param {object} b a book of the manifest
+ * @returns {string}
+ */
+export function stateOf(b) {
+    return (b && KIND[b.state]) || '';
+}
+
+/**
+ * The sticker of a state: its colour and its drawing.
+ *
+ * @param {string} kind free, out or consult
+ * @returns {HTMLElement}
+ */
+export function seal(kind) {
+    const n = el('span', 'hk-estado-sello');
+    n.setAttribute('data-estado', kind);
+    n.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DRAWING[kind] + '</svg>';
+    return n;
+}
+
+/**
+ * The words of a state, on a band of its colour with its sticker: «Está en la biblioteca»; «Ahora lo tiene alguien», and
+ * under it «Pídelo en la biblioteca»; «Para leer en la biblioteca». Null without its words.
+ *
+ * @param {string} kind free, out or consult
+ * @param {object} s the screen's words: books_free, books_out, books_out_ask, books_consult
+ * @param {string} cls the band's class
+ * @param {string} [tag] p, or span inside a line of words
+ * @returns {HTMLElement|null}
+ */
+export function stateBand(kind, s, cls, tag) {
+    const text = (s && s['books_' + kind]) || '';
+    if (!kind || !text) {
+        return null;
+    }
+    const band = el(tag || 'p', cls);
+    band.setAttribute('data-estado', kind);
+    band.appendChild(seal(kind));
+    const words = el('span', cls + '-texto');
+    words.appendChild(el('b', '', text));
+    const ask = kind === 'out' ? s.books_out_ask : '';
+    if (ask) {
+        words.appendChild(el('span', cls + '-pide', ask));
+    }
+    band.appendChild(words);
+    return band;
+}
+
 /** One page per book: the page says which one stands out. */
 export function booksPages(item) {
     return Math.max(1, ((item && item.books) || []).length);
@@ -47,6 +109,12 @@ function cover(b, media, big) {
         }
         d.appendChild(drawn);
     }
+    const kind = stateOf(b);
+    if (kind) {
+        // On a cover drawn here, its words start under the sticker (biblioteca.css).
+        d.classList.add('hk-libro-sellado');
+        d.appendChild(seal(kind));
+    }
     return d;
 }
 
@@ -54,9 +122,9 @@ function cover(b, media, big) {
  * Fills the layer with a book that stands out.
  *
  * @param {HTMLElement} c the layer
- * @param {object} item {label, books: [{title, subtitle, authors, cover, colour, library, web}]}
+ * @param {object} item {label, books: [{title, subtitle, authors, cover, colour, library, web, state}]}
  * @param {number} page
- * @param {object} o {distance, horizontal, media: function (ref): url, qr: function (url): node}
+ * @param {object} o {distance, horizontal, media: function (ref): url, qr: function (url): node, s: the screen's words}
  */
 export function buildBooks(c, item, page, o) {
     const books = (item && item.books) || [];
@@ -84,6 +152,11 @@ export function buildBooks(c, item, page, o) {
     }
     if (b.library) {
         words.appendChild(el('p', 'hk-biblio-sitio', b.library));
+    }
+    // Whether it can be taken now, what the youngest come to ask: last, under the place it is in when there are several.
+    const band = stateBand(stateOf(b), o.s, 'hk-biblio-estado');
+    if (band) {
+        words.appendChild(band);
     }
     top.appendChild(words);
     if (b.web) {
@@ -142,9 +215,45 @@ function growBook(shelf) {
     }
 }
 
+// Lying, the book that stands out is never taller than its room: from 8 m behind glass the header leaves it less, and its
+// top, with its sticker, was cut.
+function fitBookHeight(shelf) {
+    const room = shelf.querySelector('.hk-biblio-sala');
+    const inner = room.clientHeight - parseFloat(window.getComputedStyle(room).paddingTop);
+    if (shelf.querySelector('.hk-libro-grande').offsetHeight > inner) {
+        shelf.style.setProperty('--hk-libro-alto', Math.floor(inner) + 'px');
+    }
+}
+
+// A cover drawn here: a word longer than its line, a little smaller, never cut in two («programaci / ón»).
+function fitDrawn(shelf) {
+    const titles = shelf.querySelectorAll('.hk-libro-dibujado-titulo');
+    for (let i = 0; i < titles.length; i++) {
+        const t = titles[i];
+        t.style.fontSize = '';
+        t.style.overflowWrap = 'normal';
+        t.style.wordWrap = 'normal';
+        fitWord(t);
+        t.style.overflowWrap = '';
+        t.style.wordWrap = '';
+    }
+}
+
+// Whether it can be taken now, on one line: a step smaller when its words would break («Ahora lo tiene / alguien»).
+function fitBand(band) {
+    band.classList.remove('hk-biblio-estado-justo');
+    const words = band.querySelector('b');
+    const one = parseFloat(window.getComputedStyle(words).fontSize) * 1.5;
+    if (words.offsetHeight > one) {
+        band.classList.add('hk-biblio-estado-justo');
+    }
+}
+
 /**
  * Once in the page: the title by steps, and what goes first when there is no room: the subtitle and the place, then the books beside it.
- * Never a title under the distance's minimum: the sheet stops at the last step.
+ * Never a title under the distance's minimum: the sheet stops at the last step. Whether the book can be taken now never goes: with the
+ * label and who wrote it goes only «Pídelo en la biblioteca», its second line; and with it, the subtitle and the place go before the
+ * title takes its last two steps.
  *
  * @param {HTMLElement} c the layer
  * @param {boolean} horizontal
@@ -156,8 +265,12 @@ export function fitBooks(c, horizontal) {
     }
     shelf.style.removeProperty('--hk-libro-alto');
     shelf.classList.remove('hk-biblio-holgada');
+    if (horizontal) {
+        fitBookHeight(shelf);
+    }
     const title = shelf.querySelector('.hk-biblio-titulo');
     const side = shelf.querySelector('.hk-biblio-lado');
+    const band = shelf.querySelector('.hk-biblio-estado');
     const most = horizontal ? 3 : 4;
     title.style.fontSize = '';
     const states = [[], ['hk-biblio-corto'], ['hk-biblio-corto', 'hk-biblio-sin-otros'],
@@ -168,12 +281,16 @@ export function fitBooks(c, horizontal) {
         states[n].forEach(function (cls) {
             shelf.classList.add(cls);
         });
-        for (let step = 0; step <= 3; step++) {
+        if (band) {
+            fitBand(band);
+        }
+        for (let step = 0; step <= (band && !n ? 1 : 3); step++) {
             shelf.setAttribute('data-ajuste', String(step));
             if (linesOf(title) <= most && side.scrollHeight <= side.clientHeight + 1 && title.scrollWidth <= title.clientWidth + 1) {
                 if (!horizontal) {
                     growBook(shelf);
                 }
+                fitDrawn(shelf);
                 return;
             }
         }
@@ -184,4 +301,5 @@ export function fitBooks(c, horizontal) {
         title.style.fontSize = Math.round(size * (1 - k * 0.05)) + 'px';
     }
     fitWord(title);
+    fitDrawn(shelf);
 }

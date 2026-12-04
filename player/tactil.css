@@ -1129,6 +1129,62 @@
     font-size: 2.6rem;
     font-weight: 600;
 }
+/* Whether it can be taken now (biblioteca.css draws the sticker and its colours): on the cover, and under its name, with
+ * its sticker small and its words in ink, as they are read here, from close (sizes in em: they follow each layout). */
+.hk-tc-tapa {
+    position: relative;
+    flex: none;
+}
+.hk-tc-tapa .hk-estado-sello {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 8.4rem;
+    height: 8.4rem;
+    padding: .7rem;
+    box-shadow: 0 0 0 .5rem #fff, 0 .3rem 1rem .3rem rgba(0, 0, 0, .3);
+}
+.hk-tc-libro .hk-tc-estado {
+    display: -webkit-box;
+    display: flex;
+    align-items: flex-start;
+    margin-top: .5em;
+}
+.hk-horizontal .hk-tc-portadas[data-n="3"] .hk-tc-estado {
+    font-size: .7em;                       /* beside a cover, on a third of the width */
+}
+.hk-tc-estado .hk-estado-sello {
+    flex: none;
+    width: 1.3em;
+    height: 1.3em;
+    margin-right: .35em;
+    padding: .14em;
+}
+.hk-tc-estado-texto {
+    display: block;
+    min-width: 0;
+    padding-top: .1em;
+}
+.hk-tc-libro .hk-tc-estado-texto b {
+    display: block;
+    font-size: .94em;
+    font-weight: 800;
+    line-height: 1.1;
+}
+.hk-tc-estado-pide {
+    display: block;
+    margin-top: .15em;
+    color: var(--hk-texto-suave);
+    font-size: .8em;
+    font-weight: 600;
+    line-height: 1.1;
+}
+/* Four books or more: their words on narrow columns, only the first line. */
+.hk-tc-portadas[data-n="4"] .hk-tc-estado-pide,
+.hk-tc-portadas[data-n="5"] .hk-tc-estado-pide,
+.hk-tc-portadas[data-n="6"] .hk-tc-estado-pide {
+    display: none;
+}
 
 /* The networks: the last posts. */
 .hk-tc-redes {

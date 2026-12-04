@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.48.0
+
+- Each new book of the library says whether it can be taken now, when the library tells (Ayvurenda 1.13.0 and later,
+  `state` in the contract): a round sticker on its cover, also on the books beside it, and a band of its colour by the
+  title. Green with a tick, «It's in the library»; amber with a clock, «Someone has it now» and «Ask for it at the
+  library» (also when it is set aside for whoever reserved it); blue with an open book, «To read in the library». The
+  same colours with every skin, and never red. The band never goes; the subtitle and the place go before the title
+  shrinks. In the touch screen's library room, the sticker on the cover and the line under the author. Without `state`,
+  as before.
+- A long word of a drawn cover is no longer split; lying at 8 m, the big cover measures what its slot leaves (behind
+  glass it lost 30 px at the top); in the touch screen's library room, the authors of a list have their space again.
+
 ## 0.47.4
 
 - The videos and the creatives show on Samsung displays. Such a display draws a video under the page, through a hole the

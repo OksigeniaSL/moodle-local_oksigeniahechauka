@@ -70,6 +70,11 @@ class player_page {
             'birthdays_one' => get_string('label_birthdays_one', $c),
             'birthdays_many' => get_string('label_birthdays_many', $c),
             'birthdays_cheers' => get_string('label_birthdays_cheers', $c),
+            // Whether a new book of the library can be taken now (src/biblioteca.js, and its room on a touch screen).
+            'books_free' => get_string('label_books_free', $c),
+            'books_out' => get_string('label_books_out', $c),
+            'books_out_ask' => get_string('label_books_out_ask', $c),
+            'books_consult' => get_string('label_books_consult', $c),
             'allergens' => get_string('label_allergens', $c),
             'also' => get_string('label_also', $c),
             'idle_qr' => get_string('label_idle_qr', $c),

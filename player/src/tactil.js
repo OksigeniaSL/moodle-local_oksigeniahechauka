@@ -22,6 +22,7 @@
 // block and gives it the width of its text): inside a button, written widths and the order of the page.
 
 import {allergenNode, drawn} from './alergenos.js';
+import {seal, stateBand, stateOf} from './biblioteca.js';
 import {FOOD} from './comida.js';
 import {here} from './zone.js';
 import {apart, listOf} from './lista.js';
@@ -98,6 +99,10 @@ export const WORDS = {
     touch_take_me: 'Ábranlo en el móvil y los lleva hasta aquí',
     touch_previous: 'Anterior',
     touch_following: 'Siguiente',
+    books_free: 'Está en la biblioteca',
+    books_out: 'Ahora lo tiene alguien',
+    books_out_ask: 'Pídelo en la biblioteca',
+    books_consult: 'Para leer en la biblioteca',
 };
 
 const WARN_S = 10;
@@ -1289,22 +1294,37 @@ export class Tactil {
         }
         const row = el('div', 'hk-tc-portadas');
         row.setAttribute('data-n', String(Math.min(6, d.books.books.length)));
+        const words = {};
+        ['books_free', 'books_out', 'books_out_ask', 'books_consult'].forEach(function (k) {
+            words[k] = self.word(k);
+        });
         d.books.books.slice(0, 6).forEach(function (b, i) {
             const book = el('div', 'hk-tc-libro');
+            // The cover and, on it, whether it can be taken now, as on the slide.
+            const face = el('div', 'hk-tc-tapa');
             const src = b.cover ? self.o.media(b.cover) : null;
             if (src) {
                 const im = el('img');
                 im.alt = '';
                 im.src = src;
-                book.appendChild(im);
+                face.appendChild(im);
             } else {
                 const spine = el('b', 'hk-tc-lomo', b.title);
                 spine.setAttribute('data-c', ['marca-1', 'marca-2', 'marca-3', 'marca-4'][i % 4]);
-                book.appendChild(spine);
+                face.appendChild(spine);
             }
+            const kind = stateOf(b);
+            if (kind) {
+                face.appendChild(seal(kind));
+            }
+            book.appendChild(face);
             const t = el('span', '', b.title);
-            if (b.authors) {
-                t.appendChild(el('small', '', b.authors));
+            if (b.authors && b.authors.length) {
+                t.appendChild(el('small', '', [].concat(b.authors).slice(0, 2).join(', ')));
+            }
+            const band = stateBand(kind, words, 'hk-tc-estado', 'span');
+            if (band) {
+                t.appendChild(band);
             }
             book.appendChild(t);
             row.appendChild(book);

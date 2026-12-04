@@ -682,15 +682,18 @@
    "books": [
     {
      "title": "La abuela que miraba el mar",
-     "authors": "Ana Ruiz"
+     "authors": "Ana Ruiz",
+     "state": "free"
     },
     {
      "title": "El gran libro de los bichos",
-     "authors": "Luis Pérez"
+     "authors": "Luis Pérez",
+     "state": "out"
     },
     {
      "title": "Cuentos para contar en voz alta",
-     "authors": "Varios autores"
+     "authors": "Varios autores",
+     "state": "consult"
     }
    ]
   },
