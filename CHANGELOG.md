@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.48.1
+
+- A lent book says «Someone has it now» and, under it, «Ask them to keep it for you»: «Ask for it at the library» asked
+  for a book that is not there.
+
 ## 0.48.0
 
 - Each new book of the library says whether it can be taken now, when the library tells (Ayvurenda 1.13.0 and later,

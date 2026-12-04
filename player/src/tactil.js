@@ -101,7 +101,7 @@ export const WORDS = {
     touch_following: 'Siguiente',
     books_free: 'Está en la biblioteca',
     books_out: 'Ahora lo tiene alguien',
-    books_out_ask: 'Pídelo en la biblioteca',
+    books_out_ask: 'Pide que te lo guarden',
     books_consult: 'Para leer en la biblioteca',
 };
 

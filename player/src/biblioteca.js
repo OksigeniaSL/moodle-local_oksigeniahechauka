@@ -53,7 +53,7 @@ export function seal(kind) {
 
 /**
  * The words of a state, on a band of its colour with its sticker: «Está en la biblioteca»; «Ahora lo tiene alguien», and
- * under it «Pídelo en la biblioteca»; «Para leer en la biblioteca». Null without its words.
+ * under it «Pide que te lo guarden»; «Para leer en la biblioteca». Null without its words.
  *
  * @param {string} kind free, out or consult
  * @param {object} s the screen's words: books_free, books_out, books_out_ask, books_consult
@@ -252,7 +252,7 @@ function fitBand(band) {
 /**
  * Once in the page: the title by steps, and what goes first when there is no room: the subtitle and the place, then the books beside it.
  * Never a title under the distance's minimum: the sheet stops at the last step. Whether the book can be taken now never goes: with the
- * label and who wrote it goes only «Pídelo en la biblioteca», its second line; and with it, the subtitle and the place go before the
+ * label and who wrote it goes only «Pide que te lo guarden», its second line; and with it, the subtitle and the place go before the
  * title takes its last two steps.
  *
  * @param {HTMLElement} c the layer

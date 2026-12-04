@@ -30,7 +30,7 @@ import {Touches} from './touch.js';
 import {Tactil, menuWeek, dayOf} from './tactil.js';
 import {weekOf} from './week.js';
 
-const VERSION = '0.9.5';
+const VERSION = '0.9.6';
 const COMING_DAYS = 7;
 const HEARTBEAT_MS = 60000;
 const REFRESH_MS = 15 * 60000;
