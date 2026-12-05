@@ -94,7 +94,13 @@ final class work_test extends \advanced_testcase {
         \cache::make('local_oksigeniahechauka', 'work')->purge();
         $alerts = work::cards((int) $manager->id, $now)[0]['alerts'];
         $this->assertSame(get_string('work_down_many', 'local_oksigeniahechauka', 3), $alerts[0]['text']);
+        $this->assertSame(3, $alerts[0]['count'], 'the bubble of the door counts the screens, not the line');
         $this->assertCount(2, $alerts);
+        $screens = array_values(array_filter(
+            work::cards((int) $manager->id, $now)[0]['actions'],
+            fn($action) => strpos($action['url'], '/screens.php') !== false
+        ));
+        $this->assertSame(3, $screens[0]['count'], 'and «Screens and groups» the ones without signal');
     }
 
     /**
@@ -157,6 +163,7 @@ final class work_test extends \advanced_testcase {
         }
         $alerts = work::ending((int) $publisher->id, $now);
         $this->assertSame([get_string('work_ending_many', 'local_oksigeniahechauka', 4)], array_column($alerts, 'text'));
+        $this->assertSame([4], array_column($alerts, 'count'));
     }
 
     /**

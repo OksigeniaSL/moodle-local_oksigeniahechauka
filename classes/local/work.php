@@ -101,7 +101,8 @@ class work {
             if (count($silent) > self::ONE_BY_ONE) {
                 // Many at once is one thing to look at: the panel shows which.
                 $alerts[] = ['text' => get_string('work_down_many', $c, count($silent)),
-                    'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false), 'level' => 'urgent'];
+                    'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false), 'level' => 'urgent',
+                    'count' => count($silent)];
             } else {
                 foreach ($silent as $screen) {
                     // Said as a person would: since a time today, since yesterday, or how many days.
@@ -178,8 +179,9 @@ class work {
                 'url' => (new \moodle_url('/local/oksigeniahechauka/edit.php', ['type' => 'notice']))->out(false)];
         }
         if ($manages) {
+            // Its bubble, the screens without signal in their hours: on that page, each says so.
             $actions[] = ['label' => get_string('work_allscreens', $c),
-                'url' => (new \moodle_url('/local/oksigeniahechauka/screens.php'))->out(false)];
+                'url' => (new \moodle_url('/local/oksigeniahechauka/screens.php'))->out(false), 'count' => $down];
         }
         return [
             'key' => 'local_oksigeniahechauka',
@@ -218,7 +220,8 @@ class work {
         }
         if (count($items) > self::ENDING_ONE_BY_ONE) {
             return [['text' => get_string('work_ending_many', $c, count($items)),
-                'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false), 'level' => 'today']];
+                'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false), 'level' => 'today',
+                'count' => count($items)]];
         }
         $alerts = [];
         foreach ($items as $item) {

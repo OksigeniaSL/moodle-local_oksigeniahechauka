@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.48.2
+
+- «Your work» (contract version 3 of the block): the bubble of the screens' door counts the screens without signal and the
+  things that stop showing, not the lines that say them, and «Screens and groups» has its own bubble with the screens
+  without signal in their hours.
+
 ## 0.48.1
 
 - A lent book says «Someone has it now» and, under it, «Ask them to keep it for you»: «Ask for it at the library» asked
