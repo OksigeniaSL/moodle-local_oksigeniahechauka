@@ -1,0 +1,81 @@
+{
+ "size": [
+  1280,
+  800
+ ],
+ "steps": [
+  {
+   "frame": "f01.webp",
+   "points": [
+    [
+     0.6691,
+     0.5003
+    ]
+   ],
+   "dark": "f01-dark.webp",
+   "click": true,
+   "text": "On the sheet of a touch screen, switch on «It is a screen people touch».",
+   "ms": 5120
+  },
+  {
+   "frame": "f02.webp",
+   "points": [
+    [
+     0.6061,
+     0.5001
+    ],
+    [
+     0.6061,
+     0.6352
+    ]
+   ],
+   "dark": "f02-dark.webp",
+   "click": true,
+   "text": "Choose its doors: touch one to switch it on or off, and move it with the arrows.",
+   "ms": 5877
+  },
+  {
+   "frame": "f03.webp",
+   "points": [
+    [
+     0.3574,
+     0.4999
+    ]
+   ],
+   "dark": "f03-dark.webp",
+   "click": false,
+   "text": "In «Your centre», «How to get here»: the address, the opening hours, the phone and, if you like, a map.",
+   "ms": 8385
+  },
+  {
+   "frame": "f04.webp",
+   "points": [
+    [
+     0.277,
+     0.5005
+    ],
+    [
+     0.2269,
+     0.6342
+    ]
+   ],
+   "dark": "f04-dark.webp",
+   "click": true,
+   "text": "«Get to know the centre»: what it is, in a few sentences, and a line for each area.",
+   "ms": 6243
+  },
+  {
+   "frame": "f05.webp",
+   "points": [
+    [
+     0.1716,
+     0.4999
+    ]
+   ],
+   "dark": "f05-dark.webp",
+   "click": false,
+   "text": "And «A day here»: up to eight moments with their time and their photo. Everything saves by itself.",
+   "ms": 8071
+  }
+ ]
+}

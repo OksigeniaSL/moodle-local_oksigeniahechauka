@@ -1,0 +1,47 @@
+{
+ "size": [
+  1280,
+  800
+ ],
+ "steps": [
+  {
+   "frame": "f01.webp",
+   "points": [
+    [
+     0.5,
+     0.3625
+    ]
+   ],
+   "dark": "f01-dark.webp",
+   "click": true,
+   "text": "En tu área personal, «Tu trabajo» te dice lo que te toca, como una pantalla sin señal. «Resolver» te lleva a arreglarlo.",
+   "ms": 7418
+  },
+  {
+   "frame": "f02.webp",
+   "points": [
+    [
+     0.5,
+     0.5257
+    ]
+   ],
+   "dark": "f02-dark.webp",
+   "click": false,
+   "text": "La puerta de las pantallas dice cómo están, y su globito cuenta lo que espera: en rojo, si es urgente.",
+   "ms": 6739
+  },
+  {
+   "frame": "f03.webp",
+   "points": [
+    [
+     0.6893,
+     0.5257
+    ]
+   ],
+   "dark": "f03-dark.webp",
+   "click": true,
+   "text": "Y sus atajos: «Publicar», y «Pantallas y grupos», con las que no dan señal.",
+   "ms": 5041
+  }
+ ]
+}

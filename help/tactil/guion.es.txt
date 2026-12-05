@@ -1,0 +1,5 @@
+En la ficha de una pantalla táctil, enciende «Es una pantalla que se toca».
+Elige sus puertas: toca una para encenderla o apagarla, y con las flechas cambia su sitio.
+En «Tu centro», «Cómo llegar»: la dirección, el horario, el teléfono y, si quieres, un plano.
+«Conoce el centro»: qué es, en pocas frases, y una línea por cada área.
+Y «Un día aquí»: hasta ocho momentos con su hora y su foto. Todo se guarda solo.

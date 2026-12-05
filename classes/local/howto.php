@@ -26,7 +26,7 @@ namespace local_oksigeniahechauka\local;
  */
 class howto {
     /** The pieces, in the order the guide shows them. */
-    const PIECES = ['publicar', 'pantalla', 'urgente', 'permisos', 'centro', 'cumpleanos'];
+    const PIECES = ['publicar', 'pantalla', 'urgente', 'permisos', 'centro', 'cumpleanos', 'tactil', 'redes', 'trabajo'];
 
     /**
      * The language the pieces have that is closest to the user's.

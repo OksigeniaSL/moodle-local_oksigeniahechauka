@@ -1,0 +1,60 @@
+{
+ "size": [
+  1280,
+  800
+ ],
+ "steps": [
+  {
+   "frame": "f01.webp",
+   "points": [
+    [
+     0.2958,
+     0.4996
+    ]
+   ],
+   "dark": "f01-dark.webp",
+   "click": true,
+   "text": "In «Your centre», «Our networks»: type each network's account or paste its address. It saves by itself.",
+   "ms": 7993
+  },
+  {
+   "frame": "f02.webp",
+   "points": [
+    [
+     0.1598,
+     0.4995
+    ]
+   ],
+   "dark": "f02-dark.webp",
+   "click": true,
+   "text": "Switch on «On the screens» for the ones you want shown, each with its QR to follow the centre.",
+   "ms": 7314
+  },
+  {
+   "frame": "f03.webp",
+   "points": [
+    [
+     0.277,
+     0.5005
+    ]
+   ],
+   "dark": "f03-dark.webp",
+   "click": true,
+   "text": "In «The Instagram accounts», choose what comes from each one: everything, only the centre's, or nothing.",
+   "ms": 7784
+  },
+  {
+   "frame": "f04.webp",
+   "points": [
+    [
+     0.277,
+     0.5002
+    ]
+   ],
+   "dark": "f04-dark.webp",
+   "click": true,
+   "text": "And on which screens: all of them, or only those of the groups you tick.",
+   "ms": 5485
+  }
+ ]
+}

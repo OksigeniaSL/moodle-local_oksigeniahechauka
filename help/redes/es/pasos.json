@@ -1,0 +1,60 @@
+{
+ "size": [
+  1280,
+  800
+ ],
+ "steps": [
+  {
+   "frame": "f01.webp",
+   "points": [
+    [
+     0.2958,
+     0.5002
+    ]
+   ],
+   "dark": "f01-dark.webp",
+   "click": true,
+   "text": "En «Tu centro», «Nuestras redes»: escribe la cuenta de cada red o pega su dirección. Se guarda sola.",
+   "ms": 6530
+  },
+  {
+   "frame": "f02.webp",
+   "points": [
+    [
+     0.1612,
+     0.5002
+    ]
+   ],
+   "dark": "f02-dark.webp",
+   "click": true,
+   "text": "Enciende «En las pantallas» en las que quieras que salgan, cada una con su QR para seguir al centro.",
+   "ms": 6739
+  },
+  {
+   "frame": "f03.webp",
+   "points": [
+    [
+     0.277,
+     0.4999
+    ]
+   ],
+   "dark": "f03-dark.webp",
+   "click": true,
+   "text": "En «Las cuentas de Instagram», elige qué sale de cada una: todo, solo lo que habla del centro, o nada.",
+   "ms": 6217
+  },
+  {
+   "frame": "f04.webp",
+   "points": [
+    [
+     0.277,
+     0.4996
+    ]
+   ],
+   "dark": "f04-dark.webp",
+   "click": true,
+   "text": "Y en qué pantallas: en todas, o solo en las de los grupos que marques.",
+   "ms": 4022
+  }
+ ]
+}

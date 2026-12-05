@@ -1,0 +1,81 @@
+{
+ "size": [
+  1280,
+  800
+ ],
+ "steps": [
+  {
+   "frame": "f01.webp",
+   "points": [
+    [
+     0.6719,
+     0.5003
+    ]
+   ],
+   "dark": "f01-dark.webp",
+   "click": true,
+   "text": "En la ficha de una pantalla táctil, enciende «Es una pantalla que se toca».",
+   "ms": 4754
+  },
+  {
+   "frame": "f02.webp",
+   "points": [
+    [
+     0.6061,
+     0.4994
+    ],
+    [
+     0.6061,
+     0.6262
+    ]
+   ],
+   "dark": "f02-dark.webp",
+   "click": true,
+   "text": "Elige sus puertas: toca una para encenderla o apagarla, y con las flechas cambia su sitio.",
+   "ms": 6739
+  },
+  {
+   "frame": "f03.webp",
+   "points": [
+    [
+     0.3574,
+     0.5005
+    ]
+   ],
+   "dark": "f03-dark.webp",
+   "click": false,
+   "text": "En «Tu centro», «Cómo llegar»: la dirección, el horario, el teléfono y, si quieres, un plano.",
+   "ms": 7836
+  },
+  {
+   "frame": "f04.webp",
+   "points": [
+    [
+     0.277,
+     0.4998
+    ],
+    [
+     0.2593,
+     0.6336
+    ]
+   ],
+   "dark": "f04-dark.webp",
+   "click": true,
+   "text": "«Conoce el centro»: qué es, en pocas frases, y una línea por cada área.",
+   "ms": 6138
+  },
+  {
+   "frame": "f05.webp",
+   "points": [
+    [
+     0.1716,
+     0.5006
+    ]
+   ],
+   "dark": "f05-dark.webp",
+   "click": false,
+   "text": "Y «Un día aquí»: hasta ocho momentos con su hora y su foto. Todo se guarda solo.",
+   "ms": 6452
+  }
+ ]
+}

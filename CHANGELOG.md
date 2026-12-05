@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.48.4
+
+- Three new pieces of «How it works», in Spanish and English and with their voices: the screen people touch (its doors on
+  the sheet, «How to get here» and «Get to know the centre»), «Our networks» with the Instagram accounts, and the
+  screens' door in «Your work». They are on the «Guide» tab, and «I do not understand something» opens them from the touch
+  card of the sheet and from the networks, Instagram and visitors' blocks of «Your centre».
+
 ## 0.48.3
 
 - The user's guide, in Spanish and English (in the panel and in PDF), with what came after it: the screen people touch
