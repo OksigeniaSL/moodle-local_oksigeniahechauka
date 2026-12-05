@@ -57,6 +57,10 @@ que cambia según eliges.
 
 Lo que tocas se guarda solo. Puedes dejarlo a medias: el panel te recuerda lo que falta.
 
+Junto al título de cada página está **Sugerencias**. Con **No entiendo algo**, rodeas la parte del panel que no entiendes
+y te dice para qué sirve, con su página de esta guía y, en muchas, los pasos de «Cómo funciona». Y si algo no va o se te
+ocurre una mejora, lo cuentas ahí mismo.
+
 ### El ejemplo
 
 Un Moodle donde se acaba de instalar Hechauka trae un **ejemplo**: un aviso importante, avisos, fotos, un evento, una tabla
@@ -184,11 +188,17 @@ Las pantallas no esperan a que alguien publique. Sin teclear nada, enseñan:
 - **Las noticias del sitio.**
 - **El menú del día**, con sus alérgenos, si el centro usa Oksigenia Meals. Con varios menús, una diapositiva los enseña
   todos, cada uno con su letra en grande, y sale a menudo en las horas del comedor.
-- **Las novedades de la biblioteca**, si el centro usa Oksigenia Ayvurenda.
+- **Las novedades de la biblioteca**, si el centro usa Oksigenia Ayvurenda, cada una diciendo si se puede llevar ya.
 - **La foto del día**: una imagen curiosa o bonita cada día (una galaxia, un bicho al microscopio, un cuadro), elegida a
   mano por Oksigenia y apropiada para niños, con su pie y su autor. En «Tu centro», de qué temas.
 - **Lo que celebra la biblioteca** esa semana, con Ayvurenda y sin nombres de nadie: los libros prestados en el curso, un libro
   que llega a sus cien salidas, el día con más préstamos o los lectores que llegan a la meta de un reto.
+- **Las creatividades**: piezas animadas de Oksigenia, sin sonido y apropiadas para niños, como una pizarra que explica
+  por qué llueve. Cada una con su ritmo, dos al día como mucho, y ninguna estrena en fin de semana ni en festivo.
+- **Las jornadas de puertas abiertas**, las charlas y las fiestas, si el centro usa Oksigenia Eguahe: los días antes, con
+  el QR para inscribirse; el mismo día, el horario, los turnos y cuántas familias han venido (un número, nunca quiénes).
+- **Las redes del centro**, de una en una, con su QR para seguirlo, y **lo último de su Instagram** (más abajo, en
+  [Nuestras redes e Instagram](#redes)).
 - **Las entregas y los cuestionarios** de los próximos días.
 - **Los cumpleaños**, si se encienden.
 - **El tiempo** de donde está el centro.
@@ -301,13 +311,52 @@ Hechauka), su estado, su nombre y sus grupos, y:
   para la calle o una entrada) o mixta. Puede cambiar a ciertas horas.
 - **Desde dónde se lee.** De cerca (unos 3 m), a media distancia (unos 5 m) o de lejos (8 m o más), y si está tras un
   cristal. La letra y lo que cabe a la vez cambian solos.
-- **Su horario de encendido.** Fuera de él, la pantalla se apaga sola si el aparato puede, y no cuenta como caída.
+- **Su horario de encendido**, uno o varios (de lunes a viernes y, con otras horas, el sábado). Fuera de él, la pantalla
+  se apaga sola si el aparato puede, y no cuenta como caída.
 - **Su sitio y su horario.** Si está en un sitio con horario (la biblioteca, el comedor), la pantalla dice junto a la hora
   si está abierto y hasta cuándo, o cuándo abre, y de vez en cuando enseña el horario de la semana. Los días que cierra,
   como los festivos, se apuntan aparte.
+- **Se puede tocar**, si es táctil (más abajo, en [La pantalla que se toca](#tactil)).
 - **Recargar**, si alguna vez hace falta.
 
 ![La ficha de una pantalla.](img/ficha.jpg)
+
+<a id="tactil"></a>
+
+## La pantalla que se toca
+
+Una pantalla táctil, como una de pie en la entrada, sirve de lejos y de cerca. De lejos sigue la rotación de siempre, con
+una fila de puertas debajo que invita a tocar. Quien se acerca y toca una puerta entra; con **Atrás** vuelve a las
+puertas y con **Inicio**, a la rotación. Al minuto sin tocarla vuelve sola, y los últimos segundos lo avisa con una
+cuenta atrás. Mientras alguien la toca, no cruza ningún personaje.
+
+![De lejos, las puertas abiertas y «Conoce el centro» por dentro.](img/tele-tactil.jpg)
+
+Las puertas van en dos filas:
+
+- **Del día a día**: el comedor (tocando un plato, sus alérgenos), la agenda, las fotos, los avisos, la biblioteca y
+  nuestras redes.
+- **Si nos visitan**: la visita de hoy (quién los recibe y cómo será, con Oksigenia Eguahe), las puertas abiertas (las
+  jornadas y sus turnos), **Conoce el centro** y **Cómo llegar**.
+
+Lo que sirve para después lleva su QR, para llevárselo al móvil.
+
+**En la ficha de la pantalla**, en **Se puede tocar**, se enciende el toque y se eligen sus puertas y su orden. Una puerta
+sin nada que enseñar no sale aunque esté encendida, y la que necesita otra herramienta de Oksigenia lo dice. Si la
+pantalla dice que es táctil, la ficha propone encenderlo.
+
+![Las puertas, en la ficha.](img/ficha-tactil.jpg)
+
+**En Tu centro**, lo que cuentan las dos puertas de quien visita:
+
+- **Cómo llegar**: la dirección, el horario de atención, el teléfono, el correo, la web y, si quieres, un plano. Sin
+  plano, la pantalla enseña un QR con el camino hasta el centro.
+- **Conoce el centro**: qué es, en pocas frases; una línea por cada área, y **Un día aquí**, hasta ocho momentos con su
+  hora, su título, una frase y una foto.
+
+Todo se guarda solo.
+
+![«Conoce el centro», en Tu centro.](img/tactil-conoce.jpg)
 
 <a id="centro"></a>
 
@@ -316,6 +365,7 @@ Hechauka), su estado, su nombre y sus grupos, y:
 Lo que hace que las pantallas sean las del centro, y no las de Hechauka:
 
 - **Dónde está**, para el tiempo.
+- **Nuestras redes** y **las cuentas de Instagram** (más abajo).
 - **El logotipo**, uno para fondo claro y otro para oscuro.
 - **La piel**: los colores y la letra de todas las pantallas. Hay varias, y con **Personalizar** se adapta cualquiera a tu
   centro (colores, fondo, letra y esquinas), siempre con combinaciones probadas que se leen de lejos.
@@ -323,12 +373,32 @@ Lo que hace que las pantallas sean las del centro, y no las de Hechauka:
 - **Las categorías**, hasta seis, para dar color a los eventos según a quién van, o traídas de las categorías de cursos.
 - **La jornada**: a qué hora pasan las pantallas a enseñar lo de mañana; con Oksigenia Meals, a qué horas sirve el
   comedor; y cuántos vídeos salen al día en cada pantalla (de serie, dos): si hay más, se turnan, cada día otros.
+- **La foto del día** y **las creatividades**: de qué temas.
 - **La frase del centro**: su lema, entero en la cinta cada pocas frases y con el logotipo.
 - **Las sorpresas**: de vez en cuando, un personaje cruza la pantalla. De serie, apagadas.
+- Con una pantalla que se toca, **Cómo llegar** y **Conoce el centro** (más arriba, en [La pantalla que se
+  toca](#tactil)).
 
 ![Tu centro.](img/centro.jpg)
 
 ![Las pieles y las sorpresas.](img/centro-pieles.jpg)
+
+<a id="redes"></a>
+
+### Nuestras redes e Instagram
+
+En **Nuestras redes** hay una casilla por red: Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Threads, Bluesky,
+Telegram, WhatsApp y la web del centro. Se escribe la cuenta («@centro») o se pega la dirección, y se guarda sola. Las que
+se encienden con **En las pantallas** salen de una en una, cada red con su dibujo y su QR para seguir al centro, nunca en
+una pantalla de escaparate.
+
+![Nuestras redes.](img/redes.jpg)
+
+**Lo último de Instagram.** Con la clave de Meta del centro, que pone quien administra el sitio en los ajustes del
+plugin, las pantallas enseñan lo que publican sus cuentas de Instagram, con sus fotos o la portada de un vídeo, y lo
+vuelven a leer cada hora. En **Las cuentas de Instagram**, debajo de las redes, se elige qué sale de cada cuenta (todo,
+solo lo que habla del centro con las palabras que digas, o nada) y en qué pantallas. Sale una cuenta por turno, y nada de
+más de 90 días: una cuenta que lleva tiempo sin publicar no sale hasta que vuelva a hacerlo.
 
 <a id="informe"></a>
 
@@ -339,6 +409,25 @@ más largos; y lo que ha salido y cuántas veces. La primera frase nombra a la p
 descargar en CSV o imprimir, y el día 1 de cada mes llega un mensaje a quien lleva las pantallas.
 
 ![El informe de un mes.](img/informe.jpg)
+
+<a id="tu-trabajo"></a>
+
+## En «Tu trabajo»
+
+Si el sitio tiene el bloque **Tu trabajo** de Oksigenia en el área personal, quien lleva las pantallas encuentra ahí su
+puerta, **Pantallas**, con cómo están (cuántas hay y si todas dan señal). En **Por resolver** sale solo lo que le toca
+hacer:
+
+- una pantalla que debería estar encendida y no da señal, o varias;
+- lo que publicó y deja de salir hoy o mañana, por si quiere alargarlo;
+- un aviso urgente que sigue puesto;
+- Instagram, o algo de lo que llega solo, que no se puede leer.
+
+Cada línea lleva a donde se arregla, y el globito de la puerta cuenta lo que espera: en rojo, si es urgente. Debajo, los
+atajos **Publicar** y **Pantallas y grupos**, este con su número cuando hay pantallas sin señal. Quien solo publica ve
+cuántas publicaciones suyas hay en las pantallas.
+
+![La puerta de las pantallas en «Tu trabajo», con una pantalla sin señal.](img/tu-trabajo.jpg)
 
 <a id="problemas"></a>
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.48.3
+
+- The user's guide, in Spanish and English (in the panel and in PDF), with what came after it: the screen people touch
+  (its doors from afar and up close, «People can touch it» on the sheet, «How to get here» and «Get to know the centre»),
+  «Our networks» and the Instagram accounts, the screens' door in «Your work», the creatives, the open days, the
+  centre's networks among what comes by itself, several sets of hours on the sheet, and «Suggestions» with «I do not
+  understand something» on every page.
+- «I do not understand something» takes the touch screen, the networks and Instagram to their own pages of the guide.
+
 ## 0.48.2
 
 - «Your work» (contract version 3 of the block): the bubble of the screens' door counts the screens without signal and the
