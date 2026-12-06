@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.49.3
+
+- The state of a new book, as a small stamp tilted in the bottom corner of its cover, where the printed title hardly ever
+  goes, instead of a disc that covered it. On the big cover, whatever its state (the band beside it says it in words); on
+  the small ones and in the room of the touch screen, only when somebody has it.
+- The important notice keeps the space between its title and its second line when it comes back after a cover or a
+  third had its band.
+
 ## 0.49.2
 
 - A day the canteen is closed says «No canteen today» (or «No canteen tomorrow» the afternoon before) above why, the
