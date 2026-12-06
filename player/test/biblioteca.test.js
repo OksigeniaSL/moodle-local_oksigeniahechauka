@@ -3,7 +3,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {stateOf} from '../src/biblioteca.js';
+import {stamped, stateOf} from '../src/biblioteca.js';
 
 test('a book says whether it can be taken now: held goes as out, and nothing without a state the player knows', () => {
     assert.equal(stateOf({state: 'free'}), 'free');
@@ -13,6 +13,16 @@ test('a book says whether it can be taken now: held goes as out, and nothing wit
     assert.equal(stateOf({}), '', 'Ayvurenda before 1.13.0 sends no state: nothing is said');
     assert.equal(stateOf({state: 'lost'}), '');
     assert.equal(stateOf(null), '');
+});
+
+test('the stamp: on the book that stands out, whatever its state; on the others, only when somebody has it', () => {
+    assert.equal(stamped('free', true), true);
+    assert.equal(stamped('consult', true), true);
+    assert.equal(stamped('out', true), true);
+    assert.equal(stamped('out', false), true, 'held goes as out: it is stamped too');
+    assert.equal(stamped('free', false), false, 'a shelf full of ticks says nothing');
+    assert.equal(stamped('consult', false), false);
+    assert.equal(stamped('', true), false, 'without a state, nothing');
 });
 
 test('the words of each state reach the player, in Spanish and in English', () => {

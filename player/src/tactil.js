@@ -22,7 +22,7 @@
 // block and gives it the width of its text): inside a button, written widths and the order of the page.
 
 import {allergenNode, drawn} from './alergenos.js';
-import {seal, stateBand, stateOf} from './biblioteca.js';
+import {stamp, stamped, stateBand, stateOf} from './biblioteca.js';
 import {FOOD} from './comida.js';
 import {here} from './zone.js';
 import {apart, listOf} from './lista.js';
@@ -1300,7 +1300,8 @@ export class Tactil {
         });
         d.books.books.slice(0, 6).forEach(function (b, i) {
             const book = el('div', 'hk-tc-libro');
-            // The cover and, on it, whether it can be taken now, as on the slide.
+            // The cover and, under its name, whether it can be taken now; on the cover, as on the slide's other books, the
+            // stamp only when somebody has it.
             const face = el('div', 'hk-tc-tapa');
             const src = b.cover ? self.o.media(b.cover) : null;
             if (src) {
@@ -1314,8 +1315,8 @@ export class Tactil {
                 face.appendChild(spine);
             }
             const kind = stateOf(b);
-            if (kind) {
-                face.appendChild(seal(kind));
+            if (stamped(kind, false)) {
+                face.appendChild(stamp(kind));
             }
             book.appendChild(face);
             const t = el('span', '', b.title);

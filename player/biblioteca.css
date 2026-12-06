@@ -294,9 +294,6 @@
     padding: 18% 14% 18% 17%;
     text-align: center;
 }
-.hk.hk-vertical .hk-libro-grande.hk-libro-sellado .hk-libro-dibujado {
-    padding-top: 34%;
-}
 .hk.hk-vertical .hk-libro-grande .hk-libro-dibujado::before {
     content: "";
     position: absolute;
@@ -339,12 +336,13 @@
 
 /* --- Whether it can be taken now (the book's state, from Ayvurenda 1.13.0; 4 December 2026) ---------------------------
  *
- *   on a cover:     <span class="hk-estado-sello" data-estado="free|out|consult"><svg>…</svg></span>
+ *   on a cover:     <span class="hk-estado-sello hk-estado-sello-tapa" data-estado="free|out|consult"><svg>…</svg></span>
  *   beside it:      <p class="hk-biblio-estado" data-estado="…"><span class="hk-estado-sello">…</span>
  *                     <span class="hk-biblio-estado-texto"><b>Ahora lo tiene alguien</b>
  *                     <span class="hk-biblio-estado-pide">Pídelo en la biblioteca</span></span></p>
  *
- * A sticker on the cover, as libraries put on their books, and the same sticker on a band of its colour beside the title.
+ * A stamp on the cover, as libraries stamp their books, and the same sign on a band of its colour beside the title.
+ * The stamp goes on the book that stands out, and on the others only when somebody has it (biblioteca.js, stamped).
  * Three colours that say it to who reads little: green, it is there; amber, wait, somebody has it; blue, it is read there.
  * Never red: a red one reads as «not for you», or «forbidden». The same in every skin: they are not the centre's colours.
  * In the dark theme, a step lighter, so they still stand out from the surface; their words, large and bold, keep 4:1. */
@@ -389,35 +387,37 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-/* On a cover: in its top corner (as wide as a share of the cover, and as tall: its padding), ringed in white so it shows on
- * any cover, and with its shadow, stuck on. On a cover drawn here, the words start under it. */
+/* On a cover: a stamp, small and a little tilted, in its bottom corner, where the title printed on a cover hardly ever goes
+ * (as wide as a share of the cover, and as tall: its padding). The ring of a stamp inside its edge; ringed in white so it
+ * shows on any cover, and with its shadow, stuck on. */
 .hk .hk-libro .hk-estado-sello {
     position: absolute;
     z-index: 1;
-    top: 4%;
-    right: 6%;
-    width: 40%;
+    right: 7%;
+    bottom: 5%;
+    width: 30%;
     height: 0;
-    padding-bottom: 40%;
-    box-shadow: 0 0 0 .4rem #fff, 0 .3rem 1rem .3rem rgba(0, 0, 0, .3);
+    padding-bottom: 30%;
+    box-shadow: 0 0 0 .3rem #fff, 0 .2rem .8rem .2rem rgba(0, 0, 0, .3);
+    -webkit-transform: rotate(-10deg);
+    transform: rotate(-10deg);
 }
-.hk .hk-libro .hk-estado-sello svg {
+.hk .hk-libro .hk-estado-sello svg,
+.hk-tc-tapa .hk-estado-sello svg {
     position: absolute;
-    top: 9%;
-    left: 9%;
-    width: 82%;
-    height: 82%;
+    top: 0;
+    left: 0;
 }
-.hk .hk-libro-sellado .hk-libro-dibujado {
-    padding-top: 52%;
+.hk-estado-sello .hk-estado-sello-aro {
+    stroke-width: .9;
+    opacity: .6;
 }
 .hk .hk-libro-grande .hk-estado-sello {
-    width: 22%;
-    padding-bottom: 22%;
-    box-shadow: 0 0 0 calc(var(--hk-libro-alto) * .011) #fff, 0 .4rem 1.4rem .4rem rgba(0, 0, 0, .3);
-}
-.hk .hk-libro-grande.hk-libro-sellado .hk-libro-dibujado {
-    padding-top: 34%;
+    right: 6%;
+    bottom: 4%;
+    width: 17%;
+    padding-bottom: 17%;
+    box-shadow: 0 0 0 calc(var(--hk-libro-alto) * .007) #fff, 0 .3rem 1rem .3rem rgba(0, 0, 0, .28);
 }
 /* Beside the title: the band, as wide as its words. */
 .hk .hk-biblio-estado {

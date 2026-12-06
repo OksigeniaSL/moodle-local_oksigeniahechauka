@@ -17,10 +17,13 @@ function el(tag, cls, text) {
 // How many other books stand on the shelf beside the one that stands out.
 const NEXT = {h: {3: 4, 5: 3, 8: 0}, v: {3: 2, 5: 2, 8: 0}};
 
-// Whether a book can be taken now (the manifest's state, from Ayvurenda 1.13.0): a sticker on its cover, as libraries put
-// on their books, and its words beside it. The youngest read little, so the colour and the drawing say it too: a tick, it
-// is on its shelf; a clock, somebody has it now; an open book, it is read there. Held goes as out: whoever asks next has
-// it kept. Without a state, nothing is said, as before.
+// Whether a book can be taken now (the manifest's state, from Ayvurenda 1.13.0): its words beside the book that stands out,
+// and a stamp on the covers, as libraries stamp their books. The youngest read little, so the colour and the drawing say
+// it too: a tick, it is on its shelf; a clock, somebody has it now; an open book, it is read there. Held goes as out: it
+// cannot be taken now, and whoever asks next has it kept. Without a state, nothing is said, as before.
+// The stamp is small and goes in the cover's bottom corner, where a printed title hardly ever is: on the book that stands
+// out, whatever its state; on the others, only when somebody has it, so the shelf does not fill with ticks (6 December
+// 2026, from what Enrique saw on the screen: the big tick hid the titles and did not say much).
 const KIND = {free: 'free', out: 'out', held: 'out', consult: 'consult'};
 const DRAWING = {
     free: '<path d="M6.2 12.6l3.9 3.9 7.7-8.6"/>',
@@ -49,6 +52,34 @@ export function seal(kind) {
     n.setAttribute('data-estado', kind);
     n.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DRAWING[kind] + '</svg>';
     return n;
+}
+
+// A library's stamp: the ring inside its edge, around the drawing.
+const RING = '<circle class="hk-estado-sello-aro" cx="12" cy="12" r="14.2"/>';
+
+/**
+ * The stamp of a state on a cover: its colour, the ring of a stamp and its drawing.
+ *
+ * @param {string} kind free, out or consult
+ * @returns {HTMLElement}
+ */
+export function stamp(kind) {
+    const n = el('span', 'hk-estado-sello hk-estado-sello-tapa');
+    n.setAttribute('data-estado', kind);
+    n.innerHTML = '<svg viewBox="-3.4 -3.4 30.8 30.8" aria-hidden="true">' + RING + DRAWING[kind] + '</svg>';
+    return n;
+}
+
+/**
+ * Whether a cover carries its stamp: the book that stands out, whatever its state (its words beside say it too); any other
+ * book, only when somebody has it.
+ *
+ * @param {string} kind free, out or consult; empty without a state
+ * @param {boolean} big whether it is the book that stands out
+ * @returns {boolean}
+ */
+export function stamped(kind, big) {
+    return kind === 'out' || (!!kind && !!big);
 }
 
 /**
@@ -110,10 +141,8 @@ function cover(b, media, big) {
         d.appendChild(drawn);
     }
     const kind = stateOf(b);
-    if (kind) {
-        // On a cover drawn here, its words start under the sticker (biblioteca.css).
-        d.classList.add('hk-libro-sellado');
-        d.appendChild(seal(kind));
+    if (stamped(kind, big)) {
+        d.appendChild(stamp(kind));
     }
     return d;
 }

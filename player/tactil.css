@@ -1129,20 +1129,22 @@
     font-size: 2.6rem;
     font-weight: 600;
 }
-/* Whether it can be taken now (biblioteca.css draws the sticker and its colours): on the cover, and under its name, with
- * its sticker small and its words in ink, as they are read here, from close (sizes in em: they follow each layout). */
+/* Whether it can be taken now (biblioteca.css draws the sign and its colours): under its name, with its sign small and its
+ * words in ink, as they are read here, from close (sizes in em: they follow each layout); on the cover, its stamp only when
+ * somebody has it. */
 .hk-tc-tapa {
     position: relative;
     flex: none;
 }
-.hk-tc-tapa .hk-estado-sello {
+.hk-tc-tapa .hk-estado-sello {               /* only when somebody has it: the stamp of the slide's books */
     position: absolute;
-    top: 2rem;
-    right: 2rem;
-    width: 8.4rem;
-    height: 8.4rem;
-    padding: .7rem;
-    box-shadow: 0 0 0 .5rem #fff, 0 .3rem 1rem .3rem rgba(0, 0, 0, .3);
+    right: 1.6rem;
+    bottom: 1.6rem;
+    width: 6.4rem;
+    height: 6.4rem;
+    box-shadow: 0 0 0 .4rem #fff, 0 .2rem .8rem .2rem rgba(0, 0, 0, .3);
+    -webkit-transform: rotate(-10deg);
+    transform: rotate(-10deg);
 }
 .hk-tc-libro .hk-tc-estado {
     display: -webkit-box;
