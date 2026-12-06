@@ -1310,8 +1310,10 @@ export class Screen {
         const over = function () {
             return line.scrollWidth > line.clientWidth + 1;
         };
-        // Its second line, if it fits; then, the title in two lines. It stays still, so it never comes in pieces.
-        line.classList.remove('hk-solo-titulo');
+        // Its second line, if it fits; then, the title in two lines. It stays still, so it never comes in pieces. When the
+        // notice comes back after a lead or a third took the band, its line starts afresh: a two-line class left from
+        // before took the space between title and second line away and kept the band in one line («viernesLas clases»).
+        line.classList.remove('hk-solo-titulo', 'hk-dos-renglones');
         band.removeAttribute('data-lineas');
         if (n.body) {
             line.appendChild(el('span', '', n.body));
