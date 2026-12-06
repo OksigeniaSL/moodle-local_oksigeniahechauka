@@ -131,14 +131,15 @@ class work {
                 $alerts[] = ['text' => get_string('work_source', $c, (object) ['names' => implode(', ', $names),
                     'since' => phrases::since($since, $now)]),
                     'url' => (new \moodle_url('/local/oksigeniahechauka/start.php'))->out(false) . '#hkp-st-sources',
-                    'level' => 'today'];
+                    'level' => self::level('attend')];
             }
             // Instagram, read by the task: a key that stopped working is said, and the screens keep what came last for a week.
             $instagram = instagram::failing();
             if ($instagram) {
                 $alerts[] = ['text' => get_string('work_instagram', $c, (object) ['error' => s($instagram['error']),
                     'since' => userdate((int) $instagram['time'], get_string('strftimedatetimeshort', 'langconfig'))]),
-                    'url' => (new \moodle_url('/local/oksigeniahechauka/centre.php'))->out(false), 'level' => 'today'];
+                    'url' => (new \moodle_url('/local/oksigeniahechauka/centre.php'))->out(false),
+                    'level' => self::level('attend')];
             }
             $count = count($screens);
             if (!$count) {
@@ -157,7 +158,7 @@ class work {
                     $alerts[] = [
                         'text' => get_string('work_urgent', $c, items::plain(format_string($urgent->title))),
                         'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false),
-                        'level' => 'today',
+                        'level' => self::level('review'),
                     ];
                 }
             }
@@ -195,6 +196,18 @@ class work {
     }
 
     /**
+     * The class of a line as the block of the site takes it: to attend to and to review since its contract version 4
+     * (Tembiapo 0.6.0); before, both are «today».
+     *
+     * @param string $level attend or review
+     * @return string
+     */
+    public static function level(string $level): string {
+        $board = '\\block_oksigeniatembiapo\\local\\board';
+        return class_exists($board) && $board::CONTRACT >= 4 ? $level : 'today';
+    }
+
+    /**
      * What someone published that stops showing today or tomorrow, so that they make it last if they want: each with its
      * way to the editing, or, when there are many, one alert to the panel. An urgent notice is not here: it is taken off,
      * not let run out.
@@ -220,7 +233,7 @@ class work {
         }
         if (count($items) > self::ENDING_ONE_BY_ONE) {
             return [['text' => get_string('work_ending_many', $c, count($items)),
-                'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false), 'level' => 'today',
+                'url' => (new \moodle_url('/local/oksigeniahechauka/index.php'))->out(false), 'level' => self::level('review'),
                 'count' => count($items)]];
         }
         $alerts = [];
@@ -229,7 +242,7 @@ class work {
             $alerts[] = [
                 'text' => get_string($key, $c, items::plain(format_string($item->title))),
                 'url' => (new \moodle_url('/local/oksigeniahechauka/edit.php', ['id' => $item->id]))->out(false),
-                'level' => 'today',
+                'level' => self::level('review'),
             ];
         }
         return $alerts;

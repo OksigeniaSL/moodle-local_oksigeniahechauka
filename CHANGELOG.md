@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.49.1
+
+- In «Your work», each line of the screens says its class (contract version 4 of the block, Tembiapo 0.6.0): a screen
+  down is urgent; a source or the Instagram key that stopped working, to attend to; an urgent notice left on and what
+  stops showing today or tomorrow, to review. With an older block, those lines go as «today», as before.
+
 ## 0.49.0
 
 - Fewer warnings about screens that do not answer. A screen is told about after half an hour without a sign, all of it

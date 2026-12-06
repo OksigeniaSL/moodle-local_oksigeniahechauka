@@ -84,7 +84,7 @@ final class work_test extends \advanced_testcase {
             'data' => '{}', 'timecreated' => $now, 'timemodified' => $now]);
         \cache::make('local_oksigeniahechauka', 'work')->purge();
         $levels = array_column(work::cards((int) $manager->id, $now)[0]['alerts'], 'level');
-        $this->assertSame(['urgent', 'today'], $levels);
+        $this->assertSame(['urgent', work::level('review')], $levels);
 
         // Three without a sign of life are one alert, to the panel.
         foreach (['Patio', 'Biblioteca'] as $name) {
@@ -154,7 +154,7 @@ final class work_test extends \advanced_testcase {
         $this->assertSame([get_string('work_ending_today', 'local_oksigeniahechauka', 'Fotos de grupo'),
             get_string('work_ending_tomorrow', 'local_oksigeniahechauka', 'Salida temprana')], array_column($alerts, 'text'));
         $this->assertStringContainsString('edit.php?id=' . $soon, $alerts[1]['url']);
-        $this->assertSame(['today', 'today'], array_column($alerts, 'level'));
+        $this->assertSame([work::level('review'), work::level('review')], array_column($alerts, 'level'));
         $card = work::cards((int) $publisher->id, $now)[0];
         $this->assertCount(2, $card['alerts']);
 
