@@ -203,8 +203,9 @@ class work {
      * @return string
      */
     public static function level(string $level): string {
-        $board = '\\block_oksigeniatembiapo\\local\\board';
-        return class_exists($board) && $board::CONTRACT >= 4 ? $level : 'today';
+        // A block old enough may have the class without the constant.
+        $contract = '\\block_oksigeniatembiapo\\local\\board::CONTRACT';
+        return defined($contract) && constant($contract) >= 4 ? $level : 'today';
     }
 
     /**

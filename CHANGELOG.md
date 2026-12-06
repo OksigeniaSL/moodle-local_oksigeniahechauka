@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.49.2
+
+- A day the canteen is closed says «No canteen today» (or «No canteen tomorrow» the afternoon before) above why, the
+  title the canteen gives it, such as a holiday. It said «Today's menu» above that title, which read as the name of a
+  dish.
+- The class of the lines in «Your work» looks at the block's contract by its constant, so a block old enough to have no
+  constant gets «today» instead of an error.
+
 ## 0.49.1
 
 - In «Your work», each line of the screens says its class (contract version 4 of the block, Tembiapo 0.6.0): a screen

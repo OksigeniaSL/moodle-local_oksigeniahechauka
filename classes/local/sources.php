@@ -130,13 +130,16 @@ class sources {
         }
         $items = [];
         $switch = self::day_end();
-        $label = get_string('label_menu', 'local_oksigeniahechauka');
-        $tomorrow = get_string('label_menu_tomorrow', 'local_oksigeniahechauka');
+        $c = 'local_oksigeniahechauka';
+        // A day the canteen is closed says so: its title is why (a holiday, «Constitución»), never the name of a dish.
+        $labels = [false => [get_string('label_menu', $c), get_string('label_menu_tomorrow', $c)],
+            true => [get_string('label_menu_closed', $c), get_string('label_menu_closed_tomorrow', $c)]];
         for ($i = 0; $i <= $days; $i++) {
             $day = schedule::day($now, $i);
             $noon = (new \DateTime($day . ' 12:00', \core_date::get_server_timezone_object()))->getTimestamp();
             $menu = self::menu($noon, $centreid);
             if ($menu) {
+                [$label, $tomorrow] = $labels[!empty($menu['closed'])];
                 $items[] = $menu + [
                     'id' => 'menu-' . $day,
                     'label' => $label,
