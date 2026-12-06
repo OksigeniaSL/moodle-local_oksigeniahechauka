@@ -434,7 +434,8 @@ cuántas publicaciones suyas hay en las pantallas.
 ## Si algo no va
 
 - **Una pantalla «sin señal».** Mira que esté encendida y con internet. Si una pantalla que debería estar encendida deja
-  de dar señales, quien lleva las pantallas recibe un aviso, y otro cuando vuelve.
+  de dar señales media hora, quien lleva las pantallas recibe un aviso; cuando vuelve, el aviso se da por leído y llega
+  un correo.
 - **No sale algo publicado.** Mira en su fila **cuándo** y **dónde** sale, y que esté publicado y no guardado sin
   publicar. La vista previa de cada pantalla enseña lo que tiene ahora.
 - **Un vídeo tarda.** Se prepara en el servidor antes de llegar a las pantallas; mientras tanto, no sale.

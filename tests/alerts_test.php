@@ -19,7 +19,7 @@ namespace local_oksigeniahechauka;
 use local_oksigeniahechauka\local\alerts;
 
 /**
- * The warning when a screen stops answering: once, within its hours, and again when it comes back.
+ * The warning when a screen stops answering: once, within its hours; and when it comes back, a mail and the bell clear.
  *
  * @package    local_oksigeniahechauka
  * @category   test
@@ -66,7 +66,24 @@ final class alerts_test extends \advanced_testcase {
     }
 
     /**
-     * Down for a while: one warning to whoever runs the screens; and one more when it comes back.
+     * A warning in the bell, as a notification sent for some screens.
+     *
+     * @param int $userid
+     * @param int[]|null $screens Null for one from before the warnings said their screens.
+     * @param string $component
+     * @return int
+     */
+    protected function notice(int $userid, ?array $screens, string $component = 'local_oksigeniahechauka'): int {
+        global $DB;
+        return (int) $DB->insert_record('notifications', (object) ['useridfrom' => \core_user::NOREPLY_USER,
+            'useridto' => $userid, 'subject' => 'Down', 'fullmessage' => 'Down', 'fullmessageformat' => FORMAT_PLAIN,
+            'fullmessagehtml' => '', 'smallmessage' => 'Down', 'component' => $component, 'eventtype' => 'screendown',
+            'timecreated' => 1, 'customdata' => $screens === null ? null : json_encode(['screens' => $screens])]);
+    }
+
+    /**
+     * Down for half an hour: one warning to whoever runs the screens. When it comes back, a mail, and the warning leaves
+     * the bell.
      */
     public function test_down_and_back(): void {
         global $DB;
@@ -78,17 +95,25 @@ final class alerts_test extends \advanced_testcase {
         $sink = $this->redirectMessages();
 
         $this->assertSame(['down' => 0, 'back' => 0], alerts::check($now));
-        $this->assertSame(['down' => 1, 'back' => 0], alerts::check($now + 1200));
-        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($now + 1800));
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($now + 1200));
+        $this->assertSame(['down' => 1, 'back' => 0], alerts::check($now + 1900));
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($now + 2400));
         $messages = $sink->get_messages();
         $this->assertCount(1, $messages);
         $this->assertEquals($manager->id, $messages[0]->useridto);
+        $this->assertSame('screendown', $messages[0]->eventtype);
         $this->assertStringContainsString('Library', $messages[0]->subject);
+        $this->assertSame(['screens' => [$id]], json_decode($messages[0]->customdata, true));
 
-        $DB->set_field('local_oksigeniahechauka_screen', 'lastseen', $now + 1900, ['id' => $id]);
-        $this->assertSame(['down' => 0, 'back' => 1], alerts::check($now + 1950));
-        $this->assertCount(2, $sink->get_messages());
+        // The sink reads what it catches: the one in the bell is put back by hand.
+        $bell = $this->notice((int) $manager->id, [$id]);
+        $DB->set_field('local_oksigeniahechauka_screen', 'lastseen', $now + 2500, ['id' => $id]);
+        $this->assertSame(['down' => 0, 'back' => 1], alerts::check($now + 2550));
+        $messages = $sink->get_messages();
+        $this->assertCount(2, $messages);
+        $this->assertSame('screenback', $messages[1]->eventtype);
         $this->assertEquals(0, $DB->get_field('local_oksigeniahechauka_screen', 'alerted', ['id' => $id]));
+        $this->assertNotEmpty($DB->get_field('notifications', 'timeread', ['id' => $bell]));
     }
 
     /**
@@ -108,8 +133,59 @@ final class alerts_test extends \advanced_testcase {
 
         $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-06 22:00')));
         $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-09 07:40')));
-        $this->assertSame(['down' => 1, 'back' => 0], alerts::check($this->moment('2026-11-09 07:50')));
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-09 07:55')));
+        $this->assertSame(['down' => 1, 'back' => 0], alerts::check($this->moment('2026-11-09 08:01')));
         $this->assertCount(1, $sink->get_messages());
+    }
+
+    /**
+     * A screen whose own timer puts it off a little before the hours in its sheet end, or puts it on a little after they
+     * begin, is not a warning.
+     */
+    public function test_a_timer_a_little_off(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setTimezone('Europe/Madrid');
+        $this->manager();
+        $power = json_encode([['days' => [1, 2, 3, 4, 5], 'on' => '07:05', 'off' => '16:25']]);
+        $id = $this->screen('Office', ['lastseen' => $this->moment('2026-11-06 16:00'), 'power' => $power]);
+        $sink = $this->redirectMessages();
+
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-06 16:20')));
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-06 16:30')));
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-09 07:25')));
+        $DB->set_field('local_oksigeniahechauka_screen', 'lastseen', $this->moment('2026-11-09 07:24'), ['id' => $id]);
+        $this->assertSame(['down' => 0, 'back' => 0], alerts::check($this->moment('2026-11-09 07:40')));
+        $this->assertCount(0, $sink->get_messages());
+    }
+
+    /**
+     * A warning leaves the bell when all its screens answer again; the ones from before, and those of others, stay.
+     */
+    public function test_the_bell(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        $back = $this->screen('Library');
+        $down = $this->screen('Hall', ['alerted' => 5]);
+        $one = $this->notice((int) $user->id, [$back]);
+        $both = $this->notice((int) $user->id, [$back, $down]);
+        $other = $this->notice((int) $user->id, [$down]);
+        $before = $this->notice((int) $user->id, null);
+        $foreign = $this->notice((int) $user->id, [$back], 'local_other');
+        $read = fn(int $id): bool => !empty($DB->get_field('notifications', 'timeread', ['id' => $id]));
+
+        $this->assertSame(1, alerts::settle(100));
+        $this->assertTrue($read($one));
+        $this->assertFalse($read($both));
+        $this->assertFalse($read($other));
+
+        $DB->set_field('local_oksigeniahechauka_screen', 'alerted', 0, ['id' => $down]);
+        $this->assertSame(2, alerts::settle(200));
+        $this->assertTrue($read($both));
+        $this->assertTrue($read($other));
+        $this->assertFalse($read($before));
+        $this->assertFalse($read($foreign));
     }
 
     /**

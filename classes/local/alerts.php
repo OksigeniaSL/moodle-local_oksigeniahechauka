@@ -25,12 +25,18 @@
 namespace local_oksigeniahechauka\local;
 
 /**
- * A screen that should be on and has sent no heartbeat for a while: the people who run the screens hear about it,
- * once, and again when it comes back.
+ * A screen that should be on and has sent no heartbeat for half an hour: the people who run the screens hear about it,
+ * once. When it comes back, the warning leaves the bell (it is no longer something to do) and a short mail says so.
  */
 class alerts {
-    /** Seconds without a heartbeat before a screen counts as down. */
+    /** Seconds without a heartbeat before a screen counts as down, on the panel and in «Your work». */
     const DOWN_AFTER = 900;
+
+    /**
+     * Seconds without a heartbeat, all of them within its hours, before anyone is warned. A screen whose clock or timer is
+     * a few minutes off its hours, or that takes a while to start, is not something to go and look at.
+     */
+    const WARN_AFTER = 1800;
 
     /** Screens that go (or come back) in the same pass, from which they are told together in one warning. */
     const TOGETHER = 3;
@@ -53,9 +59,9 @@ class alerts {
         foreach ($screens as $screen) {
             $info = json_decode((string) ($screen->lastinfo ?? ''), true) ?: [];
             $broken = manifest::broken_since((int) $screen->id);
-            $down = $now - $screen->lastseen > self::DOWN_AFTER || screens::frozen($info) ||
-                ($broken && $now - $broken > self::DOWN_AFTER);
-            if ($down && !$screen->alerted && $screen->alerts && self::expected($screen, $now)) {
+            $down = $now - $screen->lastseen > self::WARN_AFTER || self::stuck($info) ||
+                ($broken && $now - $broken > self::WARN_AFTER);
+            if ($down && !$screen->alerted && $screen->alerts && self::expected($screen, $now, self::WARN_AFTER)) {
                 $went[] = $screen;
                 $done['down']++;
             } else if (!$down && $screen->alerted) {
@@ -82,20 +88,77 @@ class alerts {
                 }
             }
         }
+        if ($came) {
+            self::settle($now);
+        }
         return $done;
     }
 
     /**
-     * Whether a screen should have been on for the whole of the last DOWN_AFTER seconds. A screen that has just
-     * reached its hours has not had time to start yet.
+     * A picture that does not move counts for a warning when it has been still for as long as a silent screen, or when the
+     * agent of the device says so.
+     *
+     * @param array $info The last heartbeat.
+     * @return bool
+     */
+    protected static function stuck(array $info): bool {
+        return !empty($info['device']['frozen']) || (!empty($info['on']) && (int) ($info['stalled'] ?? 0) >= self::WARN_AFTER);
+    }
+
+    /**
+     * Whether a screen should have been on for the whole of the last seconds given. A screen that has just reached its
+     * hours has not had time to start yet, and one that is about to end them may already be going off.
      *
      * @param \stdClass $screen
      * @param int $now
+     * @param int $span Seconds.
      * @return bool
      */
-    public static function expected(\stdClass $screen, int $now): bool {
+    public static function expected(\stdClass $screen, int $now, int $span = self::DOWN_AFTER): bool {
         $power = schedule::power($screen->power);
-        return schedule::power_on($power, $now) && schedule::power_on($power, $now - self::DOWN_AFTER);
+        return schedule::power_on($power, $now) && schedule::power_on($power, $now - $span);
+    }
+
+    /**
+     * The warnings still unread whose screens are all answering again leave the bell: they are no longer something to do.
+     * Warnings from before 0.49.0 carry no screens and were read when updating.
+     *
+     * @param int $now
+     * @return int How many left the bell.
+     */
+    public static function settle(int $now): int {
+        global $DB;
+        $notices = $DB->get_records_select(
+            'notifications',
+            'timeread IS NULL AND component = :c AND eventtype = :e',
+            ['c' => 'local_oksigeniahechauka', 'e' => 'screendown'],
+            '',
+            'id, useridfrom, useridto, timeread, customdata'
+        );
+        if (!$notices) {
+            return 0;
+        }
+        $still = $DB->get_fieldset_select('local_oksigeniahechauka_screen', 'id', 'alerted > 0 AND keyhash IS NOT NULL');
+        $settled = 0;
+        foreach ($notices as $notice) {
+            $data = json_decode((string) $notice->customdata, true);
+            $ids = array_map('intval', (array) ($data['screens'] ?? []));
+            if ($ids && !array_intersect($ids, array_map('intval', $still))) {
+                \core_message\api::mark_notification_as_read($notice, $now);
+                $settled++;
+            }
+        }
+        return $settled;
+    }
+
+    /**
+     * The kind of message: the warning goes to the bell; the return, which asks for nothing, by mail.
+     *
+     * @param string $kind down or back
+     * @return string
+     */
+    protected static function provider(string $kind): string {
+        return $kind === 'down' ? 'screendown' : 'screenback';
     }
 
     /**
@@ -137,9 +200,10 @@ class alerts {
             ];
             $message = new \core\message\message();
             $message->component = $c;
-            $message->name = 'screendown';
+            $message->name = self::provider($kind);
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $user;
+            $message->customdata = ['screens' => [(int) $screen->id]];
             $message->subject = $strings->get_string('alert_' . $kind . '_subject', $c, $a, $lang);
             $message->fullmessage = $strings->get_string('alert_' . $kind . '_body', $c, $a, $lang);
             $message->fullmessageformat = FORMAT_PLAIN;
@@ -180,9 +244,10 @@ class alerts {
             $lang = $user->lang ?: null;
             $message = new \core\message\message();
             $message->component = $c;
-            $message->name = 'screendown';
+            $message->name = self::provider($kind);
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $user;
+            $message->customdata = ['screens' => array_values(array_map(fn($screen) => (int) $screen->id, $screens))];
             $message->subject = $strings->get_string('alert_' . $kind . '_many_subject', $c, $a, $lang);
             $message->fullmessage = $strings->get_string('alert_' . $kind . '_many_body', $c, $a, $lang);
             $message->fullmessageformat = FORMAT_PLAIN;

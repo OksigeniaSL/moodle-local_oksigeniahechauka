@@ -469,5 +469,18 @@ function xmldb_local_oksigeniahechauka_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112905, 'local', 'oksigeniahechauka');
     }
 
+    if ($oldversion < 2026120600) {
+        // The warnings of a screen that does not answer leave the bell when it comes back. The ones sent before do not
+        // say which screens they were about, and are old news: read.
+        $DB->set_field_select(
+            'notifications',
+            'timeread',
+            time(),
+            'timeread IS NULL AND component = :c AND eventtype = :e',
+            ['c' => 'local_oksigeniahechauka', 'e' => 'screendown']
+        );
+        upgrade_plugin_savepoint(true, 2026120600, 'local', 'oksigeniahechauka');
+    }
+
     return true;
 }

@@ -49,11 +49,19 @@ $messageproviders = [
             'email' => MESSAGE_PERMITTED,
         ],
     ],
-    // A screen that should be on has stopped giving signs of life, or has come back.
+    // A screen that should be on has given no sign of life for half an hour within its hours.
     'screendown' => [
         'capability' => 'local/oksigeniahechauka:managescreens',
         'defaults' => [
             'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+        ],
+    ],
+    // That screen answers again: nothing to do, so by mail, and its warning leaves the bell.
+    'screenback' => [
+        'capability' => 'local/oksigeniahechauka:managescreens',
+        'defaults' => [
+            'popup' => MESSAGE_PERMITTED,
             'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
         ],
     ],

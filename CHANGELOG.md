@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.49.0
+
+- Fewer warnings about screens that do not answer. A screen is told about after half an hour without a sign, all of it
+  within its hours (it was a quarter of an hour), so a screen whose own clock or timer is a few minutes off its sheet, or
+  that takes a while to start, no longer sends one every day. The panel and «Your work» still show it as soon as before.
+- When the screen comes back, its warning is marked as read: the bell only keeps the screens that are not answering
+  now. The return goes by mail (a message of its own, «A screen that was not answering comes back», which each person can
+  also have in the bell), and the warnings sent before this version are marked as read when updating.
+
 ## 0.48.4
 
 - Three new pieces of «How it works», in Spanish and English and with their voices: the screen people touch (its doors on

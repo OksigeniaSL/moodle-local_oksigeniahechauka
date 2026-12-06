@@ -436,7 +436,8 @@ life. Whoever only publishes sees how many of their items are on the screens.
 ## If something does not work
 
 - **A screen with «no signal».** Check that it is on and connected to the internet. If a screen that should be on stops
-  giving signs of life, whoever runs the screens gets a warning, and another when it comes back.
+  giving signs of life for half an hour, whoever runs the screens gets a warning; when it comes back, the warning is
+  marked as read and a mail says so.
 - **Something published does not come out.** Check in its row **when** and **where** it comes out, and that it is
   published and not just saved. The preview of each screen shows what it has now.
 - **A video takes a while.** It is prepared on the server before reaching the screens; meanwhile, it does not come out.
